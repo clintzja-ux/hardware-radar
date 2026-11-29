@@ -9,6 +9,7 @@ export {ForgeTrustedOperatorService} from "./ForgeTrustedOperatorService.js";
 export {ForgeManualPriceEntryService} from "./ForgeManualPriceEntryService.js";
 export {FileForgeOperatorAuditRepository} from "./FileForgeOperatorAuditRepository.js";
 export {FileForgeDraftIdentityCorrectionRepository} from "./FileForgeDraftIdentityCorrectionRepository.js";
+export * from "./ForgeProductOnboardingManifest.js";
 export {ForgeTrustedOperatorHttpRuntime} from "./ForgeTrustedOperatorHttpRuntime.js";
 export {ProductionForgeNeweggRoutineProvider} from "./ProductionForgeNeweggRoutineProvider.js";
 export {ProductionForgeExistingTaskSupervisionProvider} from "./ProductionForgeExistingTaskSupervisionProvider.js";
