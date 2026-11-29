@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {readFile} from "node:fs/promises";
 import {ForgeTrustedOperatorHttpRuntime,ForgeTrustedOperatorService,productOnboardingManifestDigest} from "../index.js";
+import {ProductManagerPanel} from "../../../apps/forge/components/ProductManagerPanel.js";
 
 const at="2026-11-28T20:00:00.000Z",operatorId="operator:fixture",clone=structuredClone;
 const makeProduct=index=>({identity:{atlasProductId:`ram_fixture_batch_${String(index).padStart(3,"0")}`,manufacturerPartNumber:`FIX-${index}`,recordRevision:1},governance:{lifecycleStatus:"DRAFT",publicationStatus:"PENDING"},extension:{data:{capacity:{capacityGb:16,moduleCount:1,capacityPerModuleGb:16}}}});
@@ -44,5 +45,31 @@ const requestFor=(manifest,requestId="onboarding-parent-fixture-001")=>({action:
 
 const panel=await readFile(new URL("../../../apps/forge/components/ProductManagerPanel.js",import.meta.url),"utf8");
 for(const required of ["Review onboarding manifest","Activation scope","Destination scope","Exclusions","Deferrals","CONFIRM EXECUTE_PRODUCT_ONBOARDING_MANIFEST","/operator-api/product-onboarding/inspect","/operator-api/product-onboarding/execute","Completed receipts remain authoritative","Submission outcome is uncertain"])assert.match(panel,new RegExp(required.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")));
+
+class FakeElement{
+ constructor(tagName="div"){this.tagName=tagName.toUpperCase();this.children=[];this.dataset={};this.disabled=false;this.open=false;this.isConnected=false;this.listeners=new Map();this.nodes=new Map();this._innerHTML="";this._textContent="";}
+ set innerHTML(value){this._innerHTML=String(value);this.children.forEach(child=>child instanceof FakeElement&&child.connect(false));this.children=[];}
+ get innerHTML(){return this._innerHTML;}
+ set textContent(value){this._textContent=String(value);this.innerHTML="";}
+ get textContent(){return this._textContent;}
+ connect(value=true){this.isConnected=value;for(const child of this.children)if(child instanceof FakeElement)child.connect(value);}
+ append(...values){for(const value of values){if(value instanceof FakeElement){if(value.parent)value.parent.children=value.parent.children.filter(child=>child!==value);value.parent=this;value.connect(this.isConnected);}this.children.push(value);}}
+ replaceChildren(...values){for(const child of this.children)if(child instanceof FakeElement)child.connect(false);this.children=[];this.append(...values);}
+ querySelector(selector){if(!this.nodes.has(selector))this.nodes.set(selector,new FakeElement(selector));return this.nodes.get(selector);}
+ addEventListener(type,listener){this.listeners.set(type,listener);}
+ click(){if(!this.disabled)this.listeners.get("click")?.({target:this});}
+ showModal(){this.open=true;}
+ close(){this.open=false;}
+}
+const priorDocument=globalThis.document,priorWindow=globalThis.window,priorCustomEvent=globalThis.CustomEvent,priorFetch=globalThis.fetch;
+const body=new FakeElement("body");body.connect();
+globalThis.document={body,createElement:tag=>new FakeElement(tag)};
+globalThis.window={dispatchEvent(){}};
+globalThis.CustomEvent=class{constructor(type,options){this.type=type;this.detail=options?.detail;}};
+const panelFixture=()=>{const security=new FakeElement("p");security.textContent="Read-only by design.";security.connect();const addButton=new FakeElement("button"),badge=new FakeElement("span"),root={querySelector(selector){return selector===".product-manager-security"?security:null;}};const instance=Object.create(ProductManagerPanel.prototype);Object.assign(instance,{root,addButton,badge,model:null,csrf:null});instance.createOnboardingDialog();return{instance,security,addButton};};
+try{
+ const trusted=panelFixture();assert.equal(trusted.instance.onboardingLaunch.isConnected,true);globalThis.fetch=async()=>({ok:true,json:async()=>({authenticated:true,operatorId,csrf:"csrf-fixture"})});await trusted.instance.connectRuntime();assert.equal(trusted.instance.onboardingLaunch.isConnected,true);assert.equal(trusted.instance.onboardingLaunch.disabled,false);assert.equal(trusted.security.children.filter(child=>child?.dataset?.onboardingLaunch!==undefined).length,1);await trusted.instance.connectRuntime();assert.equal(trusted.security.children.filter(child=>child?.dataset?.onboardingLaunch!==undefined).length,1);trusted.instance.onboardingLaunch.click();assert.equal(trusted.instance.onboardingDialog.open,true);
+ const readOnly=panelFixture();let executionRequests=0;globalThis.fetch=async url=>{if(String(url).includes("execute"))executionRequests++;return{ok:false,json:async()=>({error:"FORGE_OPERATOR_UNAUTHORIZED"})};};await readOnly.instance.connectRuntime();assert.equal(readOnly.instance.onboardingLaunch.isConnected,true);assert.equal(readOnly.instance.onboardingLaunch.disabled,true);readOnly.instance.onboardingLaunch.click();assert.equal(readOnly.instance.onboardingDialog.open,false);assert.equal(executionRequests,0);
+}finally{globalThis.document=priorDocument;globalThis.window=priorWindow;globalThis.CustomEvent=priorCustomEvent;globalThis.fetch=priorFetch;}
 
 console.log("Forge governed manifest onboarding: validation, authentication, 28+21 execution, replay, partial failure, interruption-safe identity, and concurrency tests passed.");
