@@ -36,7 +36,14 @@ assert.throws(
     "Invalid Atlas records must fail closed rather than enter the public catalog."
 );
 
-assert.deepEqual(catalog.filters.brands, [...new Set(catalog.products.map((item) => item.brand))].sort((left, right) => left.localeCompare(right)));
+const compareCatalogText = (left, right) => {
+    const a = String(left).toLowerCase();
+    const b = String(right).toLowerCase();
+    return a < b ? -1 : a > b ? 1 : 0;
+};
+const expectedBrandFilters = [...new Set(catalog.products.map((item) => item.brand))].sort(compareCatalogText);
+assert.deepEqual(catalog.filters.brands, expectedBrandFilters);
+assert.deepEqual(replay.filters.brands, expectedBrandFilters, "Case-equivalent brand labels must remain deterministic across manifest replay.");
 assert.deepEqual(catalog.filters.memoryTypes, [...new Set(catalog.products.map((item) => item.memoryType))].sort());
 assert.deepEqual(catalog.filters.capacitiesGb, [...new Set(catalog.products.map((item) => item.capacityGb))].sort((left, right) => left - right));
 
