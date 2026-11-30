@@ -54,6 +54,9 @@ for (const product of admitted) {
   for (const rule of RamRuleSet.rules) assert.equal(rule.validate(product).result, "PASS", `${mpn}: ${rule.ruleId}`);
 }
 
+assert.equal(admitted.every(product => product.identity.recordRevision === 2), true);
+assert.equal(admitted.every(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY"), true);
+
 const establishedProducts = products.filter(product => product.identity.createdBy !== "system:atlas-batch-006-draft-admission");
 const draftFixtures = admitted.map(product => {
   const fixture = structuredClone(product);
@@ -76,16 +79,43 @@ assert.equal(draftFixtures.every(product => !publicCatalog.products.some(item =>
 const activatedCatalog = createRamCatalogProjection(activeFixtures);
 assert.equal(activatedCatalog.productCount, admitted.length);
 assert.equal(activeFixtures.every(product => activatedCatalog.products.some(item => item.atlasProductId === product.identity.atlasProductId)), true);
+const canonicalCatalog = createRamCatalogProjection(products);
+assert.equal(canonicalCatalog.productCount, products.length);
 const unknown = structuredClone(admitted[0]);
 unknown.governance.lifecycleStatus = "UNKNOWN";
 unknown.governance.publicationStatus = "UNKNOWN";
 assert.equal(createRamCatalogProjection([unknown]).productCount, 0);
-assert.equal(destinations.records.length, 240);
-assert.equal(admitted.every(product => !destinations.records.some(destination => destination.atlasProductId === product.identity.atlasProductId)), true);
 assert.equal(onboarding.admittedProducts.length, admitted.length);
 assert.equal(onboarding.admittedProducts.filter(item => item.classification === "APPROVED_DIRECT_NEWEGG_CANDIDATE").length, 17);
 assert.equal(onboarding.admittedProducts.filter(item => item.classification === "MARKETPLACE_DESTINATION_DEFERRED").length, 11);
 assert.equal(onboarding.deferredAdmission[0].mpn, "F4-3200C16S-8GVKB");
+
+const approvedDestinationBindings = [
+  ...onboarding.admittedProducts
+    .filter(item => item.classification === "APPROVED_DIRECT_NEWEGG_CANDIDATE")
+    .map(item => ({ atlasProductId:item.atlasProductId, listingId:item.listing })),
+  ...onboarding.existingProductCandidates
+    .filter(item => item.status === "READY_FOR_GOVERNED_REVIEW")
+    .map(item => ({ atlasProductId:item.atlasProductId, listingId:item.listingId }))
+];
+assert.equal(approvedDestinationBindings.length, 21);
+for (const expectedBinding of approvedDestinationBindings) {
+  const matches = destinations.records.filter(destination => destination.retailerId === "RETAILER-0004" && destination.retailerListingId === expectedBinding.listingId);
+  assert.equal(matches.length, 1, expectedBinding.listingId);
+  assert.equal(matches[0].atlasProductId, expectedBinding.atlasProductId, expectedBinding.listingId);
+  assert.equal(matches[0].status, "ACTIVE", expectedBinding.listingId);
+}
+const governedBatch006Destinations = destinations.records.filter(destination => destination.binding?.evidenceReferences?.some(reference => reference.startsWith("approved-review:AtlasBatch006DestinationOnboardingManifest.json:")));
+assert.deepEqual(
+  governedBatch006Destinations.map(destination => `${destination.atlasProductId}:${destination.retailerListingId}`).sort(),
+  approvedDestinationBindings.map(binding => `${binding.atlasProductId}:${binding.listingId}`).sort()
+);
+const deferredListings = [
+  ...onboarding.admittedProducts.filter(item => item.classification === "MARKETPLACE_DESTINATION_DEFERRED").map(item => item.listing),
+  ...onboarding.existingProductCandidates.filter(item => item.status === "MARKETPLACE_DESTINATION_DEFERRED").map(item => item.listingId)
+];
+assert.equal(deferredListings.every(listingId => !destinations.records.some(destination => destination.retailerListingId === listingId)), true);
+assert.equal(onboarding.excluded.every(item => !destinations.records.some(destination => destination.retailerListingId === item.listingId)), true);
 
 const output = await mkdtemp(path.join(tmpdir(), "hardware-radar-atlas-batch-006-"));
 try {

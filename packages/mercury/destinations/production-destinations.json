@@ -6971,6 +6971,678 @@
       "createdAt": "2026-11-23T23:11:20.256Z",
       "createdBy": "forge:trusted-operator",
       "materialFingerprint": "96a9ae8f0bcf47064a6e1defa1573a2118ef0806c258a0bf68e363330e530f00"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_90114a70c4855ce15c376c6f",
+      "atlasProductId": "ram_g_skill_f4_3200c22s_16grs",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-series-16gb-ddr4-3200-cas-latency-cl22-laptop-memory/p/N82E16820374027",
+      "retailerListingId": "N82E16820374027",
+      "binding": {
+        "manufacturerPartNumber": "F4-3200C22S-16GRS",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820374027:product:4458316658949220804862668",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "ea0a99e6f854d1446823b1737f58bb467aff19767d7cfc5ad2c9dbd7d8fb0c4e"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_d4aa0032fc57f6491018ef4e",
+      "atlasProductId": "ram_g_skill_f4_3200c16s_16gvk",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-v-series-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820232090",
+      "retailerListingId": "N82E16820232090",
+      "binding": {
+        "manufacturerPartNumber": "F4-3200C16S-16GVK",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820232090:product:4458318004808607001151432",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "5216bec8911fe12fa08d81dab2372e0c0f5705ba4aa36f774d6d695ff0d700d4"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_4e09d143fd278d477719d92c",
+      "atlasProductId": "ram_g_skill_f4_3200c16d_16gvkb",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-v-series-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-black/p/N82E16820231941",
+      "retailerListingId": "N82E16820231941",
+      "binding": {
+        "manufacturerPartNumber": "F4-3200C16D-16GVKB",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820231941:product:4458313617325614093445006",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "973a53d90a6ec638db4293b37078e736917253aa2075bcfeab5c6573285c8679"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_398c73e3dd88278dbf2fe0af",
+      "atlasProductId": "ram_g_skill_f4_3600c18d_16gvk",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-v-series-16gb-ddr4-3600-cas-latency-cl18-desktop-memory-black/p/N82E16820232882",
+      "retailerListingId": "N82E16820232882",
+      "binding": {
+        "manufacturerPartNumber": "F4-3600C18D-16GVK",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820232882:product:445833690423582304642627",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "5aa5ec995a8917d3139ff815349e6e8b8976887b9f41ed10a4674b60e6dbb1a9"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_a47bff36829f3ffe1b6ef226",
+      "atlasProductId": "ram_g_skill_f4_3600c18d_32gvk",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-v-series-32gb-ddr4-3600-cas-latency-cl18-desktop-memory-black/p/N82E16820232928",
+      "retailerListingId": "N82E16820232928",
+      "binding": {
+        "manufacturerPartNumber": "F4-3600C18D-32GVK",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820232928:product:4458313180235574968983112",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "080f64dd8f94f6401265910b7c695776706e291a36591d64540ac229496357d5"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_7b1776cb9b0da77ed487b4be",
+      "atlasProductId": "ram_g_skill_f4_2666c19s_32grs",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-series-32gb-ddr4-2666-cas-latency-cl19-laptop-memory/p/N82E16820374123",
+      "retailerListingId": "N82E16820374123",
+      "binding": {
+        "manufacturerPartNumber": "F4-2666C19S-32GRS",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820374123:product:4458311811632045535072564",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "efe8b14b1f10de9affab6ddbd01eb54e0cd5633362627940035fe48c6d2ae349"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_239e17d3769aeeaf3c85d1e0",
+      "atlasProductId": "ram_g_skill_f5_5600j3636c8gh2_fx5",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-flare-x5-16gb-2-x-8gb-ddr5-5600-pc5-44800-cas-latency-cl36-desktop-memory-black/p/N82E16820374782",
+      "retailerListingId": "N82E16820374782",
+      "binding": {
+        "manufacturerPartNumber": "F5-5600J3636C8GH2-FX5",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820374782:product:445833102308376169900828",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "6d8da603ab99706449a36b4e1e6f8cf0bec340e4a99508ba63d9362d70f08ca2"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_e7c8dd2649c2d6c286f39a07",
+      "atlasProductId": "ram_g_skill_f5_6000j3038f8gh2_fx5",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-flare-x5-16gb-2-x-8gb-ddr5-6000-pc5-48000-cas-latency-cl30-desktop-memory-black/p/N82E16820374781",
+      "retailerListingId": "N82E16820374781",
+      "binding": {
+        "manufacturerPartNumber": "F5-6000J3038F8GH2-FX5",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820374781:product:445837829481433490297896",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "d6ee8f7c635112a250c24215fcca875ffada241f7385c331052cea218c2d9d7d"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_8cba278190844e93ce635314",
+      "atlasProductId": "ram_g_skill_f5_4800s4039a16gx1_rs",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-so-dimm-16gb-ddr5-4800-cas-latency-cl40-laptop-memory/p/N82E16820374393",
+      "retailerListingId": "N82E16820374393",
+      "binding": {
+        "manufacturerPartNumber": "F5-4800S4039A16GX1-RS",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820374393:product:445833523271821968110162",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "73cf5b1777477a54b69d6c912da08b8254ade4064830cea952a46a70512a222f"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_d7114bffdb2a998fc129b87d",
+      "atlasProductId": "ram_teamgroup_tlzgd416g3200hc16fdc01",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/team-group-t-force-vulcan-z-16gb-ddr4-3200-cas-latency-cl16-desktop-memory-gray/p/N82E16820331616",
+      "retailerListingId": "N82E16820331616",
+      "binding": {
+        "manufacturerPartNumber": "TLZGD416G3200HC16FDC01",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820331616:product:4458311755567346921749343",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "3f344a03fd5982722d263384c35fdb731117b2c5d8f75a649d71e156c65b5f66"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_201a71a7c8c36b76b1dd317e",
+      "atlasProductId": "ram_teamgroup_ted416g3200c22_s01",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/team-group-elite-16gb-ddr4-3200-cas-latency-cl22-laptop-memory/p/N82E16820331501",
+      "retailerListingId": "N82E16820331501",
+      "binding": {
+        "manufacturerPartNumber": "TED416G3200C22-S01",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820331501:product:445839992301300440980744",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "62418625b5b12a82b0fb5b874553fb0fe5c538120d51bae820c39fc4426ed2a7"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_c23a720e0a2ad52c1f77e034",
+      "atlasProductId": "ram_teamgroup_flbd516g5200hc40cdc01",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/team-group-t-force-vulcan-16gb-ddr5-5200-cas-latency-cl40-desktop-memory-black/p/N82E16820331865",
+      "retailerListingId": "N82E16820331865",
+      "binding": {
+        "manufacturerPartNumber": "FLBD516G5200HC40CDC01",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820331865:product:445833492385149378138538",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "d154f29e0fdb27de10ee3ba72c344c1f4de2032e1f003262b9e181ec1ce3652d"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_9bdebf2fce39040d0df48d4a",
+      "atlasProductId": "ram_teamgroup_ttced432g3200hc16fdc01",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/team-group-t-create-expert-32gb-ddr4-3200-cas-latency-cl16-desktop-memory-gray/p/N82E16820331998",
+      "retailerListingId": "N82E16820331998",
+      "binding": {
+        "manufacturerPartNumber": "TTCED432G3200HC16FDC01",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820331998:product:445832037710097345225498",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "fca21ea2cbc617aa5b9b33fb6144f649a4e9bd587aab9abebb70cd4749d28916"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_302c6a6d0f0c90892b5ac523",
+      "atlasProductId": "ram_teamgroup_flbd516g6000hc38adc01",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/team-group-16gb-2-x-8gb-ddr5-6000-pc5-48000-cas-latency-cl38-memory-black/p/N82E16820985374",
+      "retailerListingId": "N82E16820985374",
+      "binding": {
+        "manufacturerPartNumber": "FLBD516G6000HC38ADC01",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820985374:product:4458315238605476153979667",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "1894ae89d9616de840e90d8482d7ad8f8ff4485b691787f5e43af7c8e255310e"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_aad39c39e5b200a6c23e1206",
+      "atlasProductId": "ram_teamgroup_tlzgd432g3600hc18jdc01",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/team-group-t-force-vulcan-z-32gb-ddr4-3600-cas-latency-cl18-desktop-memory-gray/p/N82E16820331544",
+      "retailerListingId": "N82E16820331544",
+      "binding": {
+        "manufacturerPartNumber": "TLZGD432G3600HC18JDC01",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820331544:product:445839450820652112053989",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "7ce6949c7f6f651bda347a84d71102035ea998c02f525edeea24c06cae69ce7c"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_ca20b315fae3b6591ea19968",
+      "atlasProductId": "ram_corsair_cmk16gx5m1d6000z38",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/corsair-vengeance-16gb-ddr5-6000-pc5-48000-cas-latency-cl38-desktop-memory-gray/p/N82E16820982350",
+      "retailerListingId": "N82E16820982350",
+      "binding": {
+        "manufacturerPartNumber": "CMK16GX5M1D6000Z38",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820982350:product:445835832691257881864750",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "6573cb9f9aef1a01bce753ddcc37a5f2188e6a95f8c5e32bcdf33abaa5442df7"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_13823410bb8bc5a1aa125c8a",
+      "atlasProductId": "ram_corsair_cmsx32gx4m2a2666c18",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/corsair-vengeance-32gb-ddr4-2666-cas-latency-cl18-laptop-memory/p/N82E16820233989",
+      "retailerListingId": "N82E16820233989",
+      "binding": {
+        "manufacturerPartNumber": "CMSX32GX4M2A2666C18",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820233989:product:4458311662513543193929990",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "feedc9824e1ffd9fab87a97bb262708da75a628c169d25c71684980b9644bcde"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_6360900c3746cc92de01b8f0",
+      "atlasProductId": "ram_kingston_kf432c16bbk2_16",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/kingston-technology-corp-fury-beast-16gb-ddr4-3200-cas-latency-cl16-memory-black/p/N82E16820242832",
+      "retailerListingId": "N82E16820242832",
+      "binding": {
+        "manufacturerPartNumber": "KF432C16BBK2/16",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820242832:product:4458315579174737648574892",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "a4a66a2586ed9c86a5277693a15c62effbe3902e80989622c7a7020966d4cd42"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_ac0b42a8175ecf7744939f4d",
+      "atlasProductId": "ram_g_skill_f4_3200c22d_32grs",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-ripjaws-series-32gb-ddr4-3200-cas-latency-cl22-laptop-memory/p/N82E16820374024",
+      "retailerListingId": "N82E16820374024",
+      "binding": {
+        "manufacturerPartNumber": "F4-3200C22D-32GRS",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820374024:product:4458311572563171847691768",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "df03e19a0ab817892abdff2264061cca761566b717e986950f2053f0a99cd4c9"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_a7c013acedf371e7b4fc8c81",
+      "atlasProductId": "ram_corsair_cmsx32gx5m1a5600c48",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/corsair-vengeance-32gb-ddr5-5600-cas-latency-cl48-laptop-memory/p/N82E16820982179",
+      "retailerListingId": "N82E16820982179",
+      "binding": {
+        "manufacturerPartNumber": "CMSX32GX5M1A5600C48",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820982179:product:4458314103897228164722859",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "109eefaf90ff6d599f83a9325668f25ddd88675d1b44e7caf1d1408ab651c2a1"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_fca096e273704b620b829f4b",
+      "atlasProductId": "ram_g_skill_f5_6000j3040g32gx2_tz5n",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/g-skill-trident-z5-neo-series-64gb-ddr5-6000-cas-latency-cl30-desktop-memory-black/p/N82E16820374443",
+      "retailerListingId": "N82E16820374443",
+      "binding": {
+        "manufacturerPartNumber": "F5-6000J3040G32GX2-TZ5N",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "approved-review:AtlasBatch006DestinationOnboardingManifest.json:2026-11-27T00:00:00.000Z",
+          "retained-feed:rakuten_catalog_c6a7566e5b46c08326622d7c:sku:N82E16820374443:product:44583603630670095512440",
+          "source-rights:RETAILER-0004:RAKUTEN_NEWEGG_PRODUCT_CATALOG",
+          "comparability:exact-mpn:standalone-product"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-11-27T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-11-27T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "1027eae9af8d46645e72927b74fe19cf4d7f4218d351cc89225ba369e563c1b1"
     }
   ]
 }
