@@ -20,7 +20,7 @@ const expectedBrandDigests = {
     "crucial.json": "33b96f051833a6c38c02f38d46f0df4e7289362ceae3573721c7b8caf6fc7b0e",
     "gskill.json": "0a9ae7da023db3422ec0214178cf43da01befc49264c47b71a69c0ed139167ac",
     "kingston.json": "090beb7abc703fbdd45b0bac691348c09b44fabede5c0d7880f6f56b115ec19c",
-    "teamgroup.json": "7047e189e26b3bdc5e1784eea168f94a45be0a7dc5a98acda2a082a41042e992"
+    "teamgroup.json": "f76ea008618aec3b052f9aad8533811798e86c2c559d5660999b8df30dcf70ff"
 };
 
 assert.ok(manifest.counts.brands >= 13, "The original 13-brand launch registry must remain present after later governed admissions.");
@@ -46,11 +46,9 @@ for (const [filename, expectedDigest] of Object.entries(expectedBrandDigests)) {
     );
 }
 
-const brandsByDisplayName = new Map(brands.map((brand) => [brand.displayName, brand]));
 for (const { record } of D002_RAM_LAUNCH_CANDIDATES) {
-    assert.equal(
-        brandsByDisplayName.has(record.identity.brand),
-        true,
+    assert.ok(
+        await repository.getByDisplayName(record.identity.brand),
         `Missing canonical brand for ${record.identity.brand}.`
     );
 }

@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { ProductRepository, RetailerRepository, createRamCatalogProjection } from "../packages/atlas/index.js";
+import { BrandRepository, ProductRepository, RetailerRepository, createRamCatalogProjection } from "../packages/atlas/index.js";
 import { loadRetailerDestinationSource, createPublicRetailerDestinationProjection } from "../packages/mercury/destinations/RetailerDestinationSource.js";
 import { FileCurrentDisplaySnapshotRepository, createPublicCurrentRetailProjection, createEmptyPublicCurrentRetailProjection, createPublicRetailerActionProjection, readManualCurrentPriceWorkbookRows } from "../packages/mercury/current-display/index.js";
 import { deriveCurrentDisplayPublicationEligibleSnapshot, deriveLegacySingleOfferPublicationCompatibilitySnapshot } from "../packages/mercury/publication/CurrentDisplayPublication.js";
@@ -31,8 +31,9 @@ const fileNames = { catalog: "ram-catalog.json", current: "ram-current-retail.js
 
 async function canonicalInputs(asOf) {
   const products = await new ProductRepository({ readJson: json }).getAll();
+  const brands = await new BrandRepository({ readJson: json }).getAll();
   const retailers = await new RetailerRepository({ readJson: json }).getAll();
-  const catalog = createRamCatalogProjection(products);
+  const catalog = createRamCatalogProjection(products, { brands });
   const destinationSourcePath = path.join(root, "packages/mercury/destinations/production-destinations.json");
   const source = await loadRetailerDestinationSource({ sourcePath: destinationSourcePath, products, retailers });
   const ordinaryDestinations = createPublicRetailerDestinationProjection({ source, retailers });
