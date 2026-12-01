@@ -1,60 +1,60 @@
 {
   "schemaVersion": "1.0",
   "policyVersion": "CERTIFIED-STATIC-PUBLICATION-RELEASE-CONTROL-P1-1.0",
-  "releaseId": "pubrel_b510d40be0f4afa9139e23b6",
+  "releaseId": "pubrel_9808b3cbac255eced39ad6e8",
   "releaseState": "ON",
   "targetEnvironment": "PRODUCTION",
   "targetSurface": "PUBLIC_RAM_INTELLIGENCE_PORTFOLIO",
   "reason": "governed recurring publication candidate promotion",
-  "createdAt": "2026-11-30T22:59:17.480Z",
+  "createdAt": "2026-12-01T22:20:02.742Z",
   "reviewedBy": "operator:JRVR",
   "artifact": {
-    "artifactId": "mer_ramreleaseart_d9a38c9bdc2fa12a813da400",
-    "candidateId": "mer_ramreleasecand_d9a38c9bdc2fa12a813da400",
-    "relativePath": "artifacts/mer_ramreleasecand_d9a38c9bdc2fa12a813da400.json",
+    "artifactId": "mer_ramreleaseart_0cb91a7302aa54e5eccff1b1",
+    "candidateId": "mer_ramreleasecand_0cb91a7302aa54e5eccff1b1",
+    "relativePath": "artifacts/mer_ramreleasecand_0cb91a7302aa54e5eccff1b1.json",
     "schemaVersion": "1.1",
     "policyVersion": "RAM-PUBLIC-INTELLIGENCE-RELEASE-P1-1.1",
-    "digestSha256": "e2f9fe39910f34f0142fc6c4027b26a5acdbc6f51ee321642140f15dbd58ac38",
-    "bindingDigest": "d9a38c9bdc2fa12a813da4000698cc991af166e321f7ee3bf0e101d678f3f646",
-    "certificationId": "sent_ramreleasecert_6f26a8898fb2e27c8dcdbcf9",
-    "evaluatedAt": "2026-11-30T22:52:01.637Z",
+    "digestSha256": "7fb88a9211758f0f0c7f6f7aad511064e0a551bbc0ac4546025a095782d54690",
+    "bindingDigest": "0cb91a7302aa54e5eccff1b1881ecc19ab67a7be54057a5c737bce37456b0904",
+    "certificationId": "sent_ramreleasecert_0a483a9367e2f17bedde04f4",
+    "evaluatedAt": "2026-12-01T22:11:54.974Z",
     "expiresAt": "2026-12-02T03:23:35.000Z",
     "routesDigest": "8f3b53e357328656845d2f25cc26e142a038361964f2d0b8f98a1cf20208e151"
   },
   "certification": {
     "state": "CERTIFIED",
     "certifiedBy": "operator:JRVR",
-    "certifiedAt": "2026-11-30T22:59:17.480Z",
+    "certifiedAt": "2026-12-01T22:20:02.742Z",
     "authorityType": "RAM_INTELLIGENCE_PORTFOLIO_CERTIFICATION",
-    "authorityReference": "sent_ramreleasecert_6f26a8898fb2e27c8dcdbcf9",
-    "bindingDigest": "f468525b9eb71e3c0b623bfc0d699ccb1bf5b6b47f52f01a239dc97310095870"
+    "authorityReference": "sent_ramreleasecert_0a483a9367e2f17bedde04f4",
+    "bindingDigest": "54a090468b9cb7e5090b570a6801a1a73870726e4954d8395df08d3484209954"
   },
   "rollback": {
-    "previousReleaseId": "pubrel_b97da8b2230d93614008a2f9",
+    "previousReleaseId": "pubrel_b510d40be0f4afa9139e23b6",
     "previousRelease": {
-      "releaseId": "pubrel_b97da8b2230d93614008a2f9",
+      "releaseId": "pubrel_b510d40be0f4afa9139e23b6",
       "targetEnvironment": "PRODUCTION",
       "targetSurface": "PUBLIC_RAM_INTELLIGENCE_PORTFOLIO",
       "artifact": {
-        "artifactId": "mer_ramreleaseart_623025793132a28069d5964f",
-        "candidateId": "mer_ramreleasecand_623025793132a28069d5964f",
-        "relativePath": "artifacts/mer_ramreleasecand_623025793132a28069d5964f.json",
+        "artifactId": "mer_ramreleaseart_d9a38c9bdc2fa12a813da400",
+        "candidateId": "mer_ramreleasecand_d9a38c9bdc2fa12a813da400",
+        "relativePath": "artifacts/mer_ramreleasecand_d9a38c9bdc2fa12a813da400.json",
         "schemaVersion": "1.1",
         "policyVersion": "RAM-PUBLIC-INTELLIGENCE-RELEASE-P1-1.1",
-        "digestSha256": "2775975d67141939c852ee8261436dbdbdfe6162d888c95e520ad1f34ff4b021",
-        "bindingDigest": "623025793132a28069d5964fa4b5ce9eb16bd9619972b2e26874643d23f2a9df",
-        "certificationId": "sent_ramreleasecert_d89c103c7368dafc873f72e3",
-        "evaluatedAt": "2026-11-29T00:25:29.183Z",
-        "expiresAt": "2026-11-29T07:26:29.000Z",
-        "routesDigest": "8107e4a283c2d8c66f5f5be95b8b29a751560e2b9c9770beac9d9c78c3143dde"
+        "digestSha256": "e2f9fe39910f34f0142fc6c4027b26a5acdbc6f51ee321642140f15dbd58ac38",
+        "bindingDigest": "d9a38c9bdc2fa12a813da4000698cc991af166e321f7ee3bf0e101d678f3f646",
+        "certificationId": "sent_ramreleasecert_6f26a8898fb2e27c8dcdbcf9",
+        "evaluatedAt": "2026-11-30T22:52:01.637Z",
+        "expiresAt": "2026-12-02T03:23:35.000Z",
+        "routesDigest": "8f3b53e357328656845d2f25cc26e142a038361964f2d0b8f98a1cf20208e151"
       },
       "certification": {
         "state": "CERTIFIED",
         "certifiedBy": "operator:JRVR",
-        "certifiedAt": "2026-11-29T00:32:41.114Z",
+        "certifiedAt": "2026-11-30T22:59:17.480Z",
         "authorityType": "RAM_INTELLIGENCE_PORTFOLIO_CERTIFICATION",
-        "authorityReference": "sent_ramreleasecert_d89c103c7368dafc873f72e3",
-        "bindingDigest": "04c0a3b08a8a66ed1831cd8db5d82ab2f91ef71c1c6be818e8cab6bc3372427b"
+        "authorityReference": "sent_ramreleasecert_6f26a8898fb2e27c8dcdbcf9",
+        "bindingDigest": "f468525b9eb71e3c0b623bfc0d699ccb1bf5b6b47f52f01a239dc97310095870"
       }
     }
   }
