@@ -86,11 +86,12 @@ if (!pricePublication) {
 
 const atlasRoot = path.join(runtimeRoot, "packages", "atlas");
 const atlasManifest = await json(path.join(atlasRoot, "atlas-manifest.json"));
-const [products, retailers] = await Promise.all([
+const [products, brands, retailers] = await Promise.all([
     loadManifestRecords(atlasRoot, atlasManifest.products),
+    loadManifestRecords(atlasRoot, atlasManifest.brands),
     loadManifestRecords(atlasRoot, atlasManifest.retailers)
 ]);
-let ramCatalog = createRamCatalogProjection(products);
+let ramCatalog = createRamCatalogProjection(products, { brands });
 const destinationSource = await loadRetailerDestinationSource({ sourcePath: path.join(runtimeRoot, "packages", "mercury", "destinations", "production-destinations.json"), products, retailers });
 let publicDestinations = createPublicRetailerDestinationProjection({ source: destinationSource, retailers });
 const generatedAt = process.env.HARDWARE_RADAR_GENERATED_AT || new Date().toISOString();

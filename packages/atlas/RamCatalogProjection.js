@@ -1,4 +1,5 @@
 import { validateProduct } from "./ProductValidator.js";
+import { resolveBrandByDisplayName } from "./BrandRepository.js";
 
 export const RAM_CATALOG_SCHEMA_VERSION = "1.0";
 export const RAM_CATALOG_ORDER = "BRAND_MODEL_MPN_ID_ASC";
@@ -20,7 +21,22 @@ const compareText = (left, right) => {
 
 const uniqueSorted = (values, compare = compareText) => [...new Set(values)].sort(compare);
 
-function projectProduct(product) {
+function resolvePublicBrandLabel(value, brands) {
+    if (brands === undefined) return value;
+    const match = resolveBrandByDisplayName(brands, value);
+    if (!match) return value;
+    const canonical = match.displayName;
+    return String(canonical).trim().toLowerCase() === String(value).trim().toLowerCase() ? canonical : value;
+}
+
+function resolvePublicDisplayName(value, sourceBrand, publicBrand) {
+    const displayName = String(value);
+    const prefix = String(sourceBrand).trim();
+    if (!prefix || !displayName.toLowerCase().startsWith(`${prefix.toLowerCase()} `)) return value;
+    return `${publicBrand}${displayName.slice(prefix.length)}`;
+}
+
+function projectProduct(product, brands) {
     const report = validateProduct(product);
     if (!report.valid) {
         throw new Error(`RAM_CATALOG_ATLAS_PRODUCT_INVALID:${product?.identity?.atlasProductId ?? "UNKNOWN"}`);
@@ -32,14 +48,15 @@ function projectProduct(product) {
     const identity = product.identity;
     const data = product.extension.data;
     const publicIdentity = createRamPublicProductIdentity(product);
+    const publicBrand = resolvePublicBrandLabel(identity.brand, brands);
     const item = {
         atlasProductId: identity.atlasProductId,
         publicSlug: publicIdentity.publicSlug,
         publicPath: publicIdentity.publicPath,
-        brand: identity.brand,
+        brand: publicBrand,
         productFamily: identity.productFamily,
         modelName: identity.modelName,
-        displayName: identity.displayName,
+        displayName: resolvePublicDisplayName(identity.displayName, identity.brand, publicBrand),
         manufacturerPartNumber: identity.manufacturerPartNumber,
         memoryType: data.classification.memoryType,
         capacityGb: data.capacity.capacityGb,
@@ -76,11 +93,11 @@ export function createRamPublicProductIdentity(product) {
     });
 }
 
-export function createRamCatalogProjection(products) {
+export function createRamCatalogProjection(products, { brands } = {}) {
     if (!Array.isArray(products)) throw new TypeError("RAM_CATALOG_PRODUCTS_REQUIRED");
     const projected = products
         .filter(product => product?.governance?.lifecycleStatus === "ACTIVE" && product?.governance?.publicationStatus === "READY")
-        .map(projectProduct).sort((left, right) =>
+        .map(product => projectProduct(product, brands)).sort((left, right) =>
         compareText(left.brand, right.brand) ||
         compareText(left.modelName, right.modelName) ||
         compareText(left.manufacturerPartNumber, right.manufacturerPartNumber) ||

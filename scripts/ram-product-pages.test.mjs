@@ -22,6 +22,7 @@ const assertMarketplaceDisclosureFacts = (html) => {
 const read = (relativePath) => readFile(path.join(relativePath.startsWith("public/") ? publicationWorkspaceRoot : root, relativePath), "utf8");
 const manifest = JSON.parse(await read("packages/atlas/atlas-manifest.json"));
 const products = await Promise.all(manifest.products.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
+const brands = await Promise.all(manifest.brands.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
 const publicProducts = products.filter(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY");
 const retailers = await Promise.all(manifest.retailers.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
 const releaseManifestPath = process.env.HARDWARE_RADAR_STATIC_RELEASE_MANIFEST
@@ -42,11 +43,11 @@ const currentRetail = JSON.parse(await read("public/data/ram-current-retail.json
 const currentRetailByProduct = new Map(currentRetail.products.map(item => [item.atlasProductId, item]));
 const terminal = JSON.parse(await read("public/data/ram-terminal.json"));
 const terminalByProduct = new Map(terminal.lenses.ALL_RAM.productRows.map(item => [item.atlasProductId, item]));
-const catalog = createRamCatalogProjection(products);
+const catalog = createRamCatalogProjection(products, { brands });
 const publicCatalog = JSON.parse(await read("public/data/ram-catalog.json"));
 const releasedProductIds = new Set(publicCatalog.products.map((product) => product.atlasProductId));
 const releasedProducts = products.filter((product) => releasedProductIds.has(product.identity.atlasProductId));
-const replay = createRamCatalogProjection([...products].reverse());
+const replay = createRamCatalogProjection([...products].reverse(), { brands: [...brands].reverse() });
 
 assert.equal(catalog.productCount, publicProducts.length);
 assert.equal(catalog.products.length, publicProducts.length);
@@ -57,6 +58,10 @@ assert.equal(products.filter(product => product.governance.lifecycleStatus === "
 assert.deepEqual(replay, catalog, "Public identity must be deterministic across input order.");
 assert.ok(catalog.products.every((product) => product.publicPath === `/ram/${product.publicSlug}/`));
 assert.ok(catalog.products.every((product) => product.capacityGb === product.moduleCount * product.capacityPerModuleGb));
+const teamgroupProduct = catalog.products.find((product) => product.brand === "TEAMGROUP");
+assert.ok(teamgroupProduct, "A canonical TEAMGROUP product-page fixture is required.");
+assert.match(renderRamProductPage(teamgroupProduct), /<h1>TEAMGROUP /, "Product pages must use the canonical TEAMGROUP public label.");
+assert.equal(catalog.products.some((product) => product.brand === "TeamGroup"), false);
 
 for (const product of products) {
     const identity = createRamPublicProductIdentity(product);

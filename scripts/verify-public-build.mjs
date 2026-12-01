@@ -53,7 +53,8 @@ try {
     const articles = rawArticles.map((article) => ({ ...article, metadata: validateArticleMetadata(article.metadata, { knownRoutes }) }));
     const atlasManifest = JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", "atlas-manifest.json"), "utf8"));
     const atlasProducts = await Promise.all(atlasManifest.products.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
-    const publicAtlasProductIds = new Set(createRamCatalogProjection(atlasProducts).products.map((product) => product.atlasProductId));
+    const atlasBrands = await Promise.all(atlasManifest.brands.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
+    const publicAtlasProductIds = new Set(createRamCatalogProjection(atlasProducts, { brands: atlasBrands }).products.map((product) => product.atlasProductId));
     const publicAtlasProducts = atlasProducts.filter((product) => publicAtlasProductIds.has(product.identity?.atlasProductId));
     const publicCurrent = JSON.parse(await readFile(path.join(publicOutputRoot, "data", "ram-current-retail.json"), "utf8"));
     const releaseManifestPath = path.resolve(process.env.HARDWARE_RADAR_STATIC_RELEASE_MANIFEST || path.join(runtimeRoot, "config", "publication-release.json"));
@@ -86,6 +87,7 @@ try {
 try {
     const manifest = JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", "atlas-manifest.json"), "utf8"));
     const products = await Promise.all(manifest.products.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
+    const brands = await Promise.all(manifest.brands.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
     const retailers = await Promise.all(manifest.retailers.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
     const destinationSource = await loadRetailerDestinationSource({ sourcePath: path.join(runtimeRoot, "packages", "mercury", "destinations", "production-destinations.json"), products, retailers });
     let destinations = createPublicRetailerDestinationProjection({ source: destinationSource, retailers });
@@ -110,7 +112,7 @@ try {
         if (!destinationIds.has(offer.destinationId)) errors.push(`Current retail: unknown retailer destination ${offer.destinationId}.`);
     }
     const currentRetailByProduct = new Map((currentRetail.products ?? []).map(item => [item.atlasProductId, item]));
-    const catalog = portfolioFiles ? JSON.parse(portfolioFiles.catalog) : createRamCatalogProjection(products);
+    const catalog = portfolioFiles ? JSON.parse(portfolioFiles.catalog) : createRamCatalogProjection(products, { brands });
     const expected = `${JSON.stringify(catalog, null, 2)}\n`;
     const actual = await readFile(path.join(publicOutputRoot, "data", "ram-catalog.json"), "utf8");
     if (actual !== expected) errors.push("Atlas catalog: ram-catalog.json is stale or not deterministically generated.");

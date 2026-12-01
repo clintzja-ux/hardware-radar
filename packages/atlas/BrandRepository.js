@@ -54,6 +54,15 @@ function normalizeLookup(value, fieldName) {
     return value.trim().toLowerCase();
 }
 
+export function resolveBrandByDisplayName(brands, displayName) {
+    if (!Array.isArray(brands)) throw new TypeError("brands must be an array.");
+    const normalized = normalizeLookup(displayName, "displayName");
+    const matches = brands.filter((brand) => [brand.displayName, ...brand.aliases]
+        .some((name) => name.toLowerCase() === normalized));
+    if (matches.length > 1) throw new Error(`Atlas brand display name is ambiguous: ${displayName}`);
+    return matches[0] ?? null;
+}
+
 export class BrandRepository {
     constructor({ manifestUrl = DEFAULT_MANIFEST_URL, readJson = defaultReadJson } = {}) {
         this.manifestUrl = manifestUrl instanceof URL
@@ -148,14 +157,8 @@ export class BrandRepository {
     }
 
     async getByDisplayName(displayName) {
-        const normalized = normalizeLookup(displayName, "displayName");
         const brands = await this.getAll();
-        const matches = brands.filter((brand) => [brand.displayName, ...brand.aliases]
-            .some((name) => name.toLowerCase() === normalized));
-        if (matches.length > 1) {
-            throw new Error(`Atlas brand display name is ambiguous: ${displayName}`);
-        }
-        return matches[0] ?? null;
+        return resolveBrandByDisplayName(brands, displayName);
     }
 
     async exists(brandId) {

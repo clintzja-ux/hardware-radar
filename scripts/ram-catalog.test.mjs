@@ -9,9 +9,10 @@ const publicationWorkspaceRoot = path.resolve(process.env.HARDWARE_RADAR_PUBLICA
 const read = (relativePath) => readFile(path.join(relativePath.startsWith("public/") ? publicationWorkspaceRoot : root, relativePath), "utf8");
 const manifest = JSON.parse(await read("packages/atlas/atlas-manifest.json"));
 const products = await Promise.all(manifest.products.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
+const brands = await Promise.all(manifest.brands.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
 const publicProducts = products.filter(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY");
-const catalog = createRamCatalogProjection(products);
-const replay = createRamCatalogProjection([...products].reverse());
+const catalog = createRamCatalogProjection(products, { brands });
+const replay = createRamCatalogProjection([...products].reverse(), { brands: [...brands].reverse() });
 
 assert.equal(catalog.schemaVersion, "1.0");
 assert.equal(catalog.catalogType, "ATLAS_RAM_PRODUCT_CATALOG");
@@ -24,6 +25,10 @@ const unknownLifecycle = structuredClone(products[0]);
 unknownLifecycle.governance.lifecycleStatus = "UNKNOWN";
 unknownLifecycle.governance.publicationStatus = "UNKNOWN";
 assert.equal(createRamCatalogProjection([unknownLifecycle]).productCount, 0);
+const unresolvedBrand = structuredClone(publicProducts[0]);
+unresolvedBrand.identity.brand = "Unresolved Fixture Brand";
+unresolvedBrand.identity.displayName = "Unresolved Fixture Brand RAM";
+assert.equal(createRamCatalogProjection([unresolvedBrand], { brands }).products[0].brand, "Unresolved Fixture Brand", "Unresolved public brands must preserve established projection behavior.");
 assert.deepEqual(replay, catalog, "Catalog projection must not depend on manifest input order.");
 assert.equal(Object.isFrozen(catalog), true);
 assert.ok(catalog.products.every((item) => item.capacityGb === item.moduleCount * item.capacityPerModuleGb));
@@ -44,6 +49,12 @@ const compareCatalogText = (left, right) => {
 const expectedBrandFilters = [...new Set(catalog.products.map((item) => item.brand))].sort(compareCatalogText);
 assert.deepEqual(catalog.filters.brands, expectedBrandFilters);
 assert.deepEqual(replay.filters.brands, expectedBrandFilters, "Case-equivalent brand labels must remain deterministic across manifest replay.");
+assert.ok(catalog.filters.brands.includes("TEAMGROUP"), "The canonical TEAMGROUP display label must be public.");
+assert.equal(catalog.filters.brands.includes("TeamGroup"), false, "Case-equivalent TEAMGROUP labels must not split the public brand filter.");
+const teamgroupProductIds = publicProducts.filter((product) => product.identity.brand.toLowerCase() === "teamgroup").map((product) => product.identity.atlasProductId).sort();
+assert.deepEqual(catalog.products.filter((product) => product.brand === "TEAMGROUP").map((product) => product.atlasProductId).sort(), teamgroupProductIds);
+assert.ok(catalog.filters.brands.includes("ADATA"), "ADATA must remain a distinct commercial product label.");
+assert.ok(catalog.filters.brands.includes("XPG"), "XPG must remain a distinct commercial product label.");
 assert.deepEqual(catalog.filters.memoryTypes, [...new Set(catalog.products.map((item) => item.memoryType))].sort());
 assert.deepEqual(catalog.filters.capacitiesGb, [...new Set(catalog.products.map((item) => item.capacityGb))].sort((left, right) => left - right));
 
@@ -67,7 +78,9 @@ assert.ok(releasedCatalog.productCount <= catalog.productCount, "A release-bound
 const canonicalById = new Map(catalog.products.map((item) => [item.atlasProductId, item]));
 for (const item of releasedCatalog.products) {
     const serializedCanonical = JSON.parse(JSON.stringify(canonicalById.get(item.atlasProductId)));
-    assert.deepEqual(item, serializedCanonical, `Released catalog identity drifted for ${item.atlasProductId}.`);
+    assert.equal(item.brand.toLowerCase(), serializedCanonical.brand.toLowerCase(), `Released catalog brand identity drifted for ${item.atlasProductId}.`);
+    assert.equal(item.displayName.toLowerCase(), serializedCanonical.displayName.toLowerCase(), `Released catalog display identity drifted for ${item.atlasProductId}.`);
+    assert.deepEqual({ ...item, brand: serializedCanonical.brand, displayName: serializedCanonical.displayName }, serializedCanonical, `Released catalog identity drifted for ${item.atlasProductId}.`);
 }
 const releasedTimetec = releasedCatalog.products.find((item) => item.atlasProductId === "ram_timetec_76tt26nus2r8_16gk2");
 assert.equal(Object.hasOwn(releasedTimetec, "productFamily"), false, "Undefined optional productFamily values must remain omitted from public JSON.");
