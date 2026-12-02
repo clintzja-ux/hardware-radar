@@ -18,11 +18,11 @@ Hardware Radar has completed the approximately 200-product RAM breadth milestone
 | RAM catalog breadth / Batch 006 | Published and historically accepted | Maintain through ordinary governed routines; do not reopen catalog architecture. |
 | Canonical brand presentation | Merged | Keep `TEAMGROUP` canonical; keep ADATA and XPG distinct. |
 | December SEO baseline | Measured | Recheck equivalent periods and eight priority URLs on December 16. |
-| SEO-001 Market Terminal | Authorized, not completed | Implement the existing-route server-rendered summary and evidence-gated matched-product cohorts in a current-main-based branch. |
+| SEO-001 Market Terminal | Explicitly approved, not merged | Implement the existing-route server-rendered summary and evidence-gated matched-product cohorts in a current-main-based branch. |
 | SSD Milestone 1 | Merged | Preserve category/schema and exact identity contracts. |
 | SSD Milestone 2 | Merged | Preserve shared acquisition and category-aware market-evidence contracts. |
-| SSD Milestone 3A evidence | Pushed, pending review/merge | Review 18 verified candidates and two explicit deferrals before any admission. |
-| Public SSD experience | Pending later milestone | Add projection/pages/generation/verification through existing publication mechanisms. |
+| SSD Milestone 3A evidence | Completed and merged | Preserve 18 verified products, 18 destination candidates, and two explicit deferrals from approved commit `67596256cc9bee9f723fc0592437ddf2d78d868f` / canonical squash `5346f87e820132b8b01a71e8e2f805c27f2513c3`. |
+| SSD Milestone 3B public catalog/shared release | Authorized, not implemented | Reuse existing projection, generation, Sentinel, and shared-release mechanisms; do not imply activation or operational authority. |
 | SSD operations | Not authorized | Establish explicit category mandate coverage before acquisition or publication. |
 | Compass | Subsequent | Begin only when a bounded purchasing-intelligence question and evidence contract are approved. |
 
@@ -41,7 +41,7 @@ Hardware Radar has completed the approximately 200-product RAM breadth milestone
 1. Review the December continuity and SSD evidence pull requests.
 2. Complete and review SEO-001 independently of SSD work.
 3. Perform the December 16 SEO review; use the measured change to select the next organic-growth increment.
-4. Prepare SSD draft admission only after evidence and brand-registration prerequisites are approved.
+4. Implement the authorized SSD Milestone 3B integration from the merged manufacturer-evidence baseline; keep admission, activation, acquisition, and publication separately governed.
 5. Continue routine governed RAM operations throughout; no roadmap entry grants operational authority.
 
 ---

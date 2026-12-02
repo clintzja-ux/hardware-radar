@@ -154,7 +154,7 @@ The repository distinguishes `implemented`, `tested`, `selected`, `configured`, 
 ## Roadmap
 
 - **Current:** maintain the 199-product governed RAM experience and ordinary Forge routine; use measured search and commercial evidence to improve consumer value.
-- **Active authorized work:** SEO-001 enhancements to the existing RAM Market Terminal. Authorization is not completion; consult current Git/worktree evidence.
+- **Active authorized work:** SEO-001 enhancements to the existing RAM Market Terminal and SSD Milestone 3B public-catalog/shared-release integration. Authorization is not completion; consult current Git/worktree evidence. SSD Milestone 3A manufacturer verification is complete and merged with 18 admission-ready products, 18 verified destination candidates, and two deferrals.
 - **Second category:** SSD domain and market-evidence foundations are merged. Pilot manufacturer/destination evidence is pending review; public routes, production admission, and operational mandates remain later boundaries.
 - **Next review:** December 16 Search Console comparison using equivalent periods and the eight submitted priority URLs.
 - **Subsequent:** Compass purchasing intelligence after the Market Terminal, search, and SSD pilot foundations are proven.
