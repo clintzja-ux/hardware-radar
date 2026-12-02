@@ -313,3 +313,43 @@ CONTENT-006 completes the initial editorial rollout through link, metadata, sche
 Editorial source parsing is text-semantic: repository-supported LF and CRLF line endings produce the same validated metadata and deterministic output, while missing or malformed front-matter delimiters remain fail closed. Canonical Atlas and policy byte hashes remain a separate byte-identity concern.
 
 The certified launch inventory remains six editorial routes and five substantive RAM articles. No new article, taxonomy, schema authority, recommendation, product Pick, price claim, third-party widget, image payload, or market-system behavior was added. The cluster remains static, readable without JavaScript, and governed by ADR-056.
+
+## 25. December 2, 2026 organic-search baseline
+
+This is the measurement baseline for the next editorial/SEO review, not a promise of traffic or indexing.
+
+### Search performance and observed intent
+
+The previous-three-month Search Console report contained 231 impressions, two clicks, 0.9% CTR, average position 33.1, 52 reported queries, and 46 impression-bearing pages. Observed themes were best/cheapest/current RAM prices, RAM comparison and tracking, charts/history, and exact manufacturer part numbers. The two clicks landed on the Lexar `LD4S16G32C22ST-HGN` and Silicon Power `SP064GXLWU60AFDJ` product pages. These are early relevance signals only.
+
+### Indexing and sitemap evidence
+
+The November 26 indexing report recorded 66 indexed and 139 not indexed: 111 discovered but not indexed, 21 excluded by `noindex`, five redirects, one proper alternate canonical, one crawled but not indexed, and no duplicate-without-user-canonical pages. All 21 `noindex` entries in the operator-supplied export were parameterized RAM comparison URLs; no canonical product page was present. The 111 discovered URLs included discovery pages, guides, and products, and the count remained 111 from approximately October 23 through November 26. December 31, 1969 crawl dates are missing-date placeholders. No systemic product-generation or canonical-page `noindex` defect was demonstrated.
+
+The sitemap at `https://cheapestram.com/sitemap.xml` was resubmitted December 2. Search Console reported Success, 218 discovered pages rather than the previous 178, and a December 2 last-read date. The indexing report predates this expansion, so no definitive sitemap indexing rate may be calculated from the two reports.
+
+### Rich Results sample
+
+Four live tests crawled successfully and produced valid breadcrumbs:
+
+- [Crucial `CT8G4SFRA32A`](https://search.google.com/test/rich-results/result?id=gMqWCuCfUF2SXu34WXuBsA): historical-only; Product snippet correctly ineligible without a qualifying Offer, Review, or AggregateRating.
+- [Lexar `LD4S16G32C22ST-HGN`](https://search.google.com/test/rich-results/result?id=60ivQUSK0pcd6IpMspz_ug): valid Product snippet; merchant listing lacked an image.
+- [Silicon Power `SP064GXLWU60AFDJ`](https://search.google.com/test/rich-results/result?id=su3Me9BdEbhnZooWIFOzIA): valid Product snippet; merchant listing lacked an image.
+- [G.SKILL `F4-3600C18D-16GVK`](https://search.google.com/test/rich-results/result?id=JkG5hgSv4_ya_vFdKPH_kQ): valid Product snippet; merchant listing lacked an image.
+
+This bounded sample supports no structured-data rewrite and no claim of catalog-wide correctness, indexing, or guaranteed rich-result display. Genuine reviews, ratings, and merchant-listing images remain absent or deferred; never fabricate them. Duplicated brand prefixes in some structured product names remain a minor deferred refinement.
+
+### Priority requests and next review
+
+The operator submitted indexing requests on December 2 for exactly these eight URLs:
+
+1. `https://cheapestram.com/ram/`
+2. `https://cheapestram.com/ddr5`
+3. `https://cheapestram.com/sodimm`
+4. `https://cheapestram.com/guides/ram/`
+5. `https://cheapestram.com/guides/ram/ddr4-vs-ddr5/`
+6. `https://cheapestram.com/guides/ram/16gb-vs-32gb/`
+7. `https://cheapestram.com/guides/ram/check-ram-compatibility/`
+8. `https://cheapestram.com/guides/ram/ram-speed-cas-latency/`
+
+Do not repeatedly resubmit them. Review again December 16, 2026 using equivalent 14-day periods: compare indexed/unindexed and discovered counts, inspect all eight URLs, confirm sitemap processing, compare impressions/clicks/CTR/position, review query and landing-page distribution, and reassess Product-snippet reporting. The operator's ChatGPT reminder owns the reminder; Hardware Radar scheduling is unchanged.
