@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { validateRamTerminalPublicIntelligence } from "../packages/mercury/historical-admission/RamTerminalPublicIntelligence.js";
 import { formatHistorySpan, formatMarketDate, formatMovement, formatProductName, renderTerminalRow, sortTerminalRows } from "../public/js/modules/ramTerminal.js";
+import { renderRamTerminalPage } from "./ram-terminal-publishing.mjs";
 
 const read = path => readFile(path, "utf8");
 const artifact = JSON.parse(await read("public/data/ram-terminal.json"));
@@ -63,4 +64,16 @@ assert.match(sparseRow, /aria-label="No previous comparable observation">—<\/s
 assert.match(sparseRow, /aria-label="No latest comparable observation">—<\/span>/);
 assert.match(sparseRow, /Insufficient history/);
 assert.doesNotMatch(sparseRow, /Unavailable/);
+const enhanced = renderRamTerminalPage({ ...artifact, historicalIndexes: [
+    { cohortId: "DDR5_32GB_2X16_DESKTOP", label: "32GB DDR5 desktop (2×16GB)", state: "AVAILABLE", eligibleProductCount: 8, publishedLinkCount: 2, suppressedLinkCount: 1, minimumMatchedProducts: 5, points: [{ date: "2026-11-01", value: 100, segment: 1, matchedProductCount: 7, chainBreak: false }, { date: "2026-11-02", value: 98.5, segment: 1, matchedProductCount: 6, chainBreak: false }, { date: "2026-11-03", value: 100, segment: 2, matchedProductCount: 4, chainBreak: true }], links: [{ from: "2026-11-01", to: "2026-11-02", status: "PUBLISHED", matchedProductCount: 6 }, { from: "2026-11-02", to: "2026-11-03", status: "SUPPRESSED_INSUFFICIENT_MATCHES", matchedProductCount: 4 }] },
+    { cohortId: "DDR5_64GB_2X32_DESKTOP", label: "64GB DDR5 desktop (2×32GB)", state: "SUPPRESSED_INSUFFICIENT_MATCHED_HISTORY", eligibleProductCount: 4, publishedLinkCount: 0, suppressedLinkCount: 0, minimumMatchedProducts: 5, points: [], links: [] }
+] });
+assert.match(enhanced, /<title>RAM Price Trends & Market Indexes \| Hardware Radar<\/title>/);
+assert.match(enhanced, /RAM prices at a glance/);
+assert.match(enhanced, /Desktop RAM price indexes/);
+assert.match(enhanced, /at least five distinct products/);
+assert.match(enhanced, /32GB DDR5 desktop \(2×16GB\)/);
+assert.match(enhanced, /Not published:<\/strong> 64GB DDR5 desktop/);
+assert.match(enhanced, /href="\.\.\/\.\.\/ddr5\.html">Compare DDR5 RAM<\/a>/);
+assert.doesNotMatch(enhanced, /application\/ld\+json/);
 console.log("RAM Market Terminal static route and public artifact contract passed.");

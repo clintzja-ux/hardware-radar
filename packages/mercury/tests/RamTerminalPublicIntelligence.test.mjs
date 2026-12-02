@@ -80,7 +80,7 @@ assert.equal(sparse.lenses.ALL_RAM.currentMarket.state, "INSUFFICIENT_MARKET_COH
 assert.equal(sparse.lenses.ALL_RAM.currentMarket.medianCurrentItemPrice, null);
 assert.equal(sparse.lenses.ALL_RAM.currentMarket.lowestCurrentItemPrice, 10);
 
-const historical = ({ id, time, price, comparable = true, source = "DATAFORSEO_AMAZON", condition = "NEW" }) => createHistoricalObservation({ factLevel: true, observationId: createHistoricalObservationId(id), atlasProductId: "ram_fixture_0", retailerId: "RETAILER-0001", marketplace: "amazon.com", observationTime: time, admittedAt: time, market: { sellerName: "Amazon", sourceUrl: "https://example.com", basePrice: price, totalPrice: null, shipping: null, tax: null, currency: "USD", condition, availability: "in_stock" }, provenance: { retainedEvidenceId: id, provider: "DATAFORSEO", source, rawPayloadReference: `fixture:${id}`, acquisition: { type: "REUSABLE_IDENTITY_REPEAT", atlasProductId: "ram_fixture_0", sourceId: source, operation: "AMAZON_SELLERS", reusableIdentityRecordId: "identity", reusableIdentityDigest: "digest", sourceRightsProfileDigest: "rights", preparedObservationId: "prepared", repeatAuthorizationId: "auth", paidActionIntentId: "intent", acquisitionCycleId: "cycle", observationCycle: "obs-cycle", providerTaskId: "task", canonicalResultId: "result", canonicalResultDigest: "result-digest", lineageBindingDigest: "lineage" } }, observedMerchant: { resolutionState: "RESOLVED" }, comparability: { classification: comparable ? "STANDALONE_COMPARABLE" : "UNKNOWN_COMPARABILITY", standaloneEligible: comparable, reasons: comparable ? [] : ["UNKNOWN"] }, admittedBy: "test", idempotencyKey: id });
+const historical = ({ id, time, price, productId = "ram_fixture_0", comparable = true, source = "DATAFORSEO_AMAZON", condition = "NEW" }) => createHistoricalObservation({ factLevel: true, observationId: createHistoricalObservationId(id), atlasProductId: productId, retailerId: "RETAILER-0001", marketplace: "amazon.com", observationTime: time, admittedAt: time, market: { sellerName: "Amazon", sourceUrl: "https://example.com", basePrice: price, totalPrice: null, shipping: null, tax: null, currency: "USD", condition, availability: "in_stock" }, provenance: { retainedEvidenceId: id, provider: "DATAFORSEO", source, rawPayloadReference: `fixture:${id}`, acquisition: { type: "REUSABLE_IDENTITY_REPEAT", atlasProductId: productId, sourceId: source, operation: "AMAZON_SELLERS", reusableIdentityRecordId: "identity", reusableIdentityDigest: "digest", sourceRightsProfileDigest: "rights", preparedObservationId: "prepared", repeatAuthorizationId: "auth", paidActionIntentId: "intent", acquisitionCycleId: "cycle", observationCycle: "obs-cycle", providerTaskId: "task", canonicalResultId: "result", canonicalResultDigest: "result-digest", lineageBindingDigest: "lineage" } }, observedMerchant: { resolutionState: "RESOLVED" }, comparability: { classification: comparable ? "STANDALONE_COMPARABLE" : "UNKNOWN_COMPARABILITY", standaloneEligible: comparable, reasons: comparable ? [] : ["UNKNOWN"] }, admittedBy: "test", idempotencyKey: id });
 const historyRows = [historical({ id: "h1", time: "2026-09-01T00:00:00Z", price: 100 }), historical({ id: "h2", time: "2026-09-02T00:00:00Z", price: 90 }), historical({ id: "h3", time: "2026-09-02T00:00:00Z", price: 80 }), historical({ id: "h4", time: "2026-09-03T00:00:00Z", price: 70, comparable: false }), historical({ id: "rakuten", time: "2026-09-04T00:00:00Z", price: 1, source: "RAKUTEN_SAMPLE_RESEARCH" })];
 const signals = await createRamTerminalPublicIntelligence({ catalog: { products: miniProducts.slice(0, 1) }, currentRetail: { state: "NO_QUALIFYING_CURRENT_PRICE", products: [] }, historicalRepository: { getAll: async () => historyRows }, asOf });
 const signal = signals.lenses.ALL_RAM.productRows[0].history;
@@ -100,4 +100,22 @@ assert.equal(independentRow.history.previousComparableObservation.itemPriceUsd, 
 assert.equal(independentRow.history.changeFromPreviousAmount, -10);
 assert.equal(independentRow.history.movement, "DOWN");
 assert.equal(independentRow.current.itemPriceUsd < independentRow.history.observedMinimumItemPrice, true);
+
+const cohortProducts = miniProducts.map(product => ({ ...product, capacityGb: 32, capacityPerModuleGb: 16 }));
+const cohortHistory = [];
+for (let product = 0; product < 6; product += 1) cohortHistory.push(historical({ id: `index-a-${product}`, productId: `ram_fixture_${product}`, time: "2026-09-01T10:00:00Z", price: 100 + product }));
+for (let product = 0; product < 5; product += 1) cohortHistory.push(historical({ id: `index-b-${product}`, productId: `ram_fixture_${product}`, time: "2026-09-02T11:00:00Z", price: 90 + product }));
+for (let product = 1; product < 6; product += 1) cohortHistory.push(historical({ id: `index-c-${product}`, productId: `ram_fixture_${product}`, time: "2026-09-03T12:00:00Z", price: 95 + product }));
+const indexed = await createRamTerminalPublicIntelligence({ catalog: { products: cohortProducts }, currentRetail: { state: "NO_QUALIFYING_CURRENT_PRICE", products: [] }, historicalRepository: { getAll: async () => cohortHistory }, asOf });
+const ddr5Index = indexed.historicalIndexes.find(index => index.cohortId === "DDR5_32GB_2X16_DESKTOP");
+assert.equal(ddr5Index.state, "AVAILABLE");
+assert.equal(ddr5Index.minimumMatchedProducts, 5);
+assert.equal(ddr5Index.links[0].status, "PUBLISHED");
+assert.equal(ddr5Index.links[0].matchedProductCount, 5);
+assert.equal(ddr5Index.links[1].status, "SUPPRESSED_INSUFFICIENT_MATCHES");
+assert.equal(ddr5Index.links[1].matchedProductCount, 4);
+assert.equal(ddr5Index.points.at(-1).chainBreak, true);
+assert.equal(ddr5Index.points.at(-1).segment, 2);
+assert.equal(indexed.historicalIndexes.find(index => index.cohortId === "DDR5_64GB_2X32_DESKTOP").state, "SUPPRESSED_INSUFFICIENT_MATCHED_HISTORY");
+assert.equal(validateRamTerminalPublicIntelligence(indexed).valid, true);
 console.log(`Mercury RAM Terminal public intelligence contract passed: ${terminalAdmitted.length} admitted, ${chronology.eligibleObservationCount} comparable, ${currentlyPricedProducts} currently priced.`);
