@@ -10,7 +10,7 @@ const stable = value => Array.isArray(value) ? `[${value.map(stable).join(",")}]
 const hash = value => crypto.createHash("sha256").update(stable(value)).digest("hex");
 const freeze = value => { if (value && typeof value === "object" && !Object.isFrozen(value)) { Object.freeze(value); for (const child of Object.values(value)) freeze(child); } return value; };
 const validTime = value => typeof value === "string" && Number.isFinite(Date.parse(value));
-const activeReady = product => product?.identity?.productType === "ram" && product?.governance?.lifecycleStatus === "ACTIVE" && product?.governance?.publicationStatus === "READY";
+const activeReady = product => ["ram","ssd"].includes(product?.identity?.productType) && product?.governance?.lifecycleStatus === "ACTIVE" && product?.governance?.publicationStatus === "READY";
 const modeRank = mode => CURRENT_RETAIL_SOURCE_MODES.indexOf(mode);
 const retailerKey = (retailers, retailerId) => {
     const explicit = retailers.find(item => item.id === retailerId)?.name;
@@ -43,7 +43,7 @@ export function createCurrentRetailRefreshPortfolio({ products, destinations, re
         try { validUrl = new URL(destination.destinationUrl).protocol === "https:"; } catch {}
         const retailer = retailerKey(retailers, destination.retailerId);
         if (!/^mer_dest_[a-f0-9]{24}$/.test(destination.destinationId ?? "") || !validUrl || !retailer) { excluded.push({ destinationId: destination.destinationId ?? null, reason: "DESTINATION_INVALID" }); continue; }
-        const context = freeze({ atlasProductId: destination.atlasProductId, retailerId: destination.retailerId, retailer, destinationId: destination.destinationId, destinationUrl: destination.destinationUrl, retailerListingId: destination.retailerListingId ?? null, marketplace: destination.marketplace, asOf });
+        const context = freeze({ atlasProductId: destination.atlasProductId, retailerId: destination.retailerId, retailer, destinationId: destination.destinationId, destinationUrl: destination.destinationUrl, retailerListingId: destination.retailerListingId ?? null, marketplace: destination.marketplace, ...(product.identity.productType==="ssd"?{productType:"ssd",productIdentity:{manufacturerPartNumber:product.identity.manufacturerPartNumber,capacityGb:product.extension.data.capacity.capacityGb,interface:product.extension.data.classification.interface,transport:product.extension.data.classification.transport,formFactor:product.extension.data.classification.formFactor,m2LengthMm:product.extension.data.classification.m2LengthMm,hasHeatsink:product.extension.data.variant.hasHeatsink,standaloneDrive:product.extension.data.variant.standaloneDrive},destinationProductIdentity:destination.binding?.productIdentity??null}:{}), asOf });
         const capable = orderedAdapters.filter(adapter => adapter.mode !== "UNAVAILABLE" && adapter.mode !== "MANUAL_ONLY" && adapter.supports(context) === true);
         const selected = capable[0] ?? null;
         if (!selected) { excluded.push({ destinationId: destination.destinationId, reason: "AUTOMATED_SOURCE_UNAVAILABLE" }); continue; }

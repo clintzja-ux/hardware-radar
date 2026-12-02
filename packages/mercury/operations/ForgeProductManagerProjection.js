@@ -67,9 +67,10 @@ export function createForgeProductManagerProjection({ asOf, products, brands = [
     const currentIds = currentProductIds(currentSnapshot), history = historyCounts(historicalObservations), affiliates = new Map(affiliateRows.map(row => [row.atlasProductId, row]));
     const items = [...products].sort((left, right) => left.identity.atlasProductId.localeCompare(right.identity.atlasProductId)).map(product => {
         const id = product.identity.atlasProductId, destinations = destinationProjection({ productId: id, records: destinationSource.records, effective: destinationSource.effective, affiliateRow: affiliates.get(id) });
-        const data = product.extension?.data ?? {}, capacity = data.capacity ?? {}, classification = data.classification ?? {};
+        const data = product.extension?.data ?? {}, capacity = data.capacity ?? {}, classification = data.classification ?? {},isSsd=product.identity.productType==="ssd";
         return {
             atlasProductId: id,
+            productType: product.identity.productType,
             brand: product.identity.brand,
             manufacturer: product.identity.manufacturer,
             manufacturerPartNumber: product.identity.manufacturerPartNumber,
@@ -81,19 +82,23 @@ export function createForgeProductManagerProjection({ asOf, products, brands = [
             specifications: clone(data),
             facets: {
                 memoryType: classification.memoryType ?? null,
+                interface: classification.interface ?? null,
+                transport: classification.transport ?? null,
                 formFactor: classification.formFactor ?? null,
+                m2LengthMm: classification.m2LengthMm ?? null,
                 capacityGb: capacity.capacityGb ?? null,
                 moduleCount: capacity.moduleCount ?? null,
-                capacityPerModuleGb: capacity.capacityPerModuleGb ?? null
+                capacityPerModuleGb: capacity.capacityPerModuleGb ?? null,
+                hasHeatsink:data.variant?.hasHeatsink??null
             },
-            capacityInvariantValid: Number(capacity.capacityGb) === Number(capacity.moduleCount) * Number(capacity.capacityPerModuleGb),
+            capacityInvariantValid: isSsd?Number.isInteger(Number(capacity.capacityGb))&&Number(capacity.capacityGb)>0:Number(capacity.capacityGb) === Number(capacity.moduleCount) * Number(capacity.capacityPerModuleGb),
             destinations,
             retailerCoverage: [...new Set(destinations.map(value => value.retailerId))].sort(),
             current: { available: currentIds.has(id) },
             history: { available: (history.get(id) ?? 0) > 0, observationCount: history.get(id) ?? 0 },
             issues: [
                 ...(destinations.length ? [] : ["RETAILER_DESTINATION_MISSING"]),
-                ...(!Number(capacity.capacityGb) || Number(capacity.capacityGb) !== Number(capacity.moduleCount) * Number(capacity.capacityPerModuleGb) ? ["CAPACITY_INVARIANT_INVALID"] : []),
+                ...(!Number(capacity.capacityGb) || (!isSsd&&Number(capacity.capacityGb) !== Number(capacity.moduleCount) * Number(capacity.capacityPerModuleGb)) ? ["CAPACITY_INVARIANT_INVALID"] : []),
                 ...destinations.filter(value => value.affiliate.status === "REVIEW_REQUIRED").map(() => "AFFILIATE_REVIEW_REQUIRED")
             ]
         };

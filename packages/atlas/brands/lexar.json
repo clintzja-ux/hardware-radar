@@ -10,16 +10,17 @@
   "status": "ACTIVE",
   "aliases": [],
   "supportedCategories": [
-    "CAT-RAM"
+    "CAT-RAM",
+    "CAT-SSD"
   ],
   "provenance": {
-    "sourceUrl": "https://www.lexar.com/",
-    "retrievedAt": "2026-10-04T00:00:00Z",
-    "verifiedBy": "system:atlas-ram-coverage-expansion-batch-a-p1",
+    "sourceUrl": "https://americas.lexar.com/products/ssd/",
+    "retrievedAt": "2026-12-02T00:00:00Z",
+    "verifiedBy": "system:ssd-market-evidence-m2",
     "verificationStatus": "VERIFIED"
   },
   "metadata": {
     "createdAt": "2026-10-04T00:00:00Z",
-    "updatedAt": "2026-10-04T00:00:00Z"
+    "updatedAt": "2026-12-02T00:00:00Z"
   }
 }
