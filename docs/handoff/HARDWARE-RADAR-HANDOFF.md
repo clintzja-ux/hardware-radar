@@ -14,6 +14,10 @@ Canonical orientation sources include [product-bible.md](../../product-bible.md)
 
 The RAM MVP is Hardware Radar's first product surface within a long-term hardware intelligence platform and buying-assistant direction. MVP scope reductions are deferrals, not abandonment of the broader Atlas, Mercury, Compass, Echo, Aurora, Forge, Beacon, and Gateway direction unless an accepted decision explicitly says otherwise. The governing rule is **Protect the architecture; defer the capability.** Long-term vision does not authorize speculative implementation: every future capability still requires an explicit approved increment or task. Hardware Radar operates as a small product program with parallel tracks; a track may proceed independently until it reaches another owner's boundary, which requires that owner's governed artifact, contract, decision, or explicit operator action. Future agents must use the [product evolution and scope doctrine](../products/HARDWARE-RADAR-PRODUCT-EVOLUTION.md) when interpreting MVP scope and current execution tracks.
 
+As of December 2, 2026, the immediate product direction is consumer value and organic growth: preserve the fast cheapest-RAM experience, continue governed RAM operations, improve the existing Market Terminal and search discovery, advance SSD as the second category, and defer broader Compass purchasing intelligence until its evidence and ownership are explicit. The approximately 200-product RAM breadth milestone is complete. Publication architecture, retailer-overlap research, shipping/tax treatment, and canonical brand presentation are settled unless a new operational defect is demonstrated.
+
+For exact repository/runtime/publication identities, the accepted-release distinction, December 2 Search Console and Rich Results evidence, merged and pending SSD milestones, SEO-001 status, deferred limitations, and next actions, start with [CURRENT-STATE.md](./CURRENT-STATE.md), section **December 2, 2026 continuity baseline**. That section is the canonical handoff to provide to a new ChatGPT or Codex session; older entries remain historical evidence rather than the present baseline.
+
 ## Established product and engineering principles
 
 - Optimize for purchasing-decision usefulness, confidence, simplicity, and trust before revenue.
@@ -149,11 +153,12 @@ The repository distinguishes `implemented`, `tested`, `selected`, `configured`, 
 
 ## Roadmap
 
-- **Current:** trusted RAM catalog and public static experience; the fixed 100-product RAM operational stage is formally complete, with a governed Mercury market/history pipeline and certified Forge operations projection; Beacon/Gateway product-interest and operational governance through DF005-X remains fail closed for production onboarding.
-- **Near-term:** complete explicit alert sender/domain onboarding decisions, then design separately authorized Cloudflare/DNS/binding deployment steps; build the selected Worker/D1 backend before any browser connection.
-- **Medium-term:** connect governed first-party interest collection, expand historical-price and filtering experiences, add retailers only through rights/identity/promotion governance, and continue moving Forge workflows onto certified Mercury boundaries.
-- **Long-term:** expand beyond RAM to SSDs, CPUs, GPUs, motherboards, and other hardware; develop compatibility, recommendation, explanation, API, and conversational-assistant capabilities on the same ownership boundaries.
-- **Deferred:** user accounts, social/forums, mobile apps, public AI chat, arbitrary browser-controlled email, unattended LIVE acquisition, and automation lacking explicit certified policy.
+- **Current:** maintain the 199-product governed RAM experience and ordinary Forge routine; use measured search and commercial evidence to improve consumer value.
+- **Active authorized work:** SEO-001 enhancements to the existing RAM Market Terminal and SSD Milestone 3B public-catalog/shared-release integration. Authorization is not completion; consult current Git/worktree evidence. SSD Milestone 3A manufacturer verification is complete and merged with 18 admission-ready products, 18 verified destination candidates, and two deferrals.
+- **Second category:** SSD domain and market-evidence foundations are merged. Pilot manufacturer/destination evidence is pending review; public routes, production admission, and operational mandates remain later boundaries.
+- **Next review:** December 16 Search Console comparison using equivalent periods and the eight submitted priority URLs.
+- **Subsequent:** Compass purchasing intelligence after the Market Terminal, search, and SSD pilot foundations are proven.
+- **Deferred:** Beacon production browser transport, duplicate analytics, merchant-listing image work, fabricated reviews/ratings, broad brand normalization, new publication architecture, and unsupported automation.
 
 No roadmap item is a deployment promise or authorization.
 
