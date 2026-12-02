@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { projectRakutenCatalogState, reduceRakutenDeltaRecords } from "./RakutenCatalogStateProjection.js";
 import { createCurrentOfferIdentity, normalizeSellerAttribution } from "./CurrentOfferModel.js";
 import defaultSourceRightsRegistry from "../rights/SourceRightsRegistry.js";
+import {assessSsdMarketEvidenceIdentity} from "./SsdMarketEvidenceQualification.js";
 
 export const RAKUTEN_NEWEGG_SOURCE = "RAKUTEN_NEWEGG_PRODUCT_CATALOG";
 export const RAKUTEN_NEWEGG_CONDITION_POLICY_VERSION = "RAKUTEN-NEWEGG-CONTEXTUAL-RETAIL-CONDITION-P1-1.0";
@@ -143,6 +144,10 @@ export function createRakutenNeweggProductFeedAdapter({ records, catalogFiles = 
             if (applicable.length === 0) return { type: "OUTCOME", status: "SOURCE_UNAVAILABLE" };
             if (applicable.length !== 1) return { type: "OUTCOME", status: "INVALID_SOURCE_RESULT" };
             const { record, evidence, match } = applicable[0];
+            if(context.productType==="ssd"){
+                const qualification=assessSsdMarketEvidenceIdentity({product:{identity:{productType:"ssd",atlasProductId:context.atlasProductId,manufacturerPartNumber:context.productIdentity?.manufacturerPartNumber},extension:{extensionType:"ssd",data:{classification:{interface:context.productIdentity?.interface,transport:context.productIdentity?.transport,formFactor:context.productIdentity?.formFactor,m2LengthMm:context.productIdentity?.m2LengthMm},capacity:{capacityGb:context.productIdentity?.capacityGb},variant:{hasHeatsink:context.productIdentity?.hasHeatsink,condition:"NEW",standaloneDrive:context.productIdentity?.standaloneDrive}}}},destination:{atlasProductId:context.atlasProductId,binding:{manufacturerPartNumber:match.destination?.binding?.manufacturerPartNumber,productIdentity:context.destinationProductIdentity}},retailerEvidence:{condition:assessRakutenNeweggCondition(record,{feedProfile:evidence?.feedProfile??feedProfile}).condition}});
+                if(!qualification.eligible)return {type:"OUTCOME",status:"INVALID_SOURCE_RESULT",reasons:qualification.reasons};
+            }
             if (record.currency !== "USD") return { type: "OUTCOME", status: "INVALID_SOURCE_RESULT" };
             const condition = assessRakutenNeweggCondition(record, { feedProfile: evidence?.feedProfile ?? feedProfile });
             if (record.modification === "D") {

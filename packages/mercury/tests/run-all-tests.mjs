@@ -8,6 +8,7 @@ const testModules = [
     "./ProductionFlatRetailerDestinationRepository.test.mjs",
     "./ForgeTrustedOperatorSelfService.test.mjs",
     "./ForgeSsdDraftHandling.test.mjs",
+    "./SsdMarketEvidenceIntegration.test.mjs",
     "./ForgeGovernedProductOnboarding.test.mjs",
     "./ForgeDraftIdentityCorrection.test.mjs",
     "./ForgeDraftIdentityDestinationCoordination.test.mjs",

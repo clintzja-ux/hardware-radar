@@ -13,7 +13,8 @@ const SHORTENER_HOSTS = new Set(["bit.ly", "buff.ly", "cutt.ly", "goo.gl", "ow.l
 const TRACKING_PARAMETERS = new Set(["fbclid", "gclid", "msclkid", "srsltid", "cm_sp", "cm_mmc", "nm_mc", "quicklink"]);
 const PROHIBITED_KEYS = new Set(["price", "currency", "availability", "condition", "shipping", "tax", "discount", "promotion", "cheapest", "currentprice", "recommendation", "pick", "rank", "score", "affiliate", "affiliateenabled", "affiliateurl", "isaffiliatelink"]);
 const TOP_LEVEL_KEYS = new Set(["schemaVersion", "destinationId", "atlasProductId", "retailerId", "marketplace", "destinationType", "destinationUrl", "retailerListingId", "binding", "provenance", "reviewedBy", "reviewedAt", "status", "supersedesDestinationId", "retirementReason", "createdAt", "createdBy", "materialFingerprint"]);
-const BINDING_KEYS = new Set(["manufacturerPartNumber", "method", "scope", "evidenceReferences"]);
+const BINDING_KEYS = new Set(["manufacturerPartNumber", "method", "scope", "evidenceReferences", "productIdentity"]);
+const PRODUCT_IDENTITY_KEYS = new Set(["manufacturerPartNumber", "capacityGb", "interface", "transport", "formFactor", "m2LengthMm", "hasHeatsink", "standaloneDrive"]);
 const PROVENANCE_KEYS = new Set(["sourceType"]);
 const INPUT_KEYS = new Set(["atlasProductId", "retailerId", "marketplace", "destinationType", "destinationUrl", "retailerListingId", "binding", "provenance", "reviewedBy", "reviewedAt", "status", "supersedesDestinationId", "retirementReason", "createdAt", "createdBy"]);
 
@@ -100,6 +101,7 @@ export function validateRetailerDestination(value) {
     try { if (canonicalizeRetailerDestinationUrl(value.destinationUrl) !== value.destinationUrl) errors.push("RETAILER_DESTINATION_URL_NOT_CANONICAL"); } catch (error) { errors.push(error.message); }
     if (value.retailerListingId !== null && !nonBlank(value.retailerListingId)) errors.push("RETAILER_DESTINATION_LISTING_ID_INVALID");
     if (!nonBlank(value.binding?.manufacturerPartNumber) || value.binding?.method !== RETAILER_DESTINATION_BINDING_METHOD || value.binding?.scope !== "EXACT_STANDALONE_PRODUCT" || !Array.isArray(value.binding?.evidenceReferences) || value.binding.evidenceReferences.length === 0 || value.binding.evidenceReferences.some(reference => !nonBlank(reference))) errors.push("RETAILER_DESTINATION_BINDING_INVALID");
+    if(value.binding?.productIdentity!==undefined&&value.binding.productIdentity!==null&&!hasOnly(value.binding.productIdentity,PRODUCT_IDENTITY_KEYS))errors.push("RETAILER_DESTINATION_PRODUCT_IDENTITY_INVALID");
     if (new Set(value.binding?.evidenceReferences ?? []).size !== (value.binding?.evidenceReferences ?? []).length) errors.push("RETAILER_DESTINATION_EVIDENCE_REFERENCES_INVALID");
     if (!RETAILER_DESTINATION_SOURCE_TYPES.includes(value.provenance?.sourceType)) errors.push("RETAILER_DESTINATION_PROVENANCE_INVALID");
     if (!nonBlank(value.reviewedBy) || !validTime(value.reviewedAt) || !validTime(value.createdAt) || !nonBlank(value.createdBy)) errors.push("RETAILER_DESTINATION_AUDIT_INVALID");
@@ -127,7 +129,8 @@ export function createRetailerDestination(input = {}) {
             manufacturerPartNumber: String(input.binding?.manufacturerPartNumber ?? "").trim(),
             method: input.binding?.method,
             scope: input.binding?.scope,
-            evidenceReferences: Array.isArray(input.binding?.evidenceReferences) ? [...input.binding.evidenceReferences] : input.binding?.evidenceReferences
+            evidenceReferences: Array.isArray(input.binding?.evidenceReferences) ? [...input.binding.evidenceReferences] : input.binding?.evidenceReferences,
+            ...(input.binding?.productIdentity == null ? {} : {productIdentity:structuredClone(input.binding.productIdentity)})
         },
         provenance: { sourceType: input.provenance?.sourceType },
         reviewedBy: String(input.reviewedBy ?? "").trim(),
