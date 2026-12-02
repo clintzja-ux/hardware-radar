@@ -1003,7 +1003,7 @@
   "counts": {
     "products": 199,
     "brands": 14,
-    "categories": 1,
+    "categories": 2,
     "retailers": 4
   },
   "brands": [
@@ -1068,6 +1068,10 @@
     {
       "categoryId": "CAT-RAM",
       "path": "categories/ram.json"
+    },
+    {
+      "categoryId": "CAT-SSD",
+      "path": "categories/ssd.json"
     }
   ],
   "retailers": [

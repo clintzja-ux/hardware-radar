@@ -13,7 +13,7 @@ const repository = new CategoryRepository({
 });
 
 const entries = await repository.listCategoryEntries();
-assert.equal(entries.length, 1);
+assert.equal(entries.length, 2);
 assert.equal(entries[0].categoryId, "CAT-RAM");
 assert.equal(Object.isFrozen(entries), true);
 assert.equal(Object.isFrozen(entries[0]), true);
@@ -29,6 +29,7 @@ assert.equal(await repository.getBySlug("RAM"), category);
 assert.equal(await repository.getByProductType("RAM"), category);
 assert.equal(await repository.exists("CAT-RAM"), true);
 assert.equal(await repository.exists("CAT-MISSING"), false);
+assert.equal((await repository.getByProductType("ssd")).categoryId, "CAT-SSD");
 
 const searchResults = await repository.search("memory");
 assert.equal(searchResults.length, 1);
@@ -40,7 +41,7 @@ assert.equal(validationReport.valid, true);
 
 const firstLoad = await repository.getAll();
 const reloaded = await repository.reload();
-assert.equal(reloaded.length, 1);
+assert.equal(reloaded.length, 2);
 assert.notEqual(reloaded, firstLoad);
 
 await assert.rejects(repository.loadCategory("CAT-MISSING"), /Atlas category not found/);

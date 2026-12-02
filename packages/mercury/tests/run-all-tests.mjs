@@ -7,6 +7,7 @@ const testModules = [
     "./AmazonDestinationRelevantStateBinding.test.mjs",
     "./ProductionFlatRetailerDestinationRepository.test.mjs",
     "./ForgeTrustedOperatorSelfService.test.mjs",
+    "./ForgeSsdDraftHandling.test.mjs",
     "./ForgeGovernedProductOnboarding.test.mjs",
     "./ForgeDraftIdentityCorrection.test.mjs",
     "./ForgeDraftIdentityDestinationCoordination.test.mjs",

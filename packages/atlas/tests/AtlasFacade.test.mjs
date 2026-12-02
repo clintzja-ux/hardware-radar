@@ -32,7 +32,8 @@ assert.equal((await atlas.getRetailer("retailer-0004")).name, "Newegg");
 
 const repositories = await atlas.loadRepositories();
 assert.equal(repositories.brands.length, (await atlas.getManifest()).counts.brands);
-assert.equal(repositories.categories.length, 1);
+assert.equal(repositories.categories.length, (await atlas.getManifest()).counts.categories);
+assert.equal((await atlas.getCategory("cat-ssd")).shortName, "SSD");
 assert.equal(repositories.products.length, (await atlas.getManifest()).counts.products);
 assert.equal(repositories.retailers.length, 4);
 assert.equal(Object.isFrozen(repositories), true);

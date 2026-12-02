@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cheapestram.com/data/atlas/schemas/ssd-product.schema.json",
+  "title": "Atlas SSD extension",
+  "type": "object",
+  "required": ["extensionType", "schemaVersion", "data"],
+  "properties": {
+    "extensionType": {"const": "ssd"},
+    "schemaVersion": {"type": "string"},
+    "data": {
+      "type": "object",
+      "required": ["classification", "capacity", "variant", "performance", "technology", "warranty", "physical"],
+      "properties": {
+        "classification": {"type": "object", "required": ["interface", "transport", "formFactor", "m2LengthMm", "pcie"]},
+        "capacity": {"type": "object", "required": ["capacityGb"]},
+        "variant": {"type": "object", "required": ["hasHeatsink", "condition", "standaloneDrive"]},
+        "performance": {"type": "object"}, "technology": {"type": "object"}, "warranty": {"type": "object"}, "physical": {"type": "object"}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

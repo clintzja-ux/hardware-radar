@@ -11,7 +11,8 @@ const testModules = [
     "./CoreValidator.test.mjs",
     "./ExtensionValidator.test.mjs",
     "./RamValidators.test.mjs",
-    "./RamRuleSet.test.mjs"
+    "./RamRuleSet.test.mjs",
+    "./SsdRuleSet.test.mjs"
 ];
 
 console.log("Running Sentinel test suite...\n");
