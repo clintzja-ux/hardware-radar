@@ -19,6 +19,12 @@ const ENUMS = Object.freeze({
     buffering: ["UNBUFFERED", "REGISTERED", "LOAD_REDUCED", "CLOCKED_UNBUFFERED", "UNKNOWN"],
     eccType: ["NONE", "ON_DIE_ONLY", "SIDEBAND_ECC", "CHIPKILL_OR_ADVANCED", "UNKNOWN"],
     profileSupport: ["NONE", "SUPPORTED", "PROFILE_INCLUDED", "UNKNOWN"]
+    ,ssdInterface: ["SATA", "PCIE"]
+    ,ssdTransport: ["AHCI", "NVME"]
+    ,ssdFormFactor: ["M2", "TWO_POINT_FIVE_INCH"]
+    ,ssdCondition: ["NEW"]
+    ,ssdNandType: ["SLC", "MLC", "TLC", "QLC", "UNKNOWN"]
+    ,ssdDramCache: ["PRESENT", "ABSENT", "UNKNOWN"]
 });
 
 function issue(code, path, message) {
@@ -91,6 +97,23 @@ function requirePositiveInteger(parent, key, path, errors) {
     }
 
     return value;
+}
+
+function optionalPositiveInteger(parent, key, path, errors) {
+    const value = parent?.[key];
+    if (value !== null && value !== undefined && (!Number.isInteger(value) || value < 1)) {
+        errors.push(issue("INVALID_POSITIVE_INTEGER", `${path}.${key}`, "Expected null or a positive integer."));
+    }
+    return value;
+}
+
+function requireBoolean(parent, key, path, errors) {
+    if (typeof parent?.[key] !== "boolean") errors.push(issue("INVALID_BOOLEAN", `${path}.${key}`, "Expected a boolean."));
+}
+
+function optionalString(parent, key, path, errors) {
+    const value = parent?.[key];
+    if (value !== null && value !== undefined && !isNonEmptyString(value)) errors.push(issue("INVALID_OPTIONAL_STRING", `${path}.${key}`, "Expected null or a non-empty string."));
 }
 
 function validateTopLevel(product, errors) {
@@ -248,6 +271,49 @@ function validateRamExtension(product, errors) {
     requireObject(data, "compatibility", "extension.data", errors);
 }
 
+function validateSsdExtension(product, errors) {
+    const extension = requireObject(product, "extension", "$", errors);
+    if (!extension) return;
+    if (extension.extensionType !== "ssd" || product.identity?.productType !== "ssd") errors.push(issue("EXTENSION_TYPE_MISMATCH", "extension.extensionType", "SSD product must use the ssd extension type."));
+    requireString(extension, "schemaVersion", "extension", errors, /^[0-9]+\.[0-9]+(?:\.[0-9]+)?$/);
+    const data = requireObject(extension, "data", "extension", errors);
+    if (!data) return;
+    const classification = requireObject(data, "classification", "extension.data", errors);
+    const capacity = requireObject(data, "capacity", "extension.data", errors);
+    const variant = requireObject(data, "variant", "extension.data", errors);
+    if (classification) {
+        const interfaceType = requireEnum(classification, "interface", "extension.data.classification", errors, ENUMS.ssdInterface);
+        const transport = requireEnum(classification, "transport", "extension.data.classification", errors, ENUMS.ssdTransport);
+        const formFactor = requireEnum(classification, "formFactor", "extension.data.classification", errors, ENUMS.ssdFormFactor);
+        const m2LengthMm = classification.m2LengthMm;
+        if (formFactor === "M2" && ![2230, 2242, 2260, 2280, 22110].includes(m2LengthMm)) errors.push(issue("SSD_M2_LENGTH_INVALID", "extension.data.classification.m2LengthMm", "M.2 SSDs require a supported exact length."));
+        if (formFactor !== "M2" && m2LengthMm !== null) errors.push(issue("SSD_M2_LENGTH_CONTRADICTORY", "extension.data.classification.m2LengthMm", "Non-M.2 SSDs must use null M.2 length."));
+        if ((interfaceType === "SATA") !== (transport === "AHCI")) errors.push(issue("SSD_INTERFACE_TRANSPORT_CONTRADICTORY", "extension.data.classification", "SATA requires AHCI and PCIe requires NVMe."));
+        if (formFactor === "TWO_POINT_FIVE_INCH" && interfaceType !== "SATA") errors.push(issue("SSD_FORM_FACTOR_INTERFACE_CONTRADICTORY", "extension.data.classification", "2.5-inch consumer SSDs must use SATA/AHCI."));
+        const pcie = requireObject(classification, "pcie", "extension.data.classification", errors);
+        if (pcie) {
+            if (interfaceType === "PCIE") { optionalPositiveInteger(pcie, "generation", "extension.data.classification.pcie", errors); optionalPositiveInteger(pcie, "lanes", "extension.data.classification.pcie", errors); }
+            else if (pcie.generation !== null || pcie.lanes !== null) errors.push(issue("SSD_PCIE_DETAILS_CONTRADICTORY", "extension.data.classification.pcie", "SATA SSDs must not declare PCIe generation or lanes."));
+        }
+    }
+    if (capacity) requirePositiveInteger(capacity, "capacityGb", "extension.data.capacity", errors);
+    if (variant) { requireBoolean(variant, "hasHeatsink", "extension.data.variant", errors); requireEnum(variant, "condition", "extension.data.variant", errors, ENUMS.ssdCondition); requireBoolean(variant, "standaloneDrive", "extension.data.variant", errors); }
+    const performance = requireObject(data, "performance", "extension.data", errors);
+    if (performance) for (const key of ["sequentialReadMBps", "sequentialWriteMBps", "randomReadIops", "randomWriteIops", "enduranceTbw"]) optionalPositiveInteger(performance, key, "extension.data.performance", errors);
+    const technology = requireObject(data, "technology", "extension.data", errors);
+    if (technology) { optionalString(technology, "nvmeVersion", "extension.data.technology", errors); requireEnum(technology, "nandType", "extension.data.technology", errors, ENUMS.ssdNandType); requireEnum(technology, "dramCache", "extension.data.technology", errors, ENUMS.ssdDramCache); optionalString(technology, "controller", "extension.data.technology", errors); optionalString(technology, "hardwareEncryption", "extension.data.technology", errors); }
+    const warranty = requireObject(data, "warranty", "extension.data", errors);
+    if (warranty) optionalPositiveInteger(warranty, "years", "extension.data.warranty", errors);
+    const physical = requireObject(data, "physical", "extension.data", errors);
+    if (physical) { optionalPositiveInteger(physical, "lengthMm", "extension.data.physical", errors); optionalPositiveInteger(physical, "widthMm", "extension.data.physical", errors); optionalPositiveInteger(physical, "heightMm", "extension.data.physical", errors); }
+    const requiredEvidence=["identity.manufacturerPartNumber","extension.data.classification.interface","extension.data.classification.transport","extension.data.classification.formFactor","extension.data.capacity.capacityGb","extension.data.variant.hasHeatsink"];
+    if (classification?.formFactor === "M2") requiredEvidence.push("extension.data.classification.m2LengthMm");
+    for (const fieldPath of requiredEvidence) {
+        const sources=product.provenance?.fieldSources?.[fieldPath];
+        if (!Array.isArray(sources)||!sources.some(source=>String(source?.sourceType??"").startsWith("MANUFACTURER_")&&source?.verificationStatus==="VERIFIED")) errors.push(issue("SSD_MANUFACTURER_PROVENANCE_REQUIRED", `provenance.fieldSources.${fieldPath}`, "Mandatory SSD specifications require verified manufacturer provenance."));
+    }
+}
+
 export function validateProduct(product) {
     const errors = [];
     const warnings = [];
@@ -256,7 +322,10 @@ export function validateProduct(product) {
         validateIdentity(product, errors);
         validateGovernance(product, errors);
         validateProvenance(product, errors);
-        validateRamExtension(product, errors);
+        const extensionType = product?.extension?.extensionType;
+        if (extensionType === "ram") validateRamExtension(product, errors);
+        else if (extensionType === "ssd") validateSsdExtension(product, errors);
+        else errors.push(issue("UNSUPPORTED_EXTENSION_TYPE", "extension.extensionType", "Supported extension types are ram and ssd."));
     }
 
     return Object.freeze({

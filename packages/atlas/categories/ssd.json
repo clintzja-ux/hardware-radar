@@ -1,0 +1,14 @@
+{
+  "categoryId": "CAT-SSD",
+  "schemaVersion": "1.0.0",
+  "slug": "ssd",
+  "displayName": "Solid-State Drives",
+  "shortName": "SSD",
+  "description": "Consumer NVMe and SATA solid-state storage drives.",
+  "parentCategoryId": null,
+  "status": "ACTIVE",
+  "aliases": ["Solid State Drive", "NVMe SSD", "SATA SSD"],
+  "productTypes": ["ssd"],
+  "provenance": {"sourceUrl": "https://cheapestram.com/", "retrievedAt": "2026-12-02T00:00:00Z", "verifiedBy": "Mirabelle Labs", "verificationStatus": "VERIFIED"},
+  "metadata": {"createdAt": "2026-12-02T00:00:00Z", "updatedAt": "2026-12-02T00:00:00Z"}
+}

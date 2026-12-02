@@ -1,0 +1,13 @@
+import assert from "node:assert/strict";
+import ExtensionValidator from "../validators/ExtensionValidator.js";
+import SsdRuleSet from "../extensions/ssd/SsdRuleSet.js";
+import {RuleRegistry} from "../core/RuleRegistry.js";
+import {ssdFixture} from "../../atlas/tests/fixtures/SsdProductFixtures.mjs";
+const validator=new ExtensionValidator();
+const registry=new RuleRegistry();registry.register(SsdRuleSet);assert.equal(registry.getByExtension("ssd")[0].id,"atlas-ssd");
+const valid=validator.validate({subject:ssdFixture(),ruleSets:[SsdRuleSet]});
+assert.equal(SsdRuleSet.extension,"ssd");assert.equal(valid.length,4);assert.equal(valid.every(x=>x.result==="PASS"),true);
+const bundle=ssdFixture({extension:{data:{variant:{standaloneDrive:false}}}});const bundleResults=validator.validate({subject:bundle,ruleSets:[SsdRuleSet]});assert.equal(bundleResults.some(x=>x.failureCode==="SSD_VARIANT_NOT_COMPARABLE"),true);
+const refurbished=ssdFixture({extension:{data:{variant:{condition:"REFURBISHED"}}}});assert.equal(validator.validate({subject:refurbished,ruleSets:[SsdRuleSet]}).some(x=>x.failureCode==="SSD_VARIANT_NOT_COMPARABLE"),true);
+const enclosure=ssdFixture({extension:{data:{classification:{interface:"PCIE",transport:"NVME",formFactor:"TWO_POINT_FIVE_INCH",m2LengthMm:null}}}});assert.equal(validator.validate({subject:enclosure,ruleSets:[SsdRuleSet]}).some(x=>x.failureCode==="SSD_INTERFACE_COMBINATION_INVALID"),true);
+console.log("SSD Sentinel rule-set tests passed.");

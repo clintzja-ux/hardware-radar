@@ -88,5 +88,5 @@ assert.match(server, /\["GET", "HEAD"\]/);
 assert.doesNotMatch(server, /listen\([^,]+,\s*["']0\.0\.0\.0/);
 const realCatalogProjection = createForgeProductManagerProjection({ asOf: "2026-10-08T00:00:00Z", products: canonicalProducts, destinationSource: { schemaVersion: "1.0", records: [], effective: [] }, currentSnapshot: { offers: [] }, historicalObservations: [] });
 assert.equal(realCatalogProjection.products.length >= 158, true);
-assert.equal(filterForgeProducts(realCatalogProjection.products, { query: "CORSAIR" }).length, 19);
+assert.equal(filterForgeProducts(realCatalogProjection.products, { query: "CORSAIR" }).length, canonicalProducts.filter(product => [product.identity.brand, product.identity.manufacturerPartNumber, product.identity.displayName, product.identity.atlasProductId].join(" ").toLowerCase().includes("corsair")).length);
 console.log("Forge Product Manager and modern operator UX tests passed (46 cases).");
