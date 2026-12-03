@@ -112,7 +112,7 @@ try {
 
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
 const [atlasProducts, atlasRetailers] = await Promise.all([new ProductRepository({ readJson }).getAll(), new RetailerRepository({ readJson }).getAll()]);
-const portfolioCatalog = createRamCatalogProjection(atlasProducts), portfolioCurrent = createEmptyPublicCurrentRetailProjection({ asOf: at });
+const portfolioCatalog = createRamCatalogProjection(atlasProducts.filter(product => product.identity.productType === "ram")), portfolioCurrent = createEmptyPublicCurrentRetailProjection({ asOf: at });
 const emptyHistory = { getAll: async () => [] };
 const portfolioTerminal = await createRamTerminalPublicIntelligence({ catalog: portfolioCatalog, currentRetail: portfolioCurrent, historicalRepository: emptyHistory, asOf: at });
 const portfolioChronology = await createPublicChronologicalPriceSeries({ catalog: portfolioCatalog, retailers: atlasRetailers, historicalRepository: emptyHistory });

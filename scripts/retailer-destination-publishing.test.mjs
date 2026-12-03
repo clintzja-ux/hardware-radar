@@ -15,7 +15,7 @@ const json = async file => JSON.parse(await readFile(file, "utf8"));
 const manifest = await json(path.join(root, "packages/atlas/atlas-manifest.json"));
 const products = await Promise.all(manifest.products.map(entry => json(path.join(root, "packages/atlas", entry.path))));
 const retailers = await Promise.all(manifest.retailers.map(entry => json(path.join(root, "packages/atlas", entry.path))));
-const catalog = createRamCatalogProjection(products);
+const catalog = createRamCatalogProjection(products.filter(product => product.identity.productType === "ram"));
 const currentRetail = await json(path.join(publicationRoot, "data/ram-current-retail.json"));
 const currentRetailByProduct = new Map(currentRetail.products.map(item => [item.atlasProductId, item]));
 const releasedCatalog = await json(path.join(publicationRoot, "data/ram-catalog.json"));
@@ -157,7 +157,8 @@ for (const productPage of releasedCatalog.products) {
         assert.doesNotMatch(rendered, /Retailer links|amazon\.com|newegg\.com/);
     }
 }
-const destinationProductIds = new Set(productionProjection.map(destination => destination.atlasProductId));
+const catalogProductIds = new Set(catalog.products.map(product => product.atlasProductId));
+const destinationProductIds = new Set(productionProjection.filter(destination => catalogProductIds.has(destination.atlasProductId)).map(destination => destination.atlasProductId));
 assert.equal(catalog.products.filter(product => !destinationProductIds.has(product.atlasProductId)).length, catalog.products.length - destinationProductIds.size);
 const marketData = await readFile(path.join(root, "public/js/modules/marketData.js"), "utf8");
 assert.match(marketData, /offerUrl: item\.destinationUrl/);

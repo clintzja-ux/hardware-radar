@@ -9,7 +9,8 @@ import RamRuleSet from "../../sentinel/extensions/ram/RamRuleSet.js";
 import { generateRamProductPages } from "../../../scripts/ram-product-publishing.mjs";
 
 const manifest = JSON.parse(await readFile(new URL("../atlas-manifest.json", import.meta.url), "utf8"));
-const products = await Promise.all(manifest.products.map(async ({ path }) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
+const allProducts = await Promise.all(manifest.products.map(async ({ path }) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
+const products = allProducts.filter(product => product.identity.productType === "ram");
 const brands = await Promise.all(manifest.brands.map(async ({ path }) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
 const admitted = products.filter(product => product.identity.createdBy === "system:atlas-feed-expansion-batch-005");
 
@@ -28,7 +29,7 @@ const expected = new Map([
   ["CMH16GX5M1D6000Z38", ["DDR5", 16, 1, 16, 6000, "DIMM"]]
 ]);
 
-assert.equal(manifest.counts.products, products.length);
+assert.equal(manifest.counts.products, allProducts.length);
 assert.equal(admitted.length, expected.size);
 assert.equal(new Set(admitted.map(product => product.identity.atlasProductId)).size, expected.size);
 assert.equal(new Set(products.map(product => product.identity.manufacturerPartNumber.toUpperCase())).size, products.length);

@@ -8,7 +8,8 @@ const manifest = JSON.parse(await readFile(fileURLToPath(new URL("../atlas-manif
 const products = await Promise.all(manifest.products.map(async ({ path }) =>
     JSON.parse(await readFile(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8"))
 ));
-const releasedProducts = products.filter(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY");
+const ramProducts = products.filter(product => product.identity.productType === "ram");
+const releasedProducts = ramProducts.filter(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY");
 const admitted = products.filter((product) => product.identity.createdBy === "system:atlas-ram-expansion-002");
 const holdMpns = [
     "CMH32GX5M2N6400C36",
@@ -50,7 +51,7 @@ for (const product of admitted) {
 const canonicalMpns = new Set(products.map((product) => product.identity.manufacturerPartNumber.toUpperCase()));
 for (const mpn of holdMpns) assert.equal(canonicalMpns.has(mpn), false, `${mpn} must remain outside Atlas.`);
 assert.equal(validateRepository(products).valid, true);
-assert.equal((await readdir(fileURLToPath(new URL("../products/ram/", import.meta.url)), { recursive: true })).filter((path) => path.endsWith(".json")).length, products.length);
+assert.equal((await readdir(fileURLToPath(new URL("../products/ram/", import.meta.url)), { recursive: true })).filter((path) => path.endsWith(".json")).length, ramProducts.length);
 
 const forbiddenKeys = new Set(["retailerId", "retailer", "price", "availability", "shipping", "affiliateUrl", "destinationUrl"]);
 function assertNoMarketData(value, path = "$") {

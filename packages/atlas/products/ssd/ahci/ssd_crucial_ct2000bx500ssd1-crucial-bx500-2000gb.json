@@ -1,0 +1,153 @@
+{
+  "identity": {
+    "atlasProductId": "ssd_crucial_ct2000bx500ssd1",
+    "schemaVersion": "1.0",
+    "productType": "ssd",
+    "recordRevision": 2,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-03T17:01:12.965Z",
+    "createdBy": "proposal:ssd-milestone-3c",
+    "updatedBy": "operator:JRVR",
+    "brand": "Crucial",
+    "manufacturer": "Crucial",
+    "modelName": "BX500",
+    "manufacturerPartNumber": "CT2000BX500SSD1",
+    "displayName": "Crucial BX500 2000GB",
+    "slug": "crucial-bx500-2000gb"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-03T17:01:12.965Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied."
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-SSD-5b513a081cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.interface": [
+        {
+          "sourceId": "SRC-MFG-SSD-5b513a081cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.transport": [
+        {
+          "sourceId": "SRC-MFG-SSD-5b513a081cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.formFactor": [
+        {
+          "sourceId": "SRC-MFG-SSD-5b513a081cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.m2LengthMm": [
+        {
+          "sourceId": "SRC-MFG-SSD-5b513a081cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.capacity.capacityGb": [
+        {
+          "sourceId": "SRC-MFG-SSD-5b513a081cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.variant.hasHeatsink": [
+        {
+          "sourceId": "SRC-MFG-SSD-5b513a081cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-03T17:01:12.965Z",
+    "validatorVersion": "atlas-product-validator/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ssd",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "interface": "SATA",
+        "transport": "AHCI",
+        "formFactor": "TWO_POINT_FIVE_INCH",
+        "m2LengthMm": null,
+        "pcie": {
+          "generation": null,
+          "lanes": null
+        }
+      },
+      "capacity": {
+        "capacityGb": 2000
+      },
+      "variant": {
+        "hasHeatsink": false,
+        "condition": "NEW",
+        "standaloneDrive": true
+      },
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    }
+  }
+}

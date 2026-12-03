@@ -9,7 +9,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (relativePath) => readFile(path.join(root, relativePath), "utf8");
 const manifest = JSON.parse(await read("packages/atlas/atlas-manifest.json"));
 const products = await Promise.all(manifest.products.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
-const catalog = createRamCatalogProjection(products);
+const catalog = createRamCatalogProjection(products.filter(product => product.identity.productType === "ram"));
 const publicCatalog = JSON.parse(await read("public/data/ram-catalog.json"));
 const [left, right] = catalog.products;
 

@@ -9,9 +9,11 @@ import { createRamPublicIntelligencePortfolioManifest, certifyRamPublicIntellige
 
 const at = "2026-10-01T00:00:00.000Z";
 const readJson = async file => JSON.parse(await readFile(file, "utf8"));
-const products = await new ProductRepository({ readJson }).getAll();
+const productRepository = new ProductRepository({ readJson });
+const products = await productRepository.getAll();
+const ramProducts = await productRepository.getAll({ productType: "ram" });
 const retailers = await new RetailerRepository({ readJson }).getAll();
-const catalog = createRamCatalogProjection(products);
+const catalog = createRamCatalogProjection(ramProducts);
 const source = await loadRetailerDestinationSource({ sourcePath: "packages/mercury/destinations/production-destinations.json", products, retailers });
 const destinations = createPublicRetailerDestinationProjection({ source, retailers });
 const current = createEmptyPublicCurrentRetailProjection({ asOf: at });

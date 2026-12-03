@@ -7643,6 +7643,551 @@
       "createdAt": "2026-11-27T00:00:00.000Z",
       "createdBy": "operator:JRVR",
       "materialFingerprint": "1027eae9af8d46645e72927b74fe19cf4d7f4218d351cc89225ba369e563c1b1"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_db8091a438ca13dae28b3dcc",
+      "atlasProductId": "ssd_crucial_ct1000p310ssd8",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/crucial-1tb-p310-nvme/p/N82E16820156412?Item=9SIA8TKM4N7964",
+      "retailerListingId": "N82E16820156412",
+      "binding": {
+        "manufacturerPartNumber": "CT1000P310SSD8",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.crucial.com/content/dam/crucial/ssd-products/p310/2280/press-release/Crucial-2280-Release_9.9_FINAL.pdf",
+          "https://www.crucial.com/ssd/p310/CT1000P310SSD8",
+          "retained-newegg-full-feed:N82E16820156412"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "dc84569b10d6866c0f5786c82fcf55636a9811ff4d67f94fa7e5e83d1c84e2af"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_4b4eaeb5b35418d27139d3d0",
+      "atlasProductId": "ssd_crucial_ct2000p310ssd8",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/crucial-2tb-p310-nvme/p/N82E16820156413?Item=9SIBFJRKFE0327",
+      "retailerListingId": "N82E16820156413",
+      "binding": {
+        "manufacturerPartNumber": "CT2000P310SSD8",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.crucial.com/content/dam/crucial/ssd-products/p310/2280/press-release/Crucial-2280-Release_9.9_FINAL.pdf",
+          "https://www.crucial.com/ssd/p310/CT2000P310SSD8",
+          "retained-newegg-full-feed:N82E16820156413"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "ec8894ca3f34c54a1b4a5357c1a1d69b623766f1dbe95e62a403835bebb16efd"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_e59048e8325935bb7c4f71c9",
+      "atlasProductId": "ssd_kingston_snv3s_500g",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/kingston-1tb-snv2s/p/N82E16820242901?Item=9SIA12KKCT1924",
+      "retailerListingId": "N82E16820242901",
+      "binding": {
+        "manufacturerPartNumber": "SNV3S/500G",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.kingston.com/datasheets/SNV3S_en.pdf",
+          "retained-newegg-full-feed:N82E16820242901"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "90099a7e80124422b71391f2ceb2f2d8a6802fb43a3278a0a1cd60c11f16fca7"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_fe44a105976c2152e80b661e",
+      "atlasProductId": "ssd_kingston_snv3s_2000g",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/kingston-2tb-snv3s/p/N82E16820242903?Item=9SIA2W0KEH4012",
+      "retailerListingId": "N82E16820242903",
+      "binding": {
+        "manufacturerPartNumber": "SNV3S/2000G",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.kingston.com/datasheets/SNV3S_en.pdf",
+          "retained-newegg-full-feed:N82E16820242903"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "e292b652ccb78cf3183da26ee2100241f75cf1f46a057290c270a47f8e25bd63"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_e23aafa9eda64e927c4790bc",
+      "atlasProductId": "ssd_wd_blue_wds100t4b0e_00cnz0",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/western-digital-1tb-blue-sn5000-nvme/p/N82E16820250268?Item=9SIBTK0KUW0399",
+      "retailerListingId": "N82E16820250268",
+      "binding": {
+        "manufacturerPartNumber": "WDS100T4B0E-00CNZ0",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.sandisk.com/products/ssd/internal-ssd/wd-blue-sn5000-nvme-ssd?sku=WDS100T4B0E-00CNZ0",
+          "retained-newegg-full-feed:N82E16820250268"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "81ce4bfe7cbe2453e30349251b5d1f00a75bcae5ae7c023854e8b4f5b55d7ab8"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_da1b8a3b804bf1812e928b88",
+      "atlasProductId": "ssd_lexar_lnq780x001t_rnnng",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/lexar-1tb-nq780-nvme/p/N82E16820191973?Item=9SIAGBAM790699",
+      "retailerListingId": "N82E16820191973",
+      "binding": {
+        "manufacturerPartNumber": "LNQ780X001T-RNNNG",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://resources.lexar.com/download/2152/document/13671/productsheet-nq780-pcie-4-0-ssd.pdf",
+          "retained-newegg-full-feed:N82E16820191973"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "d85ee21f52031da3f25a96688667bee143735e5c33748975a7a5ed5adaed767d"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_5709e1de1e239cb5bab0963d",
+      "atlasProductId": "ssd_samsung_mz_v9p1t0b_am",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/samsung-1tb-990-pro-nvme-2-0/p/N82E16820147860?Item=9SIBFJRJB96109",
+      "retailerListingId": "N82E16820147860",
+      "binding": {
+        "manufacturerPartNumber": "MZ-V9P1T0B/AM",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.samsung.com/us/business/memory-storage/nvme-ssd/990-pro-pcie-4-0-nvme-ssd-1tb-sku-mz-v9p1t0b-am/",
+          "retained-newegg-full-feed:N82E16820147860"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "8be26ef51014a858c4796df460d257ef56bdf3b162e778a83d8e5976a632d0cd"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_b823e320634f497f8acc82c5",
+      "atlasProductId": "ssd_wd_black_wds200t4x0e_00cja0",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/western-digital-2tb-sn7100-nvme/p/N82E16820250275?Item=9SIC6E1M4N0339",
+      "retailerListingId": "N82E16820250275",
+      "binding": {
+        "manufacturerPartNumber": "WDS200T4X0E-00CJA0",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-black-ssd/data-sheet-wd-black-sn7100-nvme-ssd.pdf",
+          "retained-newegg-full-feed:N82E16820250275"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "848c773057a6af7df21344a57bf7b953828fadbdf8fd3d87a44f58f8ef968aed"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_9765b40135a14cd8d3bcb161",
+      "atlasProductId": "ssd_sandisk_sdsp81100tan_000e0",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/sandisk-1tb-nvme-1-4/p/N82E16820173706?Item=9SIBTK0M9U7440",
+      "retailerListingId": "N82E16820173706",
+      "binding": {
+        "manufacturerPartNumber": "SDSP81100TAN-000E0",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/sandisk-optimus-gx-pro/data-sheet-optimus-gx-pro-850x-internal-ssd.pdf",
+          "retained-newegg-full-feed:N82E16820173706"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "a13b2da25ca921e1f45b9565a6a24238b4f0fd097d260c790fc23d0c26c182a6"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_3a37d5cfbce3e4443b37374c",
+      "atlasProductId": "ssd_samsung_mz_vap1t0cw",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/samsung-1tb-9100-pro-nvme-2-0/p/N82E16820147906?Item=N82E16820147906",
+      "retailerListingId": "N82E16820147906",
+      "binding": {
+        "manufacturerPartNumber": "MZ-VAP1T0CW",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_NVMe_SSD_9100_PRO_with_Heatsink_Datasheet_Rev.1.1_10149405119693.pdf",
+          "retained-newegg-full-feed:N82E16820147906"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "8582a8a660243ca29822d5ae43331dfc1787b9033f02c3aa8078945931084b50"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_a2a6ff2265f8181f95db5c9b",
+      "atlasProductId": "ssd_crucial_ct1000t705ssd3",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/crucial-1tb-t705-nvme/p/N82E16820156397?Item=9SIA2W0KFB5463",
+      "retailerListingId": "N82E16820156397",
+      "binding": {
+        "manufacturerPartNumber": "CT1000T705SSD3",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.crucial.com/content/dam/crucial/ssd-products/t705/flyers/b2c/crucial-t705-b2c-product-flyer-en.pdf",
+          "retained-newegg-full-feed:N82E16820156397"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "acd87316f28903a1fb83680dc602442187bcfcab2d84d754c0c2c1f77670531d"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_65a184bb1f8f159213ffd00d",
+      "atlasProductId": "ssd_wd_black_wdbdnh0010bbk_wrsn",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/western-digital-1tb-sn770m/p/N82E16820250263?Item=9SIC6E1M4Z3378",
+      "retailerListingId": "N82E16820250263",
+      "binding": {
+        "manufacturerPartNumber": "WDBDNH0010BBK-WRSN",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retained-newegg-full-feed:N82E16820250263"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "3a04ab462ca582cefb96d9479889e8dd4a5e2a86e2020a94d5a935194a5f3f61"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_d446ec67b5f6be10ae9d913e",
+      "atlasProductId": "ssd_crucial_ct2000mx500ssd1",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/crucial-mx500-2tb/p/N82E16820156175?Item=9SIAADFKGF3136",
+      "retailerListingId": "N82E16820156175",
+      "binding": {
+        "manufacturerPartNumber": "CT2000MX500SSD1",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.crucial.com/content/dam/crucial/ssd-products/mx500/flyer/crucial-mx500-ssd-productflyer-letter-en.pdf",
+          "retained-newegg-full-feed:N82E16820156175"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "b0370836123819b234bf0d6b0749b10db0e1c2625daab169ba73fac6f4fcd7c7"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_b3df508509a97b026f5456c9",
+      "atlasProductId": "ssd_crucial_ct2000bx500ssd1",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/crucial-2tb-bx500-sata/p/N82E16820156232?Item=9SIA8TKK6W6301",
+      "retailerListingId": "N82E16820156232",
+      "binding": {
+        "manufacturerPartNumber": "CT2000BX500SSD1",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.crucial.com/content/dam/crucial/ssd-products/bx500/flyer/b2c/crucial-bx500-b2c-product-flyer-en.pdf",
+          "retained-newegg-full-feed:N82E16820156232"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "86b0a6ba491fece775d651f20d7d21eb3d5af0c31f0d3efbc9e2e32769d748fb"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_dfc0b0b9eed1226964860892",
+      "atlasProductId": "ssd_samsung_mz_77e2t0b_am",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/samsung-2tb-870-evo-series-sata/p/N82E16820147794?Item=9SIA3FAJU56683",
+      "retailerListingId": "N82E16820147794",
+      "binding": {
+        "manufacturerPartNumber": "MZ-77E2T0B/AM",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.samsung.com/us/memory-storage/sata-ssd/870-evo-sata-2-5-ssd-2tb-sku-mz-77e2t0b-am/",
+          "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129500071091.pdf",
+          "retained-newegg-full-feed:N82E16820147794"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "2e2ef1cbba9bd4a851cbf5e8c31f448ecec9ac5b2b3935697bc11a0552078133"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_c85f3a1d543e6aa8701009a4",
+      "atlasProductId": "ssd_wd_blue_wds500g2b0a",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/western-digital-blue-500gb/p/N82E16820250087?Item=9SIAADFKT24332",
+      "retailerListingId": "N82E16820250087",
+      "binding": {
+        "manufacturerPartNumber": "WDS500G2B0A",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/western-digital/product/internal-drives/wd-blue-ssd/data-sheet-wd-blue-3d-nand-sata-ssd-2879-800092.pdf",
+          "retained-newegg-full-feed:N82E16820250087"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "82f7b794077fb64ceb4f5136cfaf712963f93324aa9869d5411480ac14a293df"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_a7e8997e7c3042b99261ed43",
+      "atlasProductId": "ssd_sandisk_sdssdh3_500g_g26",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/sandisk-500gb-ultra/p/N82E16820173633?Item=9SIA0ZXJSF1040",
+      "retailerListingId": "N82E16820173633",
+      "binding": {
+        "manufacturerPartNumber": "SDSSDH3-500G-G26",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.sandisk.com/fr-fr/products/ssd/internal-ssd/sandisk-ultra-3d-sata-iii-ssd?sku=SDSSDH3-500G-G26",
+          "retained-newegg-full-feed:N82E16820173633"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "0bcc0a871a8ce004794449793231d5361dd02d4bca2c6312aa34e1f76b9b74d9"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_75c5af1c95a394c7966a4d27",
+      "atlasProductId": "ssd_patriot_p400lp2kgm28h",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/patriot-2tb-p400-lite-nvme-2-0/p/0D9-003W-000M1?Item=0D9-003W-000M1",
+      "retailerListingId": "0D9-003W-000M1",
+      "binding": {
+        "manufacturerPartNumber": "P400LP2KGM28H",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.patriotmemory.com/products/patriot-p400lite-nvme-m2-solid-state-drive",
+          "https://cross-reference.patriotmemory.com/",
+          "retained-newegg-full-feed:0D9-003W-000M1"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-02T00:00:00.000Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-02T00:00:00.000Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "45a0e1d429cdc6610a7a36ed54feb1071f81502b25f01c8347cd3b1b747fd42c"
     }
   ]
 }

@@ -32,11 +32,14 @@ const candidateDirectory = id => path.join(portfolioRoot, id);
 const fileNames = { catalog: "ram-catalog.json", current: "ram-current-retail.json", terminal: "ram-terminal.json", staleCurrent: "ram-current-retail-stale.json", staleTerminal: "ram-terminal-stale.json", chronology: "ram-chronology.json", ssdCatalog: "ssd-catalog.json", ssdCurrent: "ssd-current-retail.json", ssdChronology: "ssd-chronology.json", destinations: "retailer-destinations.json" };
 
 async function canonicalInputs(asOf) {
-  const products = await new ProductRepository({ readJson: json }).getAll();
+  const productRepository = new ProductRepository({ readJson: json });
+  const products = await productRepository.getAll();
+  const ramProducts = await productRepository.getAll({ productType: "ram" });
+  const ssdProducts = await productRepository.getAll({ productType: "ssd" });
   const brands = await new BrandRepository({ readJson: json }).getAll();
   const retailers = await new RetailerRepository({ readJson: json }).getAll();
-  const catalog = createRamCatalogProjection(products, { brands });
-  const ssdCatalog = createSsdCatalogProjection(products, { brands });
+  const catalog = createRamCatalogProjection(ramProducts, { brands });
+  const ssdCatalog = createSsdCatalogProjection(ssdProducts, { brands });
   const destinationSourcePath = path.join(root, "packages/mercury/destinations/production-destinations.json");
   const source = await loadRetailerDestinationSource({ sourcePath: destinationSourcePath, products, retailers });
   const ordinaryDestinations = createPublicRetailerDestinationProjection({ source, retailers });

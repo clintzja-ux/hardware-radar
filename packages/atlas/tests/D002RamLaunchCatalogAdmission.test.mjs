@@ -19,6 +19,7 @@ import { loadHistoricalAtlasSnapshot } from "./fixtures/HistoricalAtlasGitFixtur
 const manifestUrl = new URL("../atlas-manifest.json", import.meta.url);
 const anchorUrl = new URL("../products/ram/ddr5/HR-RAM-DDR5-000001-corsair-vengeance-32gb-6000-cl30.json", import.meta.url);
 const manifest = JSON.parse(await readFile(fileURLToPath(manifestUrl), "utf8"));
+const ramManifestEntries = manifest.products.filter(({ productType }) => productType === "ram");
 const anchorBytes = await readFile(fileURLToPath(anchorUrl));
 const anchor = JSON.parse(anchorBytes.toString("utf8"));
 const records = D002_RAM_LAUNCH_CANDIDATES.map(({ record }) => record);
@@ -37,7 +38,7 @@ const registeredBrandIds = new Set(manifest.brands.map(({ brandId }) => brandId)
 assert.equal(records.length, 21, "D-002 fixture batch must contain exactly 21 new READY candidates.");
 assert.ok(manifest.counts.products >= 22, "The D-002B anchor plus 21 certified products must remain admitted.");
 assert.equal(canonicalRecords.length, manifest.counts.products);
-assert.equal(canonicalProductFiles.length, manifest.counts.products, "Every canonical RAM product file must be registered exactly once.");
+assert.equal(canonicalProductFiles.length, ramManifestEntries.length, "Every canonical RAM product file must be registered exactly once.");
 assert.equal(canonicalRecords[0].identity.atlasProductId, manifest.products[0].atlasProductId);
 for (const fixture of records) {
     const canonical = admittedRecords.find(

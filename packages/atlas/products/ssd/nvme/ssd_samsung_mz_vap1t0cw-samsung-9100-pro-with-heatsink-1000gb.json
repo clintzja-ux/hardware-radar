@@ -1,0 +1,153 @@
+{
+  "identity": {
+    "atlasProductId": "ssd_samsung_mz_vap1t0cw",
+    "schemaVersion": "1.0",
+    "productType": "ssd",
+    "recordRevision": 2,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-03T17:01:12.741Z",
+    "createdBy": "proposal:ssd-milestone-3c",
+    "updatedBy": "operator:JRVR",
+    "brand": "Samsung",
+    "manufacturer": "Samsung",
+    "modelName": "9100 PRO with Heatsink",
+    "manufacturerPartNumber": "MZ-VAP1T0CW",
+    "displayName": "Samsung 9100 PRO with Heatsink 1000GB",
+    "slug": "samsung-9100-pro-with-heatsink-1000gb"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-03T17:01:12.741Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied."
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-SSD-05a2ac434b5c",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.interface": [
+        {
+          "sourceId": "SRC-MFG-SSD-05a2ac434b5c",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.transport": [
+        {
+          "sourceId": "SRC-MFG-SSD-05a2ac434b5c",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.formFactor": [
+        {
+          "sourceId": "SRC-MFG-SSD-05a2ac434b5c",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.m2LengthMm": [
+        {
+          "sourceId": "SRC-MFG-SSD-05a2ac434b5c",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.capacity.capacityGb": [
+        {
+          "sourceId": "SRC-MFG-SSD-05a2ac434b5c",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.variant.hasHeatsink": [
+        {
+          "sourceId": "SRC-MFG-SSD-05a2ac434b5c",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-w-heatsink-nvme-ssd-sku-mz-vap1t0cw/",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-03T17:01:12.741Z",
+    "validatorVersion": "atlas-product-validator/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ssd",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "interface": "PCIE",
+        "transport": "NVME",
+        "formFactor": "M2",
+        "m2LengthMm": 2280,
+        "pcie": {
+          "generation": 5,
+          "lanes": 4
+        }
+      },
+      "capacity": {
+        "capacityGb": 1000
+      },
+      "variant": {
+        "hasHeatsink": true,
+        "condition": "NEW",
+        "standaloneDrive": true
+      },
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    }
+  }
+}

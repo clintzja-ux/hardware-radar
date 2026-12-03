@@ -10,6 +10,7 @@ const testModules = [
     "./SsdProductDomain.test.mjs",
     "./SsdPublicPilotIntegration.test.mjs",
     "./ProductRepository.test.mjs",
+    "./FileAtlasCatalogCreationPersistence.test.mjs",
     "./CanonicalRamProduct.test.mjs",
     "./ManifestValidator.test.mjs",
     "./RepositoryContract.test.mjs",

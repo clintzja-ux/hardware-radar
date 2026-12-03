@@ -1,0 +1,153 @@
+{
+  "identity": {
+    "atlasProductId": "ssd_wd_black_wdbdnh0010bbk_wrsn",
+    "schemaVersion": "1.0",
+    "productType": "ssd",
+    "recordRevision": 2,
+    "createdAt": "2026-12-02T00:00:00.000Z",
+    "updatedAt": "2026-12-03T17:01:12.854Z",
+    "createdBy": "proposal:ssd-milestone-3c",
+    "updatedBy": "operator:JRVR",
+    "brand": "WD_BLACK",
+    "manufacturer": "WD_BLACK",
+    "modelName": "SN770M",
+    "manufacturerPartNumber": "WDBDNH0010BBK-WRSN",
+    "displayName": "WD_BLACK SN770M 1000GB",
+    "slug": "wd-black-sn770m-1000gb"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-03T17:01:12.854Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied."
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-SSD-1e935a6d2cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.interface": [
+        {
+          "sourceId": "SRC-MFG-SSD-1e935a6d2cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.transport": [
+        {
+          "sourceId": "SRC-MFG-SSD-1e935a6d2cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.formFactor": [
+        {
+          "sourceId": "SRC-MFG-SSD-1e935a6d2cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.classification.m2LengthMm": [
+        {
+          "sourceId": "SRC-MFG-SSD-1e935a6d2cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.capacity.capacityGb": [
+        {
+          "sourceId": "SRC-MFG-SSD-1e935a6d2cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ],
+      "extension.data.variant.hasHeatsink": [
+        {
+          "sourceId": "SRC-MFG-SSD-1e935a6d2cb2",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/wd-black-sn770m-nvme-ssd?sku=WDBDNH0010BBK-WRSN",
+          "retrievedAt": "2026-12-02T00:00:00.000Z",
+          "verifiedBy": "operator-reviewed SSD Milestone 3A",
+          "verificationStatus": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-03T17:01:12.854Z",
+    "validatorVersion": "atlas-product-validator/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ssd",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "interface": "PCIE",
+        "transport": "NVME",
+        "formFactor": "M2",
+        "m2LengthMm": 2230,
+        "pcie": {
+          "generation": 4,
+          "lanes": 4
+        }
+      },
+      "capacity": {
+        "capacityGb": 1000
+      },
+      "variant": {
+        "hasHeatsink": false,
+        "condition": "NEW",
+        "standaloneDrive": true
+      },
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    }
+  }
+}
