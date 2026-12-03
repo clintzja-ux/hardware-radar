@@ -18,6 +18,13 @@ const validEvidence = source => {
         return url.protocol === "https:" && !url.username && !url.password && String(source?.sourceType ?? "").startsWith("MANUFACTURER_") && source?.verificationStatus === "VERIFIED";
     } catch { return false; }
 };
+const capacityInvariant = product => {
+    const productType = product?.identity?.productType;
+    const capacity = product?.extension?.data?.capacity;
+    if (productType === "ram") return Boolean(capacity) && capacity.capacityGb === capacity.moduleCount * capacity.capacityPerModuleGb;
+    if (productType === "ssd") return Number.isInteger(capacity?.capacityGb) && capacity.capacityGb > 0;
+    return false;
+};
 
 export function assessAtlasDraftActivationReadiness({ product, products, brands } = {}) {
     if (!product || !Array.isArray(products) || !Array.isArray(brands)) throw new TypeError("ATLAS_DRAFT_ACTIVATION_INPUT_INVALID");
@@ -30,8 +37,8 @@ export function assessAtlasDraftActivationReadiness({ product, products, brands 
     check("CANONICAL_IDENTITY_PRESENT", nonBlank(product.identity?.atlasProductId) && nonBlank(product.identity?.manufacturer) && nonBlank(product.identity?.manufacturerPartNumber), "Canonical product ID, manufacturer, and MPN are required.");
     check("MANUFACTURER_REGISTERED", brands.some(brand => [brand.displayName, ...(brand.aliases ?? [])].some(name => String(name).toLowerCase() === String(product.identity?.manufacturer).toLowerCase())), "Manufacturer must be registered in Atlas.");
     check("MANUFACTURER_EVIDENCE_VERIFIED", manufacturerEvidence(product).some(validEvidence), "At least one verified HTTPS manufacturer source must support the MPN.");
-    const capacity = product.extension?.data?.capacity;
-    check("CAPACITY_INVARIANT_VALID", Boolean(capacity) && capacity.capacityGb === capacity.moduleCount * capacity.capacityPerModuleGb, "Total capacity must equal module count × per-module capacity.");
+    check("PRODUCT_CATEGORY_SUPPORTED", ["ram", "ssd"].includes(product.identity?.productType), "Activation supports only canonical RAM and SSD product categories.");
+    check("CAPACITY_INVARIANT_VALID", capacityInvariant(product), product.identity?.productType === "ssd" ? "SSD capacity must satisfy the normalized SSD capacity contract." : "Total capacity must equal module count × per-module capacity.");
     check("PRODUCT_SCHEMA_VALID", validateProduct(product).valid, "The canonical product must pass the Atlas product schema.");
     check("REPOSITORY_IDENTITY_UNIQUE", validateRepository(products).valid, "The Atlas repository must have unique IDs, slugs, and manufacturer/MPN identities.");
     if (product.governance?.humanReviewRequired === true) reviews.push("OPERATOR_ACTIVATION_REVIEW_REQUIRED");

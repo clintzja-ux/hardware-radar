@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { ProductRepository, BrandRepository } from "../index.js";
 import { assessAtlasDraftActivationReadiness, createActivatedAtlasProduct } from "../AtlasDraftActivation.js";
+import { ssdFixture } from "./fixtures/SsdProductFixtures.mjs";
 
 const readJson=async resource=>JSON.parse(await readFile(resource instanceof URL?fileURLToPath(resource):resource,"utf8"));
 const options={manifestUrl:new URL("../atlas-manifest.json",import.meta.url),readJson};
@@ -17,4 +18,7 @@ const activated=createActivatedAtlasProduct({product:draft,reviewedBy:"operator:
 assert.equal(activated.governance.lifecycleStatus,"ACTIVE");assert.equal(activated.governance.publicationStatus,"READY");assert.equal(activated.governance.humanReviewRequired,false);assert.equal(activated.identity.recordRevision,draft.identity.recordRevision+1);assert.equal(activated.identity.atlasProductId,draft.identity.atlasProductId);assert.equal(activated.identity.manufacturerPartNumber,draft.identity.manufacturerPartNumber);assert.deepEqual(activated.extension,draft.extension);
 assert.equal(assessAtlasDraftActivationReadiness({product:activated,products:fixtureProducts.map(value=>value===draft?activated:value),brands}).status,"ALREADY_ACTIVE");
 const broken=structuredClone(draft);broken.extension.data.capacity.capacityGb=31;const blocked=assessAtlasDraftActivationReadiness({product:broken,products:fixtureProducts.map(value=>value===draft?broken:value),brands});assert.equal(blocked.status,"BLOCKED");assert.ok(blocked.blockers.includes("CAPACITY_INVARIANT_VALID"));
+const ssd=ssdFixture(),ssdBrand={displayName:"Fixture",aliases:[]},ssdReady=assessAtlasDraftActivationReadiness({product:ssd,products:[ssd],brands:[ssdBrand]});assert.equal(ssdReady.status,"READY_TO_ACTIVATE");assert.equal(createActivatedAtlasProduct({product:ssd,reviewedBy:"operator:fixture",reviewedAt:"2026-12-02T18:00:00Z"}).identity.recordRevision,2);
+const invalidSsd=ssdFixture();invalidSsd.extension.data.capacity.capacityGb=0;const invalidSsdReadiness=assessAtlasDraftActivationReadiness({product:invalidSsd,products:[invalidSsd],brands:[ssdBrand]});assert.equal(invalidSsdReadiness.status,"BLOCKED");assert.ok(invalidSsdReadiness.blockers.includes("CAPACITY_INVARIANT_VALID"));assert.ok(invalidSsdReadiness.blockers.includes("PRODUCT_SCHEMA_VALID"));
+const unknown=ssdFixture();unknown.identity.productType="gpu";unknown.extension.extensionType="gpu";const unknownReadiness=assessAtlasDraftActivationReadiness({product:unknown,products:[unknown],brands:[ssdBrand]});assert.equal(unknownReadiness.status,"BLOCKED");assert.ok(unknownReadiness.blockers.includes("PRODUCT_CATEGORY_SUPPORTED"));
 console.log("Atlas governed DRAFT activation readiness tests passed.");

@@ -42,9 +42,9 @@ export class RecurringPublicationMandateOperatorService {
     Object.assign(this, { repository, now });
   }
   inspect() { return this.repository.inspect(); }
-  async create({ operatorId, validFrom, expiresAt, confirmation } = {}) {
+  async create({ operatorId, validFrom, expiresAt, authorizedProductTypes, confirmation } = {}) {
     if (confirmation !== "CREATE-UNATTENDED-PUBLICATION-MANDATE") throw new Error("PUBLICATION_MANDATE_CONFIRMATION_REQUIRED");
-    const mandate = createRecurringPublicationMandate({ operatorId, validFrom, expiresAt, createdAt: this.now() });
+    const mandate = createRecurringPublicationMandate({ operatorId, validFrom, expiresAt, authorizedProductTypes, createdAt: this.now() });
     return this.repository.record(mandate);
   }
   transition({ mandateId, status, operatorId, confirmation } = {}) {
@@ -90,6 +90,7 @@ export class CertifiedRoutinePublicationCandidateOwner {
       bindingDigest: manifest.bindingDigest, artifactDigest: sha256(JSON.stringify(manifest)), certificationDigest: sha256(JSON.stringify(certification)),
       predecessorReleaseId: release.releaseId, freshUntil: manifest.currentValidUntil, sentinelStatus: "CERTIFIED",
       sourceRightsEligible: certification.status === "CERTIFIED", releaseId: alreadyDeployed ? release.releaseId : null, alreadyDeployed,
+      authorizedProductTypes: manifest.counts?.ssdProducts > 0 ? ["ram", "ssd"] : ["ram"],
       trigger: { runId: health.lastSuccessfulRun.runId, certificationStageCompleted: true, releaseReadinessStageCompleted: true },
     });
   }
@@ -99,7 +100,7 @@ export class CertifiedRoutinePublicationCandidateOwner {
     if(manifest.candidateId!==candidateId||manifest.artifactId!==expected?.artifactId||certification.certificationId!==expected?.certificationId||certification.candidateId!==candidateId||certification.artifactBindingDigest!==expected?.bindingDigest)throw new Error("PUBLICATION_RECOVERY_CANDIDATE_BINDING_INVALID");
     const releaseMatches=release.releaseState==="ON"&&release.targetEnvironment==="PRODUCTION"&&release.artifact?.candidateId===candidateId&&release.artifact?.artifactId===manifest.artifactId&&release.artifact?.certificationId===certification.certificationId&&release.artifact?.bindingDigest===manifest.bindingDigest;
     if(!releaseMatches)throw new Error("PUBLICATION_RECOVERY_RELEASE_CHECKPOINT_BINDING_INVALID");
-    return freeze({candidateId,artifactId:manifest.artifactId,certificationId:certification.certificationId,bindingDigest:manifest.bindingDigest,artifactDigest:sha256(JSON.stringify(manifest)),certificationDigest:sha256(JSON.stringify(certification)),predecessorReleaseId:expected.predecessorReleaseId,freshUntil:manifest.currentValidUntil,sentinelStatus:certification.status,sourceRightsEligible:certification.status==="CERTIFIED",releaseId:release.releaseId,alreadyDeployed:false,trigger:{runId:health.lastSuccessfulRun?.runId??null,certificationStageCompleted:true,releaseReadinessStageCompleted:true}});
+    return freeze({candidateId,artifactId:manifest.artifactId,certificationId:certification.certificationId,bindingDigest:manifest.bindingDigest,artifactDigest:sha256(JSON.stringify(manifest)),certificationDigest:sha256(JSON.stringify(certification)),authorizedProductTypes:manifest.counts?.ssdProducts>0?["ram","ssd"]:["ram"],predecessorReleaseId:expected.predecessorReleaseId,freshUntil:manifest.currentValidUntil,sentinelStatus:certification.status,sourceRightsEligible:certification.status==="CERTIFIED",releaseId:release.releaseId,alreadyDeployed:false,trigger:{runId:health.lastSuccessfulRun?.runId??null,certificationStageCompleted:true,releaseReadinessStageCompleted:true}});
   }
 }
 

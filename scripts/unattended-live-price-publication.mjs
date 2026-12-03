@@ -18,8 +18,9 @@ const fingerprint=(kind,value)=>createHash("sha256").update(JSON.stringify({kind
 const candidateBindingContext={runtimeFingerprint:fingerprint("runtime",runtimeRoot),operationalRootFingerprint:fingerprint("operational-root",root),publicationCheckoutRootFingerprint:fingerprint("publication-checkout-root",checkoutRoot)};
 
 if (mode === "CREATE") {
-  const result = await mandateService.create({ operatorId: args["operator-id"], validFrom: args["valid-from"], expiresAt: args["expires-at"], confirmation: args.confirmation });
-  console.log(JSON.stringify({ status: "PUBLICATION_MANDATE_CREATED", mandateId: result.mandateId, validFrom: result.validFrom, expiresAt: result.expiresAt, maximumAcceptedReleasesPerLocalDay: 1, productionActivated: false }, null, 2));
+  const authorizedProductTypes=String(args["authorized-product-types"]??"ram").split(",").map(value=>value.trim()).filter(Boolean);
+  const result = await mandateService.create({ operatorId: args["operator-id"], validFrom: args["valid-from"], expiresAt: args["expires-at"], authorizedProductTypes, confirmation: args.confirmation });
+  console.log(JSON.stringify({ status: "PUBLICATION_MANDATE_CREATED", mandateId: result.mandateId, validFrom: result.validFrom, expiresAt: result.expiresAt, authorizedProductTypes:result.authorizedProductTypes, maximumAcceptedReleasesPerLocalDay: 1, productionActivated: false }, null, 2));
 } else if (["PAUSED", "REVOKED", "ENABLED"].includes(mode)) {
   const result = await mandateService.transition({ mandateId: args["mandate-id"], status: mode, operatorId: args["operator-id"], confirmation: args.confirmation });
   console.log(JSON.stringify({ status: `PUBLICATION_MANDATE_${mode}`, mandateId: result.mandateId, revision: result.revision, productionExecuted: false }, null, 2));
