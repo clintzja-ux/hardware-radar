@@ -360,6 +360,7 @@ const testModules = [
     ,"./ForgeDraftCorrection.test.mjs"
     ,"./ForgeDraftDestination.test.mjs"
     ,"./NeweggRoutinePostSuccessPublication.test.mjs"
+    ,"./SharedProductCategoryAuthority.test.mjs"
 ];
 
 console.log("Running Mercury test suite...\n");

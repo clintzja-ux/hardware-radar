@@ -64,6 +64,7 @@ export {
     createRamCatalogProjection
 } from "./RamCatalogProjection.js";
 export { SSD_CATALOG_SCHEMA_VERSION, SSD_PUBLIC_PRODUCT_ROUTE_PREFIX, createSsdPublicProductIdentity, createSsdCatalogProjection } from "./SsdCatalogProjection.js";
+export { SUPPORTED_AUTHORIZED_PRODUCT_TYPES, normalizeAuthorizedProductTypes, assertAuthorizedProductTypes } from "./ProductTypeAuthorityScope.js";
 export {
     ATLAS_BATCH_REVIEW_POLICY_VERSION,
     ATLAS_EXPANSION_REVIEW_SOURCE,
