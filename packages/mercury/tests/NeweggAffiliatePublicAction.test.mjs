@@ -34,7 +34,7 @@ const root = new URL("../../../", import.meta.url);
 const workbookPath = fileURLToPath(new URL(".forge-review/retail-display/hardware-radar-amazon-newegg-manual-price-research-with-rakuten.xlsx", root));
 const workbookBefore = createHash("sha256").update(await readFile(workbookPath)).digest("hex");
 const readJson = async file => JSON.parse(await readFile(file,"utf8"));
-const products = await new ProductRepository({readJson}).getAll(), retailers = await new RetailerRepository({readJson}).getAll();
+const productRepository = new ProductRepository({readJson}), products = await productRepository.getAll(), ramProducts = await productRepository.getAll({productType:"ram"}), retailers = await new RetailerRepository({readJson}).getAll();
 const source = await loadRetailerDestinationSource({sourcePath:new URL("packages/mercury/destinations/production-destinations.json",root),products,retailers});
 const ordinary = createPublicRetailerDestinationProjection({source,retailers});
 const rows = await readManualCurrentPriceWorkbookRows({workbookPath});
@@ -56,7 +56,7 @@ const asOf="2026-10-01T06:10:00.000Z", ordinaryCurrent=createPublicCurrentRetail
 const omitUrl=value=>JSON.parse(JSON.stringify(value),(key,item)=>key==="destinationUrl"?undefined:item);
 assert.deepEqual(omitUrl(affiliateCurrent),omitUrl(ordinaryCurrent)); cases++;
 for(const scope of ["overall","ddr5","ddr4","laptop"]) assert.equal(affiliateCurrent.winners[scope]?.destinationId??null,ordinaryCurrent.winners[scope]?.destinationId??null); cases+=4;
-const catalog=createRamCatalogProjection(products), history={getAll:async()=>[]};
+const catalog=createRamCatalogProjection(ramProducts), history={getAll:async()=>[]};
 assert.deepEqual(await createRamTerminalPublicIntelligence({catalog,currentRetail:affiliateCurrent,historicalRepository:history,asOf}),await createRamTerminalPublicIntelligence({catalog,currentRetail:ordinaryCurrent,historicalRepository:history,asOf})); cases++;
 assert.deepEqual(await readFile(statePath),stateBytesBefore); cases++;
 assert.equal(createHash("sha256").update(await readFile(workbookPath)).digest("hex"),workbookBefore); cases++;

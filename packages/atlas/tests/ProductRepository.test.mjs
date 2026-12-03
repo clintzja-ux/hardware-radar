@@ -37,7 +37,7 @@ assert.equal(allProducts.find(value => value.identity.atlasProductId === product
 assert.equal(Object.isFrozen(allProducts), true);
 
 const filteredProducts = await repository.getAll({ productType: "RAM" });
-assert.equal(filteredProducts.length, expectedProductCount);
+assert.equal(filteredProducts.length, productionManifest.products.filter(entry => entry.productType === "ram").length);
 assert.equal(filteredProducts.find(value => value.identity.atlasProductId === product.identity.atlasProductId), product);
 assert.equal(Object.isFrozen(filteredProducts), true);
 

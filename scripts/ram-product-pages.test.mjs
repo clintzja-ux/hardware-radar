@@ -21,7 +21,8 @@ const assertMarketplaceDisclosureFacts = (html) => {
 };
 const read = (relativePath) => readFile(path.join(relativePath.startsWith("public/") ? publicationWorkspaceRoot : root, relativePath), "utf8");
 const manifest = JSON.parse(await read("packages/atlas/atlas-manifest.json"));
-const products = await Promise.all(manifest.products.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
+const allProducts = await Promise.all(manifest.products.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
+const products = allProducts.filter(product => product.identity.productType === "ram");
 const brands = await Promise.all(manifest.brands.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
 const publicProducts = products.filter(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY");
 const retailers = await Promise.all(manifest.retailers.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
@@ -33,7 +34,7 @@ const releaseArtifact = JSON.parse(
   await readFile(path.resolve(path.dirname(releaseManifestPath), releaseManifest.artifact.relativePath), "utf8"),
 );
 const productionReleaseActive = (process.env.HARDWARE_RADAR_PUBLIC_RELEASE_ENVIRONMENT || "PREVIEW").toUpperCase() === releaseManifest.targetEnvironment;
-const destinationSource = await loadRetailerDestinationSource({ sourcePath: path.join(root, "packages/mercury/destinations/production-destinations.json"), products, retailers });
+const destinationSource = await loadRetailerDestinationSource({ sourcePath: path.join(root, "packages/mercury/destinations/production-destinations.json"), products: allProducts, retailers });
 const destinations = productionReleaseActive ? JSON.parse(releaseArtifact.fileTexts.destinations) : createPublicRetailerDestinationProjection({ source: destinationSource, retailers });
 const chronology = productionReleaseActive
   ? JSON.parse(releaseArtifact.fileTexts.chronology)

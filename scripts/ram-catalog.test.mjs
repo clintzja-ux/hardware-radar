@@ -10,9 +10,10 @@ const read = (relativePath) => readFile(path.join(relativePath.startsWith("publi
 const manifest = JSON.parse(await read("packages/atlas/atlas-manifest.json"));
 const products = await Promise.all(manifest.products.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
 const brands = await Promise.all(manifest.brands.map(async (entry) => JSON.parse(await read(path.join("packages/atlas", entry.path)))));
-const publicProducts = products.filter(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY");
-const catalog = createRamCatalogProjection(products, { brands });
-const replay = createRamCatalogProjection([...products].reverse(), { brands: [...brands].reverse() });
+const ramProducts = products.filter(product => product.identity.productType === "ram");
+const publicProducts = ramProducts.filter(product => product.governance.lifecycleStatus === "ACTIVE" && product.governance.publicationStatus === "READY");
+const catalog = createRamCatalogProjection(ramProducts, { brands });
+const replay = createRamCatalogProjection([...ramProducts].reverse(), { brands: [...brands].reverse() });
 
 assert.equal(catalog.schemaVersion, "1.0");
 assert.equal(catalog.catalogType, "ATLAS_RAM_PRODUCT_CATALOG");

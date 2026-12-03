@@ -56,9 +56,9 @@ try {
     const atlasManifest = JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", "atlas-manifest.json"), "utf8"));
     const atlasProducts = await Promise.all(atlasManifest.products.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
     const atlasBrands = await Promise.all(atlasManifest.brands.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
-    const publicAtlasProductIds = new Set(createRamCatalogProjection(atlasProducts, { brands: atlasBrands }).products.map((product) => product.atlasProductId));
+    const publicAtlasProductIds = new Set(createRamCatalogProjection(atlasProducts.filter(product => product?.identity?.productType === "ram"), { brands: atlasBrands }).products.map((product) => product.atlasProductId));
     const publicAtlasProducts = atlasProducts.filter((product) => publicAtlasProductIds.has(product.identity?.atlasProductId));
-    const ssdCatalog = createSsdCatalogProjection(atlasProducts, { brands: atlasBrands });
+    const ssdCatalog = createSsdCatalogProjection(atlasProducts.filter(product => product?.identity?.productType === "ssd"), { brands: atlasBrands });
     const publicCurrent = JSON.parse(await readFile(path.join(publicOutputRoot, "data", "ram-current-retail.json"), "utf8"));
     const releaseManifestPath = path.resolve(process.env.HARDWARE_RADAR_STATIC_RELEASE_MANIFEST || path.join(runtimeRoot, "config", "publication-release.json"));
     const releaseManifest = JSON.parse(await readFile(releaseManifestPath, "utf8"));
@@ -116,7 +116,7 @@ try {
         if (!destinationIds.has(offer.destinationId)) errors.push(`Current retail: unknown retailer destination ${offer.destinationId}.`);
     }
     const currentRetailByProduct = new Map((currentRetail.products ?? []).map(item => [item.atlasProductId, item]));
-    const catalog = portfolioFiles ? JSON.parse(portfolioFiles.catalog) : createRamCatalogProjection(products, { brands });
+    const catalog = portfolioFiles ? JSON.parse(portfolioFiles.catalog) : createRamCatalogProjection(products.filter(product => product?.identity?.productType === "ram"), { brands });
     const expected = `${JSON.stringify(catalog, null, 2)}\n`;
     const actual = await readFile(path.join(publicOutputRoot, "data", "ram-catalog.json"), "utf8");
     if (actual !== expected) errors.push("Atlas catalog: ram-catalog.json is stale or not deterministically generated.");

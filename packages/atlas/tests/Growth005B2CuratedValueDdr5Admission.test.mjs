@@ -9,7 +9,7 @@ const manifest = JSON.parse(await readFile(fileURLToPath(manifestUrl), "utf8"));
 const products = await Promise.all(manifest.products.map(async ({ path }) =>
     JSON.parse(await readFile(fileURLToPath(new URL(`../${path}`, import.meta.url)), "utf8"))
 ));
-const catalog = createRamCatalogProjection(products);
+const catalog = createRamCatalogProjection(products.filter(product => product.identity.productType === "ram"));
 
 const admitted = [
     ["KF560C30BBEA-8", "ram_kingston_kf560c30bbea_8", 8, 1, 8, 6000, 30, "PROFILE_INCLUDED", "PROFILE_INCLUDED"],

@@ -10,7 +10,7 @@ const readJson = async resource => JSON.parse(await readFile(resource, "utf8"));
 const products = await new ProductRepository({
     manifestUrl: new URL("../atlas-manifest.json", import.meta.url),
     readJson
-}).getAll();
+}).getAll({ productType: "ram" });
 const byId = new Map(products.map(product => [product.identity.atlasProductId, product]));
 
 const approved = new Map([

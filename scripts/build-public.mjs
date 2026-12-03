@@ -94,8 +94,10 @@ const [products, brands, retailers] = await Promise.all([
     loadManifestRecords(atlasRoot, atlasManifest.brands),
     loadManifestRecords(atlasRoot, atlasManifest.retailers)
 ]);
-let ramCatalog = createRamCatalogProjection(products, { brands });
-let ssdCatalog = createSsdCatalogProjection(products, { brands });
+const ramProducts = products.filter(product => product?.identity?.productType === "ram");
+const ssdProducts = products.filter(product => product?.identity?.productType === "ssd");
+let ramCatalog = createRamCatalogProjection(ramProducts, { brands });
+let ssdCatalog = createSsdCatalogProjection(ssdProducts, { brands });
 const destinationSource = await loadRetailerDestinationSource({ sourcePath: path.join(runtimeRoot, "packages", "mercury", "destinations", "production-destinations.json"), products, retailers });
 let publicDestinations = createPublicRetailerDestinationProjection({ source: destinationSource, retailers });
 const generatedAt = process.env.HARDWARE_RADAR_GENERATED_AT || new Date().toISOString();

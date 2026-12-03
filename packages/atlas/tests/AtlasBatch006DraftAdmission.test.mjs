@@ -10,7 +10,8 @@ import RamRuleSet from "../../sentinel/extensions/ram/RamRuleSet.js";
 import { createRamProductSitemapRoutes, generateRamDiscoveryLinks, generateRamProductPages } from "../../../scripts/ram-product-publishing.mjs";
 
 const manifest = JSON.parse(await readFile(new URL("../atlas-manifest.json", import.meta.url), "utf8"));
-const products = await Promise.all(manifest.products.map(async ({ path }) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
+const allProducts = await Promise.all(manifest.products.map(async ({ path }) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
+const products = allProducts.filter(product => product.identity.productType === "ram");
 const brands = await Promise.all(manifest.brands.map(async ({ path }) => JSON.parse(await readFile(new URL(`../${path}`, import.meta.url), "utf8"))));
 const admitted = products.filter(product => product.identity.createdBy === "system:atlas-batch-006-draft-admission");
 const destinations = JSON.parse(await readFile(new URL("../../mercury/destinations/production-destinations.json", import.meta.url), "utf8"));
@@ -33,7 +34,8 @@ const expected = new Map([
   ["SP004GBLFU240X02", ["DDR4",4,1,4,2400,"DIMM"]], ["LD4AU008G-B3200GSST", ["DDR4",8,1,8,3200,"DIMM"]]
 ]);
 
-assert.equal(manifest.counts.products, 199);
+assert.equal(products.length, 199);
+assert.equal(manifest.counts.products, allProducts.length);
 assert.ok(manifest.counts.brands >= 14, "Batch 006 brand registrations must remain present after later evidence-backed category registrations.");
 assert.equal(admitted.length, expected.size);
 assert.equal(new Set(products.map(product => product.identity.atlasProductId)).size, products.length);
