@@ -66,7 +66,7 @@ export async function executeRakutenFullCurrentRefresh({plan,preparation,current
       offers.delete(member.offer.offerIdentity);
     }else throw new Error("RAKUTEN_FULL_CURRENT_REFRESH_MEMBER_CHANGE_INVALID");
   }
-  const outcomes=plan.qualification.outcomes,items=outcomes.map(({operationId,status,...item})=>item),portfolioMaterial={asOf:plan.preparedAt,items},portfolioDigest=digest(portfolioMaterial),portfolioId=`mer_curportfolio_${portfolioDigest.slice(0,24)}`,runDigest=digest({portfolioId,asOf:plan.preparedAt,outcomes});
+  const outcomes=plan.qualification.outcomes,items=outcomes.map(({operationId,status,...item})=>item),portfolioMaterial={asOf:plan.preparedAt,authorizedProductTypes:plan.authorizedProductTypes,items},portfolioDigest=digest(portfolioMaterial),portfolioId=`mer_curportfolio_${portfolioDigest.slice(0,24)}`,runDigest=digest({portfolioId,asOf:plan.preparedAt,outcomes});
   const proposed=createCurrentDisplaySnapshot({schemaVersion:"1.1",observedAt:plan.preparedAt,importedAt:plan.preparedAt,source:{workbook:`fixture-current-retail-refresh:${portfolioId}`,sheet:"Source-neutral fixture refresh",digest:runDigest},offers:[...offers.values()]});
   if(proposed.snapshotId!==plan.proposedCurrent.snapshotId||proposed.materialFingerprint!==plan.proposedCurrent.materialFingerprint||proposed.offers.length!==plan.proposedCurrent.offerCount)throw new Error("RAKUTEN_FULL_CURRENT_REFRESH_PROPOSED_STATE_MISMATCH");
   const persistence=await currentSnapshotRepository.replaceIfCurrent(proposed,{expectedCurrentSnapshotId:plan.sourceCurrent.snapshotId,expectedCurrentFingerprint:plan.sourceCurrent.materialFingerprint});
