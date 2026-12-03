@@ -11,9 +11,10 @@ const repository = new BrandRepository({
     manifestUrl: new URL("../atlas-manifest.json", import.meta.url),
     readJson
 });
+const manifest = await readJson(new URL("../atlas-manifest.json", import.meta.url));
 
 const entries = await repository.listBrandEntries();
-assert.equal(entries.length, 14);
+assert.equal(entries.length, manifest.counts.brands);
 assert.deepEqual(entries.map(({ brandId }) => brandId), [
     "BRAND-CORSAIR",
     "BRAND-CRUCIAL",
@@ -28,7 +29,10 @@ assert.deepEqual(entries.map(({ brandId }) => brandId), [
     "BRAND-TRANSCEND",
     "BRAND-TIMETEC",
     "BRAND-XPG",
-    "BRAND-AGI"
+    "BRAND-AGI",
+    "BRAND-SAMSUNG",
+    "BRAND-WESTERN-DIGITAL",
+    "BRAND-SANDISK"
 ]);
 assert.equal(Object.isFrozen(entries), true);
 assert.equal(Object.isFrozen(entries[0]), true);

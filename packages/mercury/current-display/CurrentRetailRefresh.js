@@ -28,10 +28,12 @@ function validateRegistration(registration) {
     if (!rights || rights.acquisitionAllowed !== true || rights.ephemeralRetentionAllowed !== true || typeof rights.publicDisplayAllowed !== "boolean" || typeof rights.comparisonAllowed !== "boolean" || typeof rights.historicalRetentionAllowed !== "boolean") throw new TypeError("CURRENT_RETAIL_SOURCE_RIGHTS_INVALID");
 }
 
-export function createCurrentRetailRefreshPortfolio({ products, destinations, retailers = [], adapters, asOf } = {}) {
+export function createCurrentRetailRefreshPortfolio({ products, destinations, retailers = [], adapters, asOf, authorizedProductTypes = ["ram"] } = {}) {
     if (!validTime(asOf) || !Array.isArray(products) || !Array.isArray(destinations) || !Array.isArray(adapters)) throw new TypeError("CURRENT_RETAIL_REFRESH_PORTFOLIO_INPUT_INVALID");
+    if (!Array.isArray(authorizedProductTypes) || authorizedProductTypes.length === 0 || authorizedProductTypes.some(type => !["ram", "ssd"].includes(type))) throw new TypeError("CURRENT_RETAIL_REFRESH_PRODUCT_SCOPE_INVALID");
     adapters.forEach(validateRegistration);
-    const active = new Map(products.filter(activeReady).map(product => [product.identity.atlasProductId, product]));
+    const authorized = new Set(authorizedProductTypes);
+    const active = new Map(products.filter(product => activeReady(product) && authorized.has(product.identity.productType)).map(product => [product.identity.atlasProductId, product]));
     const items = [];
     const excluded = [];
     const orderedAdapters = [...adapters].sort((a, b) => modeRank(a.mode) - modeRank(b.mode) || a.adapterId.localeCompare(b.adapterId));
@@ -49,9 +51,9 @@ export function createCurrentRetailRefreshPortfolio({ products, destinations, re
         if (!selected) { excluded.push({ destinationId: destination.destinationId, reason: "AUTOMATED_SOURCE_UNAVAILABLE" }); continue; }
         items.push({ ...context, sourceAdapterId: selected.adapterId, sourceMode: selected.mode });
     }
-    const material = { asOf, items };
+    const material = { asOf, authorizedProductTypes: [...authorized].sort(), items };
     const portfolioDigest = hash(material);
-    return freeze({ schemaVersion: "1.0", portfolioId: `mer_curportfolio_${portfolioDigest.slice(0, 24)}`, portfolioDigest, asOf, items, excluded, counts: { operations: items.length, excluded: excluded.length }, externalOperations: 0, providerTasks: 0, actualSpendUsd: 0, affiliateStateUsed: false });
+    return freeze({ schemaVersion: "1.0", portfolioId: `mer_curportfolio_${portfolioDigest.slice(0, 24)}`, portfolioDigest, asOf, authorizedProductTypes: [...authorized].sort(), items, excluded, counts: { operations: items.length, excluded: excluded.length }, externalOperations: 0, providerTasks: 0, actualSpendUsd: 0, affiliateStateUsed: false });
 }
 
 function normalizedObservation(result, item, adapter, operationId) {

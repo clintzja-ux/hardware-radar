@@ -70,6 +70,14 @@ export function validateRamPublicIntelligencePortfolio({ manifest, fileTexts, ev
     staleCurrent = JSON.parse(fileTexts?.staleCurrent ?? "null"); staleTerminal = JSON.parse(fileTexts?.staleTerminal ?? "null"); chronology = JSON.parse(fileTexts?.chronology ?? "null"); destinations = JSON.parse(fileTexts?.destinations ?? "null");
   } catch { errors.push("RAM_PUBLIC_INTELLIGENCE_PORTFOLIO_JSON_INVALID"); }
   if (catalog?.productCount !== manifest?.counts?.products || catalog?.products?.length !== manifest?.counts?.products) errors.push("RAM_PUBLIC_INTELLIGENCE_PORTFOLIO_CATALOG_INVALID");
+  if (manifest?.counts?.ssdProducts !== undefined) {
+    let ssdCatalog, ssdCurrent, ssdChronology;
+    try { ssdCatalog = JSON.parse(fileTexts?.ssdCatalog ?? "null"); ssdCurrent = JSON.parse(fileTexts?.ssdCurrent ?? "null"); ssdChronology = JSON.parse(fileTexts?.ssdChronology ?? "null"); } catch { errors.push("SSD_PUBLIC_INTELLIGENCE_PORTFOLIO_JSON_INVALID"); }
+    if (!Number.isInteger(manifest.counts.ssdProducts) || manifest.counts.ssdProducts < 0 || ssdCatalog?.catalogType !== "ATLAS_SSD_PRODUCT_CATALOG" || ssdCatalog?.productCount !== manifest.counts.ssdProducts || ssdCatalog?.products?.length !== manifest.counts.ssdProducts) errors.push("SSD_PUBLIC_INTELLIGENCE_PORTFOLIO_CATALOG_INVALID");
+    const offers = ssdCurrent?.products?.flatMap(product => product.offers ?? []) ?? [];
+    if (!Array.isArray(ssdCurrent?.products) || ssdCurrent?.policyVersion !== "PUBLIC-SSD-CURRENT-RETAIL-001-1.0" || ssdCurrent.products.length !== (manifest.counts.freshSsdCurrentProducts ?? 0) || offers.length !== (manifest.counts.freshSsdCurrentOffers ?? 0)) errors.push("SSD_PUBLIC_INTELLIGENCE_PORTFOLIO_CURRENT_INVALID");
+    if (!validatePublicChronologicalPriceSeries(ssdChronology) || ssdChronology.eligibleObservationCount !== (manifest.counts.ssdComparableHistoryObservations ?? 0) || ssdChronology.productSeriesCount !== (manifest.counts.ssdHistoryProducts ?? 0)) errors.push("SSD_PUBLIC_INTELLIGENCE_PORTFOLIO_HISTORY_INVALID");
+  }
   if (!validatePublicCurrentRetailProjection(current).valid || !validatePublicCurrentRetailProjection(staleCurrent).valid || staleCurrent?.products?.length !== 0) errors.push("RAM_PUBLIC_INTELLIGENCE_PORTFOLIO_CURRENT_INVALID");
   if (!validateRamTerminalPublicIntelligence(terminal).valid || !validateRamTerminalPublicIntelligence(staleTerminal).valid) errors.push("RAM_PUBLIC_INTELLIGENCE_PORTFOLIO_TERMINAL_INVALID");
   if (!validatePublicChronologicalPriceSeries(chronology)) errors.push("RAM_PUBLIC_INTELLIGENCE_PORTFOLIO_CHRONOLOGY_INVALID");

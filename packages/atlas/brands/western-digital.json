@@ -1,0 +1,7 @@
+{
+  "brandId": "BRAND-WESTERN-DIGITAL", "schemaVersion": "1.0.0", "slug": "western-digital", "displayName": "Western Digital",
+  "legalName": "Western Digital Technologies, Inc.", "country": "United States", "website": "https://www.sandisk.com/products/ssd/internal-ssd",
+  "manufacturerType": "BRAND_OWNER", "status": "ACTIVE", "aliases": ["WD Blue", "WD_BLACK", "WD Black", "Western Digital Blue", "Western Digital Black"], "supportedCategories": ["CAT-SSD"],
+  "provenance": { "sourceUrl": "https://www.sandisk.com/products/ssd/internal-ssd", "retrievedAt": "2026-12-02T00:00:00Z", "verifiedBy": "system:ssd-market-evidence-m3a", "verificationStatus": "VERIFIED" },
+  "metadata": { "createdAt": "2026-12-02T00:00:00Z", "updatedAt": "2026-12-02T00:00:00Z" }
+}

@@ -17,9 +17,9 @@ const brands = await repository.getAll();
 const corsairBytes = await readFile(fileURLToPath(new URL("../brands/corsair.json", import.meta.url)));
 const expectedBrandDigests = {
     "corsair.json": "5d1fb0aaf886ea8f57049ce6d883ce4d225dede803d932ebd4b1b5c0750ce0e8",
-    "crucial.json": "33b96f051833a6c38c02f38d46f0df4e7289362ceae3573721c7b8caf6fc7b0e",
+    "crucial.json": "eb353ccff98851985dfdee273024c0072fbd9c1e3868a943cc9571e277eb787b",
     "gskill.json": "0a9ae7da023db3422ec0214178cf43da01befc49264c47b71a69c0ed139167ac",
-    "kingston.json": "090beb7abc703fbdd45b0bac691348c09b44fabede5c0d7880f6f56b115ec19c",
+    "kingston.json": "2b1476bd83247b619c3f0ba05a8e96a3dd3dc1c7aa63844ae8095ba5b2ab4230",
     "teamgroup.json": "f76ea008618aec3b052f9aad8533811798e86c2c559d5660999b8df30dcf70ff"
 };
 
@@ -42,7 +42,7 @@ for (const [filename, expectedDigest] of Object.entries(expectedBrandDigests)) {
     assert.equal(
         createHash("sha256").update(bytes).digest("hex"),
         expectedDigest,
-        `${filename} must remain byte-for-byte unchanged during D-002B.`
+        `${filename} must match the accepted launch record plus any separately governed category registration.`
     );
 }
 

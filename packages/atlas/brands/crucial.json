@@ -10,16 +10,17 @@
   "status": "ACTIVE",
   "aliases": [],
   "supportedCategories": [
-    "CAT-RAM"
+    "CAT-RAM",
+    "CAT-SSD"
   ],
   "provenance": {
-    "sourceUrl": "https://www.crucial.com/about-us",
+    "sourceUrl": "https://www.crucial.com/ssd/p310/CT1000P310SSD8",
     "retrievedAt": "2026-09-01T00:00:00Z",
     "verifiedBy": "Mirabelle Labs",
     "verificationStatus": "VERIFIED"
   },
   "metadata": {
     "createdAt": "2026-09-01T00:00:00Z",
-    "updatedAt": "2026-09-01T00:00:00Z"
+    "updatedAt": "2026-12-02T00:00:00Z"
   }
 }

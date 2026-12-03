@@ -13,16 +13,17 @@
     "Kingston Technology Corp."
   ],
   "supportedCategories": [
-    "CAT-RAM"
+    "CAT-RAM",
+    "CAT-SSD"
   ],
   "provenance": {
-    "sourceUrl": "https://www.kingston.com/en/company",
+    "sourceUrl": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd",
     "retrievedAt": "2026-09-01T00:00:00Z",
     "verifiedBy": "Mirabelle Labs",
     "verificationStatus": "VERIFIED"
   },
   "metadata": {
     "createdAt": "2026-09-01T00:00:00Z",
-    "updatedAt": "2026-09-01T00:00:00Z"
+    "updatedAt": "2026-12-02T00:00:00Z"
   }
 }

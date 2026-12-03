@@ -2,6 +2,10 @@
 
 Status: admission-ready evidence proposal only. No Atlas SSD product, retailer destination, Current offer, History observation, certification, operational authority, or publication authority is created by this file.
 
+## Milestone 3B implementation boundary
+
+The public-pilot implementation consumes this exact 18-product matrix only in disposable integration fixtures. It adds an ACTIVE/READY-only SSD catalog projection, canonical `/ssd/` product routes, category-specific generated artifacts, and optional SSD members in the existing certified public-intelligence portfolio. Production execution remains fail-closed unless the existing routine authority explicitly includes `ssd`; this milestone does not admit products, add destinations, create market evidence, or grant acquisition or publication authority.
+
 ## Evidence boundary
 
 The portfolio starts from retained authorized Newegg catalog state `rakuten_catalog_f0f7735a6e790d59bc2df6b9`, observed `2026-12-01T11:30:20Z` with 825,611 product rows. The retained rows establish a Newegg listing identity, destination URL, feed-reported MPN, and feed-reported availability at that historical timestamp. They do not establish current availability, a qualified Current price, seller identity, offer condition, or manufacturer specifications.
