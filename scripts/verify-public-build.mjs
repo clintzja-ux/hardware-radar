@@ -3,11 +3,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateSitemap, parseEditorialSource, renderArticle, renderGuidesIndex, validateArticleMetadata } from "./editorial-publishing.mjs";
 import { createRamCatalogProjection } from "../packages/atlas/RamCatalogProjection.js";
+import { createSsdCatalogProjection } from "../packages/atlas/SsdCatalogProjection.js";
 import { createRamProductSitemapRoutes, renderRamProductPage, selectRelatedRamProducts } from "./ram-product-publishing.mjs";
 import { createPublicRetailerDestinationProjection, loadRetailerDestinationSource } from "../packages/mercury/destinations/RetailerDestinationSource.js";
 import { validatePublicCurrentRetailProjection } from "../packages/mercury/current-display/PublicCurrentRetailProjection.js";
 import { createEmptyPublicCurrentRetailProjection } from "../packages/mercury/current-display/PublicCurrentRetailProjection.js";
 import { loadStaticPublicationRelease } from "./static-publication-release-runtime.mjs";
+import { renderSsdCatalogPage, renderSsdProductPage } from "./ssd-product-publishing.mjs";
 
 const runtimeRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workspaceRoot = path.resolve(process.env.HARDWARE_RADAR_PUBLICATION_WORKSPACE_ROOT || runtimeRoot);
@@ -56,12 +58,14 @@ try {
     const atlasBrands = await Promise.all(atlasManifest.brands.map(async (entry) => JSON.parse(await readFile(path.join(runtimeRoot, "packages", "atlas", entry.path), "utf8"))));
     const publicAtlasProductIds = new Set(createRamCatalogProjection(atlasProducts, { brands: atlasBrands }).products.map((product) => product.atlasProductId));
     const publicAtlasProducts = atlasProducts.filter((product) => publicAtlasProductIds.has(product.identity?.atlasProductId));
+    const ssdCatalog = createSsdCatalogProjection(atlasProducts, { brands: atlasBrands });
     const publicCurrent = JSON.parse(await readFile(path.join(publicOutputRoot, "data", "ram-current-retail.json"), "utf8"));
     const releaseManifestPath = path.resolve(process.env.HARDWARE_RADAR_STATIC_RELEASE_MANIFEST || path.join(runtimeRoot, "config", "publication-release.json"));
     const releaseManifest = JSON.parse(await readFile(releaseManifestPath, "utf8"));
     const releaseArtifact = JSON.parse(await readFile(path.resolve(path.dirname(releaseManifestPath), releaseManifest.artifact.relativePath), "utf8"));
     const publicChronology = JSON.parse(releaseArtifact.fileTexts.chronology);
-    const expectedSitemap = generateSitemap({ staticRoutes, articles, additionalRoutes: createRamProductSitemapRoutes(publicAtlasProducts, { currentRetailByProduct: new Map(publicCurrent.products.map(item => [item.atlasProductId, item])), chronologicalSeriesByProduct: new Map(publicChronology.products.map(item => [item.atlasProductId, item])) }) });
+    const ssdRoutes = ssdCatalog.productCount ? [{path:"/ssd/",lastmod:ssdCatalog.products.map(x=>x.lastModified).sort().at(-1)},...ssdCatalog.products.map(x=>({path:x.publicPath,lastmod:x.lastModified}))] : [];
+    const expectedSitemap = generateSitemap({ staticRoutes, articles, additionalRoutes: [...createRamProductSitemapRoutes(publicAtlasProducts, { currentRetailByProduct: new Map(publicCurrent.products.map(item => [item.atlasProductId, item])), chronologicalSeriesByProduct: new Map(publicChronology.products.map(item => [item.atlasProductId, item])) }), ...ssdRoutes] });
     const actualSitemap = await readFile(path.join(publicOutputRoot, "sitemap.xml"), "utf8");
     if (expectedSitemap !== actualSitemap) errors.push("Editorial: sitemap.xml is stale or not deterministically generated.");
     if (/fixture-memory-notation|scripts\/fixtures\/editorial/.test(actualSitemap)) errors.push("Editorial: fixture content leaked into the production sitemap.");
@@ -117,6 +121,20 @@ try {
     const actual = await readFile(path.join(publicOutputRoot, "data", "ram-catalog.json"), "utf8");
     if (actual !== expected) errors.push("Atlas catalog: ram-catalog.json is stale or not deterministically generated.");
     await stat(path.join(publicOutputRoot, "ram", "index.html"));
+    const ssdCatalog = createSsdCatalogProjection(products, { brands });
+    const actualSsdCatalog = await readFile(path.join(publicOutputRoot, "data", "ssd-catalog.json"), "utf8");
+    if (actualSsdCatalog !== `${JSON.stringify(ssdCatalog, null, 2)}\n`) errors.push("Atlas catalog: ssd-catalog.json is stale or not deterministically generated.");
+    if (ssdCatalog.productCount) {
+        const ssdCurrent = JSON.parse(await readFile(path.join(publicOutputRoot, "data", "ssd-current-retail.json"), "utf8"));
+        const ssdCurrentByProduct = new Map(ssdCurrent.products.map(item => [item.atlasProductId, item]));
+        const ssdHistoryByProduct = new Map((portfolioFiles?.ssdChronology ? JSON.parse(portfolioFiles.ssdChronology).products : []).map(item => [item.atlasProductId, item]));
+        const ssdIndex = await readFile(path.join(publicOutputRoot, "ssd", "index.html"), "utf8");
+        if (ssdIndex !== renderSsdCatalogPage({ catalog: ssdCatalog, currentByProduct: ssdCurrentByProduct })) errors.push("SSD catalog: public index is stale or not deterministically generated.");
+        for (const product of ssdCatalog.products) {
+            const page = await readFile(path.join(publicOutputRoot, product.publicPath.slice(1), "index.html"), "utf8");
+            if (page !== renderSsdProductPage({ product, current: ssdCurrentByProduct.get(product.atlasProductId), history: ssdHistoryByProduct.get(product.atlasProductId), destinations: destinations.filter(item => item.atlasProductId === product.atlasProductId) })) errors.push(`SSD catalog: stale product page ${product.publicPath}`);
+        }
+    }
     const terminal = portfolioFiles ? JSON.parse(portfolioFiles.terminal) : null;
     const chronology = portfolioFiles ? JSON.parse(portfolioFiles.chronology) : null;
     const terminalByProduct = new Map((terminal?.lenses?.ALL_RAM?.productRows ?? []).map(item => [item.atlasProductId, item]));

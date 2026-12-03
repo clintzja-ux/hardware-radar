@@ -12,7 +12,7 @@ export class ProductionRakutenNeweggCurrentRefreshService {
         Object.assign(this, { productRepository, retailerRepository, destinationSourceLoader, destinationSourcePath, snapshotRepository, rightsRegistry });
     }
 
-    async run({ catalogFiles, feedTimestamp, evaluatedAt, dryRun = true } = {}) {
+    async run({ catalogFiles, feedTimestamp, evaluatedAt, dryRun = true, authorizedProductTypes = ["ram"] } = {}) {
         if (!Array.isArray(catalogFiles) || !catalogFiles.length || !Number.isFinite(Date.parse(feedTimestamp)) || !Number.isFinite(Date.parse(evaluatedAt)) || typeof dryRun !== "boolean") throw new TypeError("RAKUTEN_CURRENT_REFRESH_INPUT_INVALID");
         const rights = this.rightsRegistry.require("RAKUTEN_NEWEGG_PRODUCT_CATALOG");
         if (rights.acquisition?.import !== "ALLOWED" || rights.processing?.ephemeral !== "ALLOWED" || rights.retention?.current !== "ALLOWED" || rights.live?.currentObservation !== "ALLOWED" || rights.live?.publicDisplay !== "ALLOWED" || rights.live?.comparison !== "ALLOWED") throw new Error("RAKUTEN_CURRENT_REFRESH_RIGHTS_BLOCKED");
@@ -38,7 +38,7 @@ export class ProductionRakutenNeweggCurrentRefreshService {
         const candidateIds = new Set(rowAssessments.filter(value => value.classification === "ROUTINE_CANDIDATE").map(value => value.destinationId));
         const candidateDestinations = destinations.filter(value => candidateIds.has(value.destinationId));
         const adapter = createRakutenNeweggProductFeedAdapter({ catalogFiles, destinations: candidateDestinations, feedTimestamp });
-        const portfolio = createCurrentRetailRefreshPortfolio({ products, retailers, destinations: candidateDestinations, adapters: [adapter], asOf: evaluatedAt });
+        const portfolio = createCurrentRetailRefreshPortfolio({ products, retailers, destinations: candidateDestinations, adapters: [adapter], asOf: evaluatedAt, authorizedProductTypes });
         const refresh = await new CurrentRetailRefreshOrchestrator({ adapters: [adapter] }).run({ portfolio, priorSnapshot: priorState.current });
         const priorByKey = new Map((priorState.current?.offers ?? []).map(value => [key(value, priorState.current?.schemaVersion), value]));
         const nextByKey = new Map(refresh.snapshot.offers.map(value => [key(value, refresh.snapshot.schemaVersion), value]));

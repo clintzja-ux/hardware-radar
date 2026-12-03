@@ -1002,7 +1002,7 @@
   ],
   "counts": {
     "products": 199,
-    "brands": 14,
+    "brands": 17,
     "categories": 2,
     "retailers": 4
   },
@@ -1062,6 +1062,18 @@
     {
       "brandId": "BRAND-AGI",
       "path": "brands/agi.json"
+    },
+    {
+      "brandId": "BRAND-SAMSUNG",
+      "path": "brands/samsung.json"
+    },
+    {
+      "brandId": "BRAND-WESTERN-DIGITAL",
+      "path": "brands/western-digital.json"
+    },
+    {
+      "brandId": "BRAND-SANDISK",
+      "path": "brands/sandisk.json"
     }
   ],
   "categories": [

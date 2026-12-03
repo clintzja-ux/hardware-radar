@@ -8,6 +8,7 @@ const testModules = [
     "./RetailerRepository.test.mjs",
     "./ProductValidator.test.mjs",
     "./SsdProductDomain.test.mjs",
+    "./SsdPublicPilotIntegration.test.mjs",
     "./ProductRepository.test.mjs",
     "./CanonicalRamProduct.test.mjs",
     "./ManifestValidator.test.mjs",

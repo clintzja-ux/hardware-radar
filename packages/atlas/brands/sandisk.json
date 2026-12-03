@@ -1,0 +1,7 @@
+{
+  "brandId": "BRAND-SANDISK", "schemaVersion": "1.0.0", "slug": "sandisk", "displayName": "SanDisk",
+  "legalName": "Sandisk Technologies, Inc.", "country": "United States", "website": "https://www.sandisk.com/",
+  "manufacturerType": "BRAND_OWNER", "status": "ACTIVE", "aliases": ["SanDisk Professional"], "supportedCategories": ["CAT-SSD"],
+  "provenance": { "sourceUrl": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-ultra-3d-sata-iii-ssd", "retrievedAt": "2026-12-02T00:00:00Z", "verifiedBy": "system:ssd-market-evidence-m3a", "verificationStatus": "VERIFIED" },
+  "metadata": { "createdAt": "2026-12-02T00:00:00Z", "updatedAt": "2026-12-02T00:00:00Z" }
+}

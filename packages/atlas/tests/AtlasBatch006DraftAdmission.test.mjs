@@ -34,7 +34,7 @@ const expected = new Map([
 ]);
 
 assert.equal(manifest.counts.products, 199);
-assert.equal(manifest.counts.brands, 14);
+assert.ok(manifest.counts.brands >= 14, "Batch 006 brand registrations must remain present after later evidence-backed category registrations.");
 assert.equal(admitted.length, expected.size);
 assert.equal(new Set(products.map(product => product.identity.atlasProductId)).size, products.length);
 assert.equal(new Set(products.map(product => product.identity.manufacturerPartNumber.toUpperCase())).size, products.length);

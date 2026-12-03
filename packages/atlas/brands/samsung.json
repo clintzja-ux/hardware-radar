@@ -1,0 +1,7 @@
+{
+  "brandId": "BRAND-SAMSUNG", "schemaVersion": "1.0.0", "slug": "samsung", "displayName": "Samsung",
+  "legalName": "Samsung Electronics Co., Ltd.", "country": "South Korea", "website": "https://semiconductor.samsung.com/consumer-storage/",
+  "manufacturerType": "HARDWARE_MANUFACTURER", "status": "ACTIVE", "aliases": ["Samsung Electronics"], "supportedCategories": ["CAT-SSD"],
+  "provenance": { "sourceUrl": "https://semiconductor.samsung.com/consumer-storage/internal-ssd/990-pro/", "retrievedAt": "2026-12-02T00:00:00Z", "verifiedBy": "system:ssd-market-evidence-m3a", "verificationStatus": "VERIFIED" },
+  "metadata": { "createdAt": "2026-12-02T00:00:00Z", "updatedAt": "2026-12-02T00:00:00Z" }
+}

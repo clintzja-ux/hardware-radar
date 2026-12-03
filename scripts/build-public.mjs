@@ -15,6 +15,7 @@ import { adapterRegistry } from "../packages/mercury/adapters/index.js";
 import { ProductRepository } from "../packages/atlas/ProductRepository.js";
 import { RetailerRepository } from "../packages/atlas/RetailerRepository.js";
 import { createRamCatalogProjection } from "../packages/atlas/RamCatalogProjection.js";
+import { createSsdCatalogProjection } from "../packages/atlas/SsdCatalogProjection.js";
 import { generateEditorialSite, generateSitemap, loadEditorialArticles } from "./editorial-publishing.mjs";
 import { generateRamDiscoveryLinks, generateRamProductPages } from "./ram-product-publishing.mjs";
 import { createPublicRetailerDestinationProjection, loadRetailerDestinationSource } from "../packages/mercury/destinations/RetailerDestinationSource.js";
@@ -23,6 +24,8 @@ import { loadStaticPublicationRelease } from "./static-publication-release-runti
 import { createRamTerminalPublicIntelligence } from "../packages/mercury/historical-admission/RamTerminalPublicIntelligence.js";
 import { createPublicChronologicalPriceSeries } from "../packages/mercury/historical-admission/PublicChronologicalPriceSeries.js";
 import { generateRamTerminalPage } from "./ram-terminal-publishing.mjs";
+import { generateSsdPublicArtifacts } from "./ssd-product-publishing.mjs";
+import { createPublicSsdCurrentRetailProjection } from "../packages/mercury/current-display/PublicSsdCurrentRetailProjection.js";
 
 const runtimeRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workspaceRoot = path.resolve(process.env.HARDWARE_RADAR_PUBLICATION_WORKSPACE_ROOT || runtimeRoot);
@@ -92,6 +95,7 @@ const [products, brands, retailers] = await Promise.all([
     loadManifestRecords(atlasRoot, atlasManifest.retailers)
 ]);
 let ramCatalog = createRamCatalogProjection(products, { brands });
+let ssdCatalog = createSsdCatalogProjection(products, { brands });
 const destinationSource = await loadRetailerDestinationSource({ sourcePath: path.join(runtimeRoot, "packages", "mercury", "destinations", "production-destinations.json"), products, retailers });
 let publicDestinations = createPublicRetailerDestinationProjection({ source: destinationSource, retailers });
 const generatedAt = process.env.HARDWARE_RADAR_GENERATED_AT || new Date().toISOString();
@@ -100,10 +104,11 @@ const staticRelease = await loadStaticPublicationRelease({
     targetEnvironment: (process.env.HARDWARE_RADAR_PUBLIC_RELEASE_ENVIRONMENT || "PREVIEW").toUpperCase(),
     evaluatedAt: generatedAt
 });
-let currentRetail, terminal, chronological;
+let currentRetail, terminal, chronological, certifiedSsdCurrent = null, certifiedSsdChronology = null, currentDisplaySnapshot = { offers: [] };
 try {
     const currentDisplayPath = process.env.HARDWARE_RADAR_CURRENT_DISPLAY_STATE || path.join(runtimeRoot, ".forge-review", "retail-display", "current-display-snapshots.json");
     const currentDisplayState = await new FileCurrentDisplaySnapshotRepository({ statePath: currentDisplayPath }).getState();
+    currentDisplaySnapshot = currentDisplayState.current ?? currentDisplaySnapshot;
     currentRetail = currentDisplayState.current
         ? createPublicCurrentRetailProjection({ products, retailers, destinations: publicDestinations, currentSnapshot: currentDisplayState.current, asOf: generatedAt })
         : createEmptyPublicCurrentRetailProjection({ asOf: generatedAt });
@@ -118,6 +123,7 @@ if (staticRelease.exposed && staticRelease.portfolio) {
     terminal = JSON.parse(durableOnly ? files.staleTerminal : files.terminal);
     chronological = JSON.parse(files.chronology);
     publicDestinations = JSON.parse(files.destinations);
+    if (files.ssdCatalog && files.ssdCurrent && files.ssdChronology) { ssdCatalog = JSON.parse(files.ssdCatalog); certifiedSsdCurrent = JSON.parse(files.ssdCurrent); certifiedSsdChronology = JSON.parse(files.ssdChronology); }
     await rm(path.join(publicOutputRoot, "ram", "market-snapshots"), { recursive: true, force: true });
     await rm(path.join(publicOutputRoot, "data", "ram-market-snapshot-2026-09-30.json"), { force: true });
 } else {
@@ -128,14 +134,19 @@ if (staticRelease.exposed && staticRelease.portfolio) {
 await writeFile(path.join(publicOutputRoot, "data", "ram-catalog.json"), `${JSON.stringify(ramCatalog, null, 2)}\n`);
 await writeFile(path.join(publicOutputRoot, "data", "ram-current-retail.json"), `${JSON.stringify(currentRetail, null, 2)}\n`);
 await writeFile(path.join(publicOutputRoot, "data", "ram-terminal.json"), `${JSON.stringify(terminal, null, 2)}\n`);
+const ssdCurrent = certifiedSsdCurrent ?? createPublicSsdCurrentRetailProjection({ products, retailers, destinations: publicDestinations, currentSnapshot: currentDisplaySnapshot, asOf: generatedAt });
+await writeFile(path.join(publicOutputRoot, "data", "ssd-catalog.json"), `${JSON.stringify(ssdCatalog, null, 2)}\n`);
+await writeFile(path.join(publicOutputRoot, "data", "ssd-current-retail.json"), `${JSON.stringify(ssdCurrent, null, 2)}\n`);
 const currentRetailByProduct = new Map(currentRetail.products.map(item => [item.atlasProductId, item]));
 const terminalByProduct = new Map(terminal.lenses.ALL_RAM.productRows.map(item => [item.atlasProductId, item]));
 const chronologicalSeriesByProduct = new Map(chronological.products.map(item => [item.atlasProductId, item]));
 const productPages = await generateRamProductPages({ catalog: ramCatalog, products, destinations: publicDestinations, currentRetailByProduct, terminalByProduct, chronologicalSeriesByProduct, disclosure: currentRetail.disclosure, outputDir: publicOutputRoot });
+const ssdCurrentByProduct = new Map(ssdCurrent.products.map(item => [item.atlasProductId, item]));
+const ssdPages = await generateSsdPublicArtifacts({ catalog: ssdCatalog, currentByProduct: ssdCurrentByProduct, historyByProduct: new Map((certifiedSsdChronology?.products ?? []).map(item=>[item.atlasProductId,item])), destinations: publicDestinations, outputDir: publicOutputRoot });
 await generateRamDiscoveryLinks({ catalog: ramCatalog, outputDir: publicOutputRoot });
 await generateRamTerminalPage({ artifact: terminal, outputDir: publicOutputRoot });
 const staticRoutes = await json(path.join(runtimeRoot, "content", "site-routes.json"));
-await writeFile(path.join(publicOutputRoot, "sitemap.xml"), generateSitemap({ staticRoutes, articles: editorial.articles, additionalRoutes: productPages.routes }));
+await writeFile(path.join(publicOutputRoot, "sitemap.xml"), generateSitemap({ staticRoutes, articles: editorial.articles, additionalRoutes: [...productPages.routes, ...ssdPages.routes] }));
 const mercury = new Mercury();
 let snapshot;
 
