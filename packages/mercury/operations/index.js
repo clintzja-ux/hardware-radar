@@ -37,5 +37,6 @@ export * from "./StableNeweggRoutineCommand.js";
 export * from "./FileForgeCommandOutcomeRepository.js";
 export * from "./ForgeCommandOutcomeReconciler.js";
 export * from "./NeweggFailedAcquisitionDisposition.js";
+export * from "./NeweggRecoveryDecline.js";
 export * from "./AcquisitionProgressProjection.js";
 export * from "./ProductionNeweggAcquisitionProgressProvider.js";
