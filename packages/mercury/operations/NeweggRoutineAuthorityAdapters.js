@@ -34,8 +34,8 @@ export function createRakutenFullCurrentRoutineOwner({currentSnapshotRepository}
 }
 
 function validateHistoryBindings({plan,preparation,currentRightsProfileDigest,candidates}){
- const planDigest=retainedCommerceDigest({version:plan?.version,sourceHistory:plan?.sourceHistory,rightsProfileDigest:plan?.rightsProfileDigest,members:plan?.members,projectedImpact:plan?.projectedImpact});
- const preparationDigest=retainedCommerceDigest({planId:plan?.planId,planBindingDigest:plan?.bindingDigest,candidates:plan?.candidates?.map(value=>value.candidateDigest)});
+ const planDigest=retainedCommerceDigest({version:plan?.version,authorizedProductTypes:plan?.authorizedProductTypes,sourceHistory:plan?.sourceHistory,rightsProfileDigest:plan?.rightsProfileDigest,members:plan?.members,projectedImpact:plan?.projectedImpact});
+ const preparationDigest=retainedCommerceDigest({planId:plan?.planId,planBindingDigest:plan?.bindingDigest,authorizedProductTypes:plan?.authorizedProductTypes,candidates:plan?.candidates?.map(value=>value.candidateDigest)});
  if(plan?.bindingDigest!==planDigest||preparation?.bindingDigest!==preparationDigest||plan?.bindingDigest!==preparation?.planBindingDigest||plan?.planId!==preparation?.planId||plan?.projectedImpact?.newRecords!==plan?.candidates?.length||currentRightsProfileDigest?.toLowerCase()!==plan?.rightsProfileDigest)throw new Error("RETAINED_COMMERCE_HISTORY_AUTHORIZED_COHORT_MISMATCH");
  if(!Array.isArray(candidates)||retainedCommerceDigest(candidates.map(value=>value.candidateDigest).sort())!==retainedCommerceDigest(plan.candidates.map(value=>value.candidateDigest).sort()))throw new Error("RETAINED_COMMERCE_HISTORY_CANDIDATE_CHANGED");
 }
