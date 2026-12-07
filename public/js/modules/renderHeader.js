@@ -22,6 +22,7 @@
 
                 <nav class="header-nav" aria-label="Primary navigation">
                     <a href="${basePath}ram/">RAM Catalog</a>
+                    <a href="${basePath}ssd/">SSD Catalog</a>
                     <a href="${basePath}ram/compare/">Compare</a>
                     <a href="${basePath}ram/terminal/">Market Terminal</a>
                     <a href="${basePath}guides/">Guides</a>
