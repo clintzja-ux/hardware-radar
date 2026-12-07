@@ -172,8 +172,9 @@ assert.match(styles, /\.ram-catalog-filter-grid,.ram-catalog-grid\{grid-template
 assert.match(styles, /\.ram-catalog-card__retailer\{min-height:44px/);
 assert.match(styles, /@media\(max-width:600px\)[^\n]*\.ram-catalog-card__retailer\{width:100%\}/);
 assert.match(sitemap, /<loc>https:\/\/cheapestram\.com\/ram\/<\/loc>[\s\S]*?<lastmod>2026-09-02<\/lastmod>/);
-assert.equal((header.match(/<a href=/g) ?? []).length, 5, "Primary navigation must remain five items.");
+assert.equal((header.match(/<a href=/g) ?? []).length, 6, "Primary navigation must expose the established RAM links plus SSD catalog discovery.");
 assert.match(header, /ram\/">RAM Catalog/);
+assert.match(header, /ssd\/">SSD Catalog/);
 assert.match(header, /ram\/compare\/">Compare/);
 assert.match(header, /ram\/terminal\/">Market Terminal/);
 assert.match(footer, /href="\$\{basePath\}ram\/">RAM Catalog<\/a>/);

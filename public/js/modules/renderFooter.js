@@ -13,7 +13,7 @@ export function renderFooter(containerId, { basePath = "" } = {}) {
 
                     <p>
                         Independent hardware price tracking.
-                        Compare qualifying listed RAM prices from
+                        Compare qualifying RAM and SSD prices from
                         the retailers and products we monitor.
                     </p>
                 </div>
@@ -25,6 +25,7 @@ export function renderFooter(containerId, { basePath = "" } = {}) {
                     <a href="${basePath}ddr4">DDR4</a>
                     <a href="${basePath}sodimm">Laptop RAM</a>
                     <a href="${basePath}ram/">RAM Catalog</a>
+                    <a href="${basePath}ssd/">SSD Catalog</a>
                     <a href="${basePath}ram/compare/">Compare RAM</a>
                     <a href="${basePath}ram/terminal/">RAM Market Terminal</a>
                     <a href="${basePath}guides/">Guides</a>
