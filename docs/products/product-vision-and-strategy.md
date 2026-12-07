@@ -38,7 +38,7 @@ We do not collect data.
 
 We validate facts.
 
-We do not rank products.
+We do not sell rankings.
 
 We explain decisions.
 
@@ -161,6 +161,25 @@ Help users answer three questions:
 - Explain recommendations.
 - Separate facts from opinions.
 - Every recommendation should be traceable.
+
+## Canonical consumer experience principle
+
+**PRICE FIRST. INTELLIGENCE SECOND. CATALOG THIRD.**
+
+Hardware Radar is a hardware price-discovery and intelligence platform, not merely a searchable product catalog. Every product proposal and public category experience must respect the following principles:
+
+- **HR-P01 — Price-first experience.** Every hardware category prominently displays its cheapest qualified product.
+- **HR-P02 — Ascending alternatives.** Runner-up products appear in ascending qualified Current price order. Rankings represent distinct products, not duplicate retailer offers for the same product.
+- **HR-P03 — 15-second objective.** A consumer should be able to identify the cheapest qualifying product, its price, and its retailer within approximately 15 seconds of arriving at the relevant category landing page. The original cheapest-RAM homepage objective remains protected.
+- **HR-P04 — Commercial integrity.** Rankings remain independent of affiliate commissions and commercial incentives.
+- **HR-P05 — Supporting intelligence.** Specifications, historical pricing, market trends, search, filters, and recommendations support informed purchasing decisions without obstructing immediate price discovery.
+- **HR-P06 — Additive expansion.** New hardware categories and intelligence features are additive and must not dilute or compromise established consumer experiences.
+- **HR-P07 — Unified visual identity.** Every hardware category inherits the established Hardware Radar branding, typography, navigation, responsive layouts, and presentation conventions. Category-specific design systems are avoided.
+- **HR-P08 — Honest evidence.** Hardware Radar never fabricates prices, treats unavailable evidence as zero cost, or misrepresents stale, conditional, bundled, or otherwise unqualified offers. Established commercial-comparability and source-rights rules remain binding.
+- **HR-P09 — Consumer-friendly presentation.** Internal enumeration values, technical representations, and measurement units are translated into accurate, readable consumer-facing information while exact canonical identities and manufacturer part numbers remain intact.
+- **HR-P10 — Price versus value.** The lowest-priced product is not necessarily the best-value product. Value recommendations require appropriate comparative evidence.
+
+These principles govern presentation priorities. They do not override the platform's truth, traceability, qualification, or publication requirements.
 
 ---
 

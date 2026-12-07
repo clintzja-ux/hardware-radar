@@ -51,6 +51,14 @@ Applications
 7. Historical observations are preserved rather than overwritten.
 8. Unknown facts remain unknown; evidence takes precedence over assumption.
 9. Major ownership or dependency changes require an Architecture Decision Record.
+10. Simplicity is a reliability requirement: reuse authoritative state, eliminate redundant execution, and add architectural machinery only for demonstrated necessity.
+
+## Canonical product and engineering guidance
+
+- [Product Vision & Strategy](../docs/products/product-vision-and-strategy.md) owns the price-first consumer-experience principles.
+- [Our Engineering Principles](../docs/engineering/Our%20Engineering%20Principles.md) owns the operational-simplicity principles and the essential protections they preserve.
+
+Architecture and implementation proposals must respect both sources. Conflicts should be demonstrated and addressed through the smallest appropriate correction; the existence of a documented principle is not independent implementation authority.
 
 ## Architecture records
 
