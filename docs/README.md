@@ -2,6 +2,16 @@
 
 **Find Today's Cheapest Verified RAM Prices**
 
+## Canonical guidance
+
+- [Product Vision & Strategy](./products/product-vision-and-strategy.md) defines Hardware Radar's product purpose and the canonical **PRICE FIRST. INTELLIGENCE SECOND. CATALOG THIRD.** consumer-experience principles.
+- [Our Engineering Principles](./engineering/Our%20Engineering%20Principles.md) defines the canonical **SIMPLICITY IS A RELIABILITY REQUIREMENT.** engineering principles and preserved protections.
+- [Product Evolution and Scope Doctrine](./products/HARDWARE-RADAR-PRODUCT-EVOLUTION.md) governs staged evolution, complexity control, and the distinction between documented direction and authorized implementation.
+- [Architecture Index](../architecture/README.md) defines subsystem ownership and dependency boundaries.
+- [Architecture Decision Records](../architecture/adr/README.md) preserve significant architectural decisions.
+
+Future product and architecture proposals must use these sources together. Do not duplicate the full principles into instruction or decision files.
+
 Hardware Radar helps PC builders, gamers, students, and professionals quickly find today's best verified RAM prices from trusted retailers.
 
 ---
