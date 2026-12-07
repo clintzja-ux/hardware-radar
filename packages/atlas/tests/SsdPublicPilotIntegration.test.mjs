@@ -49,12 +49,23 @@ const asOf="2026-12-02T18:00:00Z", snapshot={offers:[{atlasProductId:products[0]
 const current=createPublicSsdCurrentRetailProjection({products,retailers:[{id:"RETAILER-0004",name:"Newegg",status:"active"}],destinations,currentSnapshot:snapshot,asOf});
 assert.equal(current.products.length,1); assert.equal(current.products[0].offers[0].itemPriceUsd,79.99);
 const catalogPage=renderSsdCatalogPage({catalog,currentByProduct:new Map(current.products.map(x=>[x.atlasProductId,x]))});
+for (const resource of [
+  'rel="preconnect" href="https://fonts.googleapis.com"',
+  'rel="preconnect" href="https://fonts.gstatic.com" crossorigin',
+  'family=Inter:wght@300;400;500;600;700',
+  'rel="icon" type="image/svg+xml" href="/images/branding/favicon.svg"',
+  'rel="alternate icon" href="/images/branding/favicon.ico"',
+  'rel="apple-touch-icon" href="/images/branding/apple-touch-icon.png"'
+]) assert.match(catalogPage,new RegExp(resource.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")));
+assert.match(catalogPage,/<header class="hero"><h1>Compare SSD Prices<\/h1><p class="tagline">Find the cheapest SSDs from the retailers we track\.<\/p><p class="subtitle">Compare current SSD prices across SATA and NVMe storage\.<\/p><\/header>/);
 assert.match(catalogPage,/id="headerContainer"/); assert.match(catalogPage,/renderHeader\("headerContainer"/); assert.match(catalogPage,/No qualified Current offer/);
 assert.match(catalogPage,/<option value="price">Qualified current price<\/option><option value="catalog">/); assert.match(catalogPage,/dataset\.price===''.*Infinity/);
 assert.match(catalogPage,/1 TB/); assert.match(catalogPage,/2 TB/); assert.match(catalogPage,/500 GB/); assert.match(catalogPage,/>NVMe</); assert.match(catalogPage,/>M\.2/); assert.match(catalogPage,/>2\.5-inch</);
 assert.doesNotMatch(catalogPage,/WD Blue WD Blue/);
 assert.match(catalogPage,/Cheapest SSD today/); assert.match(catalogPage,/Next cheapest SSDs/); assert.match(catalogPage,/SATA and NVMe SSDs/); assert.match(catalogPage,/Search all SSD products/); assert.match(catalogPage,/class="category-product-link"/);
 const emptyProductPage=renderSsdProductPage({product:catalog.products[1]});
+assert.match(emptyProductPage,/rel="icon" type="image\/svg\+xml" href="\/images\/branding\/favicon\.svg"/);
+assert.match(emptyProductPage,/family=Inter:wght@300;400;500;600;700/);
 assert.doesNotMatch(emptyProductPage,/"offers"/); assert.match(emptyProductPage,/No qualified current price/); assert.match(emptyProductPage,/id="footerContainer"/);
 assert.match(emptyProductPage,/<h1>Crucial MX500 2 TB<\/h1>/); assert.match(emptyProductPage,new RegExp(`MPN ${catalog.products[1].manufacturerPartNumber.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}`));
 const pricedProductPage=renderSsdProductPage({product:catalog.products[0],current:current.products[0]});
