@@ -1,0 +1,796 @@
+{
+  "schemaVersion": "1.0",
+  "catalogType": "ATLAS_SSD_PRODUCT_CATALOG",
+  "productCount": 18,
+  "defaultOrder": "BRAND_MODEL_MPN_ID_ASC",
+  "products": [
+    {
+      "atlasProductId": "ssd_crucial_ct2000bx500ssd1",
+      "publicSlug": "crucial-bx500-2000gb",
+      "publicPath": "/ssd/crucial-bx500-2000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Crucial",
+      "manufacturer": "Crucial",
+      "productFamily": null,
+      "modelName": "BX500",
+      "displayName": "Crucial BX500 2000GB",
+      "manufacturerPartNumber": "CT2000BX500SSD1",
+      "capacityGb": 2000,
+      "interface": "SATA",
+      "transport": "AHCI",
+      "formFactor": "TWO_POINT_FIVE_INCH",
+      "m2LengthMm": null,
+      "pcieGeneration": null,
+      "pcieLanes": null,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_crucial_ct2000mx500ssd1",
+      "publicSlug": "crucial-mx500-2000gb",
+      "publicPath": "/ssd/crucial-mx500-2000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Crucial",
+      "manufacturer": "Crucial",
+      "productFamily": null,
+      "modelName": "MX500",
+      "displayName": "Crucial MX500 2000GB",
+      "manufacturerPartNumber": "CT2000MX500SSD1",
+      "capacityGb": 2000,
+      "interface": "SATA",
+      "transport": "AHCI",
+      "formFactor": "TWO_POINT_FIVE_INCH",
+      "m2LengthMm": null,
+      "pcieGeneration": null,
+      "pcieLanes": null,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_crucial_ct1000p310ssd8",
+      "publicSlug": "crucial-p310-2280-1000gb",
+      "publicPath": "/ssd/crucial-p310-2280-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Crucial",
+      "manufacturer": "Crucial",
+      "productFamily": null,
+      "modelName": "P310 2280",
+      "displayName": "Crucial P310 2280 1000GB",
+      "manufacturerPartNumber": "CT1000P310SSD8",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_crucial_ct2000p310ssd8",
+      "publicSlug": "crucial-p310-2280-2000gb",
+      "publicPath": "/ssd/crucial-p310-2280-2000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Crucial",
+      "manufacturer": "Crucial",
+      "productFamily": null,
+      "modelName": "P310 2280",
+      "displayName": "Crucial P310 2280 2000GB",
+      "manufacturerPartNumber": "CT2000P310SSD8",
+      "capacityGb": 2000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_crucial_ct1000t705ssd3",
+      "publicSlug": "crucial-t705-1000gb",
+      "publicPath": "/ssd/crucial-t705-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Crucial",
+      "manufacturer": "Crucial",
+      "productFamily": null,
+      "modelName": "T705",
+      "displayName": "Crucial T705 1000GB",
+      "manufacturerPartNumber": "CT1000T705SSD3",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 5,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_kingston_snv3s_2000g",
+      "publicSlug": "kingston-nv3-2000gb",
+      "publicPath": "/ssd/kingston-nv3-2000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Kingston",
+      "manufacturer": "Kingston",
+      "productFamily": null,
+      "modelName": "NV3",
+      "displayName": "Kingston NV3 2000GB",
+      "manufacturerPartNumber": "SNV3S/2000G",
+      "capacityGb": 2000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_kingston_snv3s_500g",
+      "publicSlug": "kingston-nv3-500gb",
+      "publicPath": "/ssd/kingston-nv3-500gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Kingston",
+      "manufacturer": "Kingston",
+      "productFamily": null,
+      "modelName": "NV3",
+      "displayName": "Kingston NV3 500GB",
+      "manufacturerPartNumber": "SNV3S/500G",
+      "capacityGb": 500,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_lexar_lnq780x001t_rnnng",
+      "publicSlug": "lexar-nq780-1000gb",
+      "publicPath": "/ssd/lexar-nq780-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Lexar",
+      "manufacturer": "Lexar",
+      "productFamily": null,
+      "modelName": "NQ780",
+      "displayName": "Lexar NQ780 1000GB",
+      "manufacturerPartNumber": "LNQ780X001T-RNNNG",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_patriot_p400lp2kgm28h",
+      "publicSlug": "patriot-p400-lite-2000gb",
+      "publicPath": "/ssd/patriot-p400-lite-2000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Patriot",
+      "manufacturer": "Patriot",
+      "productFamily": null,
+      "modelName": "P400 Lite",
+      "displayName": "Patriot P400 Lite 2000GB",
+      "manufacturerPartNumber": "P400LP2KGM28H",
+      "capacityGb": 2000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_77e2t0b_am",
+      "publicSlug": "samsung-870-evo-2000gb",
+      "publicPath": "/ssd/samsung-870-evo-2000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Samsung",
+      "manufacturer": "Samsung",
+      "productFamily": null,
+      "modelName": "870 EVO",
+      "displayName": "Samsung 870 EVO 2000GB",
+      "manufacturerPartNumber": "MZ-77E2T0B/AM",
+      "capacityGb": 2000,
+      "interface": "SATA",
+      "transport": "AHCI",
+      "formFactor": "TWO_POINT_FIVE_INCH",
+      "m2LengthMm": null,
+      "pcieGeneration": null,
+      "pcieLanes": null,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_vap1t0cw",
+      "publicSlug": "samsung-9100-pro-with-heatsink-1000gb",
+      "publicPath": "/ssd/samsung-9100-pro-with-heatsink-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Samsung",
+      "manufacturer": "Samsung",
+      "productFamily": null,
+      "modelName": "9100 PRO with Heatsink",
+      "displayName": "Samsung 9100 PRO with Heatsink 1000GB",
+      "manufacturerPartNumber": "MZ-VAP1T0CW",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 5,
+      "pcieLanes": 4,
+      "hasHeatsink": true,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_v9p1t0b_am",
+      "publicSlug": "samsung-990-pro-1000gb",
+      "publicPath": "/ssd/samsung-990-pro-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Samsung",
+      "manufacturer": "Samsung",
+      "productFamily": null,
+      "modelName": "990 PRO",
+      "displayName": "Samsung 990 PRO 1000GB",
+      "manufacturerPartNumber": "MZ-V9P1T0B/AM",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdsp81100tan_000e0",
+      "publicSlug": "sandisk-optimus-gx-pro-850x-1000gb",
+      "publicPath": "/ssd/sandisk-optimus-gx-pro-850x-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "SanDisk",
+      "manufacturer": "SanDisk",
+      "productFamily": null,
+      "modelName": "Optimus GX PRO 850X",
+      "displayName": "SanDisk Optimus GX PRO 850X 1000GB",
+      "manufacturerPartNumber": "SDSP81100TAN-000E0",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdssdh3_500g_g26",
+      "publicSlug": "sandisk-ultra-3d-500gb",
+      "publicPath": "/ssd/sandisk-ultra-3d-500gb/",
+      "lastModified": "2026-12-03",
+      "brand": "SanDisk",
+      "manufacturer": "SanDisk",
+      "productFamily": null,
+      "modelName": "Ultra 3D",
+      "displayName": "SanDisk Ultra 3D 500GB",
+      "manufacturerPartNumber": "SDSSDH3-500G-G26",
+      "capacityGb": 500,
+      "interface": "SATA",
+      "transport": "AHCI",
+      "formFactor": "TWO_POINT_FIVE_INCH",
+      "m2LengthMm": null,
+      "pcieGeneration": null,
+      "pcieLanes": null,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_wd_blue_wds100t4b0e_00cnz0",
+      "publicSlug": "wd-blue-sn5000-1000gb",
+      "publicPath": "/ssd/wd-blue-sn5000-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Western Digital",
+      "manufacturer": "WD Blue",
+      "productFamily": null,
+      "modelName": "SN5000",
+      "displayName": "WD Blue SN5000 1000GB",
+      "manufacturerPartNumber": "WDS100T4B0E-00CNZ0",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_wd_black_wds200t4x0e_00cja0",
+      "publicSlug": "wd-black-sn7100-2000gb",
+      "publicPath": "/ssd/wd-black-sn7100-2000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Western Digital",
+      "manufacturer": "WD_BLACK",
+      "productFamily": null,
+      "modelName": "SN7100",
+      "displayName": "WD_BLACK SN7100 2000GB",
+      "manufacturerPartNumber": "WDS200T4X0E-00CJA0",
+      "capacityGb": 2000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2280,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_wd_black_wdbdnh0010bbk_wrsn",
+      "publicSlug": "wd-black-sn770m-1000gb",
+      "publicPath": "/ssd/wd-black-sn770m-1000gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Western Digital",
+      "manufacturer": "WD_BLACK",
+      "productFamily": null,
+      "modelName": "SN770M",
+      "displayName": "WD_BLACK SN770M 1000GB",
+      "manufacturerPartNumber": "WDBDNH0010BBK-WRSN",
+      "capacityGb": 1000,
+      "interface": "PCIE",
+      "transport": "NVME",
+      "formFactor": "M2",
+      "m2LengthMm": 2230,
+      "pcieGeneration": 4,
+      "pcieLanes": 4,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    },
+    {
+      "atlasProductId": "ssd_wd_blue_wds500g2b0a",
+      "publicSlug": "wd-blue-wd-blue-3d-nand-sata-ssd-500gb",
+      "publicPath": "/ssd/wd-blue-wd-blue-3d-nand-sata-ssd-500gb/",
+      "lastModified": "2026-12-03",
+      "brand": "Western Digital",
+      "manufacturer": "WD Blue",
+      "productFamily": null,
+      "modelName": "WD Blue 3D NAND SATA SSD",
+      "displayName": "WD Blue WD Blue 3D NAND SATA SSD 500GB",
+      "manufacturerPartNumber": "WDS500G2B0A",
+      "capacityGb": 500,
+      "interface": "SATA",
+      "transport": "AHCI",
+      "formFactor": "TWO_POINT_FIVE_INCH",
+      "m2LengthMm": null,
+      "pcieGeneration": null,
+      "pcieLanes": null,
+      "hasHeatsink": false,
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    }
+  ],
+  "filters": {
+    "brands": [
+      "Crucial",
+      "Kingston",
+      "Lexar",
+      "Patriot",
+      "Samsung",
+      "SanDisk",
+      "Western Digital"
+    ],
+    "capacitiesGb": [
+      500,
+      1000,
+      2000
+    ],
+    "interfaces": [
+      "PCIE",
+      "SATA"
+    ],
+    "transports": [
+      "AHCI",
+      "NVME"
+    ],
+    "formFactors": [
+      "M2",
+      "TWO_POINT_FIVE_INCH"
+    ],
+    "pcieGenerations": [
+      4,
+      5
+    ]
+  }
+}
