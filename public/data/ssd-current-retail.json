@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "policyVersion": "PUBLIC-SSD-CURRENT-RETAIL-001-1.0",
-  "asOf": "2026-12-07T21:59:45.013Z",
+  "asOf": "2026-12-08T21:36:39.490Z",
   "state": "AVAILABLE",
   "disclosure": "Only fresh, qualified Current offers are shown. Historical observations are not Current prices.",
   "products": [
@@ -18,7 +18,7 @@
           "destinationUrl": "https://newegg.com/crucial-1tb-p310-nvme/p/N82E16820156412?Item=9SIA8TKM4N7964",
           "itemPriceUsd": 194.99,
           "currency": "USD",
-          "observedAt": "2026-12-07T11:57:08.000Z",
+          "observedAt": "2026-12-08T14:58:19.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -38,7 +38,7 @@
           "destinationUrl": "https://newegg.com/patriot-2tb-p400-lite-nvme-2-0/p/0D9-003W-000M1?Item=0D9-003W-000M1",
           "itemPriceUsd": 219.99,
           "currency": "USD",
-          "observedAt": "2026-12-07T11:57:08.000Z",
+          "observedAt": "2026-12-08T14:58:19.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -58,7 +58,7 @@
           "destinationUrl": "https://newegg.com/samsung-2tb-870-evo-series-sata/p/N82E16820147794?Item=9SIA3FAJU56683",
           "itemPriceUsd": 499.99,
           "currency": "USD",
-          "observedAt": "2026-12-07T11:57:08.000Z",
+          "observedAt": "2026-12-08T14:58:19.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -78,7 +78,7 @@
           "destinationUrl": "https://newegg.com/samsung-1tb-990-pro-nvme-2-0/p/N82E16820147860?Item=9SIBFJRJB96109",
           "itemPriceUsd": 269.99,
           "currency": "USD",
-          "observedAt": "2026-12-07T11:57:08.000Z",
+          "observedAt": "2026-12-08T14:58:19.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -96,9 +96,9 @@
           "retailerName": "Newegg",
           "destinationId": "mer_dest_3a37d5cfbce3e4443b37374c",
           "destinationUrl": "https://newegg.com/samsung-1tb-9100-pro-nvme-2-0/p/N82E16820147906?Item=N82E16820147906",
-          "itemPriceUsd": 359.99,
+          "itemPriceUsd": 349.99,
           "currency": "USD",
-          "observedAt": "2026-12-07T11:57:08.000Z",
+          "observedAt": "2026-12-08T14:58:19.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -118,7 +118,7 @@
           "destinationUrl": "https://newegg.com/sandisk-1tb-nvme-1-4/p/N82E16820173706?Item=9SIBTK0M9U7440",
           "itemPriceUsd": 249.99,
           "currency": "USD",
-          "observedAt": "2026-12-07T11:57:08.000Z",
+          "observedAt": "2026-12-08T14:58:19.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
