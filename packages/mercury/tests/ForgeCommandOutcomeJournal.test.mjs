@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
-import {mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
+import {mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
-import {FileForgeCommandOutcomeRepository,ForgeCommandOutcomeReconciler,ForgeNeweggRoutineExecutionSupervisor} from "../operations/index.js";
+import {createBoundedNeweggRoutineDiagnostic,FileForgeCommandOutcomeRepository,ForgeCommandOutcomeReconciler,ForgeNeweggRoutineExecutionSupervisor,StableNeweggRoutineCommand} from "../operations/index.js";
 
 const root=await mkdtemp(path.join(tmpdir(),"forge-command-outcomes-"));
 const statePath=path.join(root,"command-outcomes.json");
@@ -51,9 +51,12 @@ try{
  assert.equal((await repository.get("request_000000000005")).events.at(-1).state,"TERMINAL_FAILURE");
  assert.equal((await repository.get("request_000000000005")).events.at(-1).classification,"SFTP_DNS_FAILED");
 
+ const runtimeRoot=path.join(root,"runtime"),operationalRoot=path.join(root,"operational");await mkdir(path.join(runtimeRoot,"scripts"),{recursive:true});await mkdir(operationalRoot,{recursive:true});await writeFile(path.join(runtimeRoot,"scripts","newegg-routine.mjs"),"");await writeFile(path.join(operationalRoot,".env"),"");const rawError=Object.assign(new Error("EPERM"),{code:"EPERM",errno:-4048,syscall:"rename",path:path.join(operationalRoot,"mercury","newegg-routine","live-bootstrap.json.tmp-fixture"),dest:path.join(operationalRoot,"mercury","newegg-routine","live-bootstrap.json")}),diagnostic=createBoundedNeweggRoutineDiagnostic(rawError,{runtimeRoot,operationalRoot}),stableCommand=new StableNeweggRoutineCommand({runtimeRoot,operationalRoot,nodePath:"node-fixture",runner:async()=>{throw Object.assign(new Error("child failed"),{stderr:JSON.stringify({failure:"EPERM",diagnostic})});}}),diagnosticSupervisor=new ForgeNeweggRoutineExecutionSupervisor({command:stableCommand,outcomeRepository:repository,runtimeId:"runtime-b",now:(()=>{let i=0;return()=>`2026-11-08T23:0${i++}:00.000Z`;})()});
+ await diagnosticSupervisor.start({requestId:"request_000000000007",requestDigest:"7".repeat(64),action:"RUN_NEWEGG_ROUTINE",operatorId:"operator:fixture",mode:"RUN_TODAY",mandateId:"mandate-fixture"});await diagnosticSupervisor.active.promise;const diagnosticEvent=(await repository.get("request_000000000007")).events.at(-1);assert.equal(diagnosticEvent.classification,"EPERM");assert.deepEqual(diagnosticEvent.detail.diagnostic,diagnostic);
+
  const persisted=JSON.parse(await readFile(statePath,"utf8"));
  assert.equal(persisted.schemaVersion,"1.0");
  await writeFile(statePath,"{invalid json");
  await assert.rejects(repository.getAll(),/STATE_INVALID/);
- console.log("Forge command outcome journal: 24 assertions passed");
+ console.log("Forge command outcome journal: 26 assertions passed");
 }finally{await rm(root,{recursive:true,force:true});}

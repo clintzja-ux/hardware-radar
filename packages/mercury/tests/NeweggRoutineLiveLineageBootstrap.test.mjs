@@ -9,7 +9,7 @@ try{
  let acquisitions=0,routines=0,intents=0,completions=0,children=0,childCompletions=0,readinessChecks=0,acquisitionReceipt=null;const childValues=[];
  const repository=new FileNeweggRoutineLiveBootstrapRepository({statePath:path.join(root,"bootstrap.json")});
  const authorityService={
-  inspectOperation:async()=>({acquisition:acquisitionReceipt,children:childValues}),
+  inspectOperation:async()=>{if(!acquisitionReceipt)throw new Error("NEWEGG_RECURRING_ACQUISITION_NOT_AUTHORIZED");return{acquisition:acquisitionReceipt,children:childValues};},
   authorizeAcquisition:async({operationId,mandateId})=>{intents++;return{status:intents===1?"AUTHORIZED":"REPLAY",authorization:acquisitionReceipt??{acquisitionId:operationId,mandateId,source:"RAKUTEN_MAIN:44583:4746097",status:"AUTHORIZED"}};},
   completeAcquisition:async({operationId,mandateId,artifactDigest,sourceObservedAt})=>{completions++;acquisitionReceipt={acquisitionId:operationId,mandateId,source:"RAKUTEN_MAIN:44583:4746097",status:"COMPLETED",artifactDigest,sourceObservedAt};return{status:completions===1?"COMPLETED":"REPLAY",receipt:acquisitionReceipt};},
   authorizeChild:async({stage,plan,preparation,lineage,predecessor})=>{children++;const authorization={childAuthorizationId:`child-${stage}`,authorizedPlanId:plan.planId,authorizedPreparationId:preparation.preparationId,planBindingDigest:plan.bindingDigest,preparationBindingDigest:preparation.bindingDigest,artifactDigest:lineage.artifactDigest,predecessor,confirmation:`confirmation-${stage}`,executedBy:"operator:fixture",status:"AUTHORIZED"};childValues.push(authorization);return{status:children<=2?"AUTHORIZED":"REPLAY",authorization};},
