@@ -3,17 +3,15 @@ import {execFile} from "node:child_process";
 import {promisify} from "node:util";
 import {CertifiedRoutinePublicationCandidateOwner} from "../../packages/sentinel/publication/ProductionUnattendedPublicationBindings.js";
 import {FileRecurringPublicationAuthorityRepository} from "../../packages/sentinel/publication/UnattendedLivePricePublication.js";
+import {projectPublicationMandateEligibility} from "../../packages/sentinel/publication/PublicationReliabilityP2.js";
 import {createProductionPublicationRunner,resolveProductionPublicationCommand} from "./production-publication-command.mjs";
 
 const freeze=value=>Object.freeze(structuredClone(value));
-const jamaicaDay=value=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/Jamaica",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date(value));
-const accepted=state=>[...(state.operations??[]),...(state.recoveries??[]),...(state.reconsiderations??[])];
 
 export function selectEligiblePublicationMandate({authority,candidate,at=new Date().toISOString()}={}){
  if(!candidate||candidate.sentinelStatus!=="CERTIFIED"||candidate.sourceRightsEligible!==true)throw Object.assign(new Error("PUBLICATION_CANDIDATE_INVALID"),{operatorOutcome:"RELEASE_READY_NOT_PUBLISHED"});
  if(Date.parse(at)>=Date.parse(candidate.freshUntil??""))throw Object.assign(new Error("PUBLICATION_CANDIDATE_EXPIRED"),{operatorOutcome:"RELEASE_READY_NOT_PUBLISHED"});
- const localDay=jamaicaDay(at),allowanceUsed=accepted(authority??{}).filter(value=>value?.localDay===localDay&&value?.status==="LIVE_ACCEPTED").length;
- const eligible=(authority?.mandates??[]).filter(value=>{const adjustment=value?.temporaryPolicyAdjustment,effectiveMaximum=adjustment&&Date.parse(at)>=Date.parse(adjustment.effectiveFrom)&&Date.parse(at)<Date.parse(adjustment.expiresAt)?adjustment.maximumAcceptedReleasesPerLocalDay:value?.maximumAcceptedReleasesPerLocalDay??1;return value?.status==="ENABLED"&&value.environment==="PRODUCTION"&&Date.parse(at)>=Date.parse(value.validFrom)&&Date.parse(at)<Date.parse(value.expiresAt)&&allowanceUsed<effectiveMaximum;});
+ const eligible=(authority?.mandates??[]).filter(value=>value?.environment==="PRODUCTION"&&projectPublicationMandateEligibility({state:authority,mandate:value,asOf:at}).eligible);
  if(eligible.length!==1)throw Object.assign(new Error(eligible.length?"PUBLICATION_MANDATE_AMBIGUOUS":"PUBLICATION_MANDATE_NOT_ELIGIBLE"),{operatorOutcome:"RELEASE_READY_NOT_PUBLISHED"});
  return freeze(eligible[0]);
 }
