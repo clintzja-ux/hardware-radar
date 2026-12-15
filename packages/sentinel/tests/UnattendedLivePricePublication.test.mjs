@@ -21,11 +21,11 @@ const candidate = {
   predecessorReleaseId: "release-0",
 };
 
-const createRepository = async name => {
+const createRepository = async (name,maximumAcceptedReleasesPerLocalDay=1) => {
   const repository = new FileRecurringPublicationAuthorityRepository({ statePath: path.join(root, `${name}.json`) });
   const mandate = createRecurringPublicationMandate({
     operatorId: `operator:${name}`, validFrom: "2026-10-17T00:00:00Z",
-    expiresAt: "2026-11-16T00:00:00Z", createdAt: at,
+    expiresAt: "2026-11-16T00:00:00Z", maximumAcceptedReleasesPerLocalDay, createdAt: at,
   });
   await repository.record(mandate);
   return { repository, mandate };
@@ -77,6 +77,8 @@ try {
   assert.equal((await primaryRun.coordinator.run({ mandateId: primary.mandate.mandateId })).replay, true);
   assert.deepEqual(primaryRun.counts(), { pushes: 1, preparations: 1 });
   assert.equal(projectUnattendedPublicationHealth({ mandate: primary.mandate, operation: success, asOf: at }).liveAcceptance, true);
+
+  const intraday=await createRepository("intraday",2),firstCandidate={...candidate,candidateId:"intraday-1",releaseId:"release-intraday-1"},secondCandidate={...candidate,candidateId:"intraday-2",artifactId:"artifact-intraday-2",certificationId:"cert-intraday-2",releaseId:"release-intraday-2",predecessorReleaseId:"release-intraday-1"},firstIntraday=createCoordinator({repository:intraday.repository,candidateValue:firstCandidate}),secondIntraday=createCoordinator({repository:intraday.repository,candidateValue:secondCandidate});assert.equal((await firstIntraday.coordinator.run({mandateId:intraday.mandate.mandateId})).status,"LIVE_ACCEPTED");assert.equal((await secondIntraday.coordinator.run({mandateId:intraday.mandate.mandateId})).status,"LIVE_ACCEPTED");assert.equal((await intraday.repository.inspect()).operations.filter(value=>value.status==="LIVE_ACCEPTED").length,2);assert.deepEqual(firstIntraday.counts(),{pushes:1,preparations:1});assert.deepEqual(secondIntraday.counts(),{pushes:1,preparations:1});
 
   const noChangeFixture=await createRepository("no-change"),noChangeCandidate={...candidate,candidateId:"no-change"};let noChangeCheckpoints=0,noChangePushes=0;
   const noChangeRun=createCoordinator({repository:noChangeFixture.repository,candidateValue:noChangeCandidate,overrides:{preparationOwner:{prepare:async({child})=>({authorizationId:child.childAuthorizationId,allowlistValid:true,status:"NO_MEANINGFUL_CHANGE",releaseId:noChangeCandidate.releaseId,predecessorReleaseId:noChangeCandidate.predecessorReleaseId,artifactInventory:{schemaVersion:"1.0",paths:[],pathCount:0},comparison:{status:"NO_MEANINGFUL_CHANGE",comparisonComplete:true,paths:[],pathCount:0},dependencyObservation:{status:"OBSERVED",comparisonDigest:"fixture",observationOnly:true,affectsEligibility:false}})},gitOwner:{inspectBase:async()=>({clean:true,localCommit:"base",remoteCommit:"base"}),checkpoint:async()=>{noChangeCheckpoints++;throw new Error("checkpoint must not run");},fastForwardMain:async()=>{noChangePushes++;throw new Error("push must not run");}}}});

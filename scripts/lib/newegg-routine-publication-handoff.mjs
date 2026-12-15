@@ -12,8 +12,8 @@ const accepted=state=>[...(state.operations??[]),...(state.recoveries??[]),...(s
 export function selectEligiblePublicationMandate({authority,candidate,at=new Date().toISOString()}={}){
  if(!candidate||candidate.sentinelStatus!=="CERTIFIED"||candidate.sourceRightsEligible!==true)throw Object.assign(new Error("PUBLICATION_CANDIDATE_INVALID"),{operatorOutcome:"RELEASE_READY_NOT_PUBLISHED"});
  if(Date.parse(at)>=Date.parse(candidate.freshUntil??""))throw Object.assign(new Error("PUBLICATION_CANDIDATE_EXPIRED"),{operatorOutcome:"RELEASE_READY_NOT_PUBLISHED"});
- const localDay=jamaicaDay(at),allowanceUsed=accepted(authority??{}).some(value=>value?.localDay===localDay&&value?.status==="LIVE_ACCEPTED");
- const eligible=(authority?.mandates??[]).filter(value=>value?.status==="ENABLED"&&value.environment==="PRODUCTION"&&Date.parse(at)>=Date.parse(value.validFrom)&&Date.parse(at)<Date.parse(value.expiresAt)&&!allowanceUsed);
+ const localDay=jamaicaDay(at),allowanceUsed=accepted(authority??{}).filter(value=>value?.localDay===localDay&&value?.status==="LIVE_ACCEPTED").length;
+ const eligible=(authority?.mandates??[]).filter(value=>{const adjustment=value?.temporaryPolicyAdjustment,effectiveMaximum=adjustment&&Date.parse(at)>=Date.parse(adjustment.effectiveFrom)&&Date.parse(at)<Date.parse(adjustment.expiresAt)?adjustment.maximumAcceptedReleasesPerLocalDay:value?.maximumAcceptedReleasesPerLocalDay??1;return value?.status==="ENABLED"&&value.environment==="PRODUCTION"&&Date.parse(at)>=Date.parse(value.validFrom)&&Date.parse(at)<Date.parse(value.expiresAt)&&allowanceUsed<effectiveMaximum;});
  if(eligible.length!==1)throw Object.assign(new Error(eligible.length?"PUBLICATION_MANDATE_AMBIGUOUS":"PUBLICATION_MANDATE_NOT_ELIGIBLE"),{operatorOutcome:"RELEASE_READY_NOT_PUBLISHED"});
  return freeze(eligible[0]);
 }

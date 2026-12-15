@@ -25,7 +25,7 @@ export function projectPublicationReliabilityStatus({state,selectedMandate,curre
   const failedWithDeployment=[...all].reverse().find(record=>record?.status==="FAILED"&&record?.events?.some(event=>event.type==="MAIN_UPDATED"))??null;
   const effectiveCheckpoint=publishedCheckpoint??checkpointOf(latestAccepted)??checkpointOf(failedWithDeployment);
   const mandateCurrentlyValid=selectedMandate.status==="ENABLED"&&Date.parse(asOf)>=Date.parse(selectedMandate.validFrom)&&Date.parse(asOf)<Date.parse(selectedMandate.expiresAt);
-  const localDay=jamaicaDay(asOf),acceptedToday=accepted.filter(record=>record.localDay===localDay).length,dailyMaximum=selectedMandate.maximumAcceptedReleasesPerLocalDay??0,allowance=mandateCurrentlyValid?Math.max(0,dailyMaximum-acceptedToday):0;
+  const localDay=jamaicaDay(asOf),acceptedToday=accepted.filter(record=>record.localDay===localDay).length,adjustment=selectedMandate.temporaryPolicyAdjustment,dailyMaximum=adjustment&&Date.parse(asOf)>=Date.parse(adjustment.effectiveFrom)&&Date.parse(asOf)<Date.parse(adjustment.expiresAt)?adjustment.maximumAcceptedReleasesPerLocalDay:selectedMandate.maximumAcceptedReleasesPerLocalDay??1,allowance=mandateCurrentlyValid?Math.max(0,dailyMaximum-acceptedToday):0;
   const latestRecovery=[...(state.recoveries??[])].sort((a,b)=>recordTime(a).localeCompare(recordTime(b))).at(-1)??null;
   const liveNotAccepted=Boolean(failedWithDeployment&&(!latestAccepted||Date.parse(recordTime(failedWithDeployment))>Date.parse(recordTime(latestAccepted))));
   const nextSafeOperatorAction=active?"INSPECT_ACTIVE_PUBLICATION":liveNotAccepted?"INSPECT_GOVERNED_RECOVERY":!mandateCurrentlyValid?"SELECT_VALID_PUBLICATION_MANDATE":allowance===0?"WAIT_FOR_DAILY_ALLOWANCE":"PREFLIGHT_NEXT_PUBLICATION";
