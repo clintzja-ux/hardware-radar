@@ -244,8 +244,8 @@ export class PublicArtifactIntegrityVerifier {
   async verify({ candidate, publicArtifacts = candidate?.publicArtifacts }) {
     if (!Array.isArray(publicArtifacts) || !publicArtifacts.length) throw new Error("PUBLICATION_PUBLIC_ARTIFACT_MANIFEST_REQUIRED");
     for (const artifact of publicArtifacts) {
-      const response = await this.fetchImpl(artifact.url); if (!response.ok) return freeze({ status: "MISMATCH" });
-      const digest = sha256(Buffer.from(await response.arrayBuffer())); if (digest !== artifact.sha256) return freeze({ status: "MISMATCH" });
+      const response = await this.fetchImpl(artifact.url),publicArtifactPath=artifact.relativePath??new URL(artifact.url).pathname;if (!response.ok) return freeze({ status: "MISMATCH", mismatch:{publicArtifactPath,httpStatus:response.status,expectedDigest:artifact.sha256,observedDigest:null} });
+      const digest = sha256(Buffer.from(await response.arrayBuffer())); if (digest !== artifact.sha256) return freeze({ status: "MISMATCH", mismatch:{publicArtifactPath,httpStatus:response.status,expectedDigest:artifact.sha256,observedDigest:digest} });
     }
     return freeze({ status: "MATCH" });
   }
