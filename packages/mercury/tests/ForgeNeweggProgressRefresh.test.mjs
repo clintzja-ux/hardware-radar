@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import {NeweggMandatePanel} from "../../../apps/forge/components/NeweggMandatePanel.js";
 
+let observerCallback=null;globalThis.MutationObserver=class{constructor(callback){observerCallback=callback;}observe(){}};
+const terminalValue={textContent:"SUCCESS_RELEASE_READY",dataset:{}},terminalLabel={textContent:"Last terminal result",nextElementSibling:terminalValue},presentation=Object.create(NeweggMandatePanel.prototype);presentation.routine={querySelectorAll:()=>[terminalLabel]};presentation.operationsModel={current:{state:"TERMINAL_FAILURE",classification:"PUBLICATION_MANDATE_NOT_FOUND",currentOutcome:"SUCCESS",sentinelStatus:"CERTIFIED",publicationStatus:"PUBLICATION_MANDATE_NOT_FOUND"}};presentation.installAuthoritativeOutcomePresentation();observerCallback();assert.equal(terminalValue.textContent,"TERMINAL_FAILURE · PUBLICATION_MANDATE_NOT_FOUND");assert.equal(terminalValue.dataset.authoritative,"integrated-command-outcome");presentation.operationsModel.current={state:"TERMINAL_SUCCESS",classification:"SUCCESS_NO_CHANGE"};observerCallback();assert.equal(terminalValue.textContent,"SUCCESS_NO_CHANGE · no new publication");
+
 const response=model=>({ok:true,json:async()=>structuredClone(model)});
 const status={textContent:"",dataset:{}},button={disabled:false,textContent:"Refresh progress"};
 const panel=Object.create(NeweggMandatePanel.prototype);

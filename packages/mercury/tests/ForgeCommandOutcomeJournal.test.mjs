@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import {mkdir,mkdtemp,readFile,rm,writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
-import {createBoundedNeweggRoutineDiagnostic,FileForgeCommandOutcomeRepository,ForgeCommandOutcomeReconciler,ForgeNeweggRoutineExecutionSupervisor,StableNeweggRoutineCommand} from "../operations/index.js";
+import {authoritativeIntegratedOutcome,createBoundedNeweggRoutineDiagnostic,FileForgeCommandOutcomeRepository,ForgeCommandOutcomeReconciler,ForgeNeweggRoutineExecutionSupervisor,StableNeweggRoutineCommand} from "../operations/index.js";
 
 const root=await mkdtemp(path.join(tmpdir(),"forge-command-outcomes-"));
 const statePath=path.join(root,"command-outcomes.json");
@@ -55,6 +55,8 @@ try{
  await diagnosticSupervisor.start({requestId:"request_000000000007",requestDigest:"7".repeat(64),action:"RUN_NEWEGG_ROUTINE",operatorId:"operator:fixture",mode:"RUN_TODAY",mandateId:"mandate-fixture"});await diagnosticSupervisor.active.promise;const diagnosticEvent=(await repository.get("request_000000000007")).events.at(-1);assert.equal(diagnosticEvent.classification,"EPERM");assert.deepEqual(diagnosticEvent.detail.diagnostic,diagnostic);
 
  const persisted=JSON.parse(await readFile(statePath,"utf8"));
+ const integrated=authoritativeIntegratedOutcome({last:{state:"TERMINAL_FAILURE",classification:"PUBLICATION_MANDATE_NOT_FOUND"},run:{status:"SUCCESS_RELEASE_READY",sentinel:{status:"CERTIFIED"}},latestAcceptedPublication:{status:"LIVE_ACCEPTED"}});assert.equal(integrated.state,"TERMINAL_FAILURE");assert.equal(integrated.publicationStatus,"PUBLICATION_MANDATE_NOT_FOUND");assert.equal(integrated.failureClassification,"PUBLICATION_MANDATE_NOT_FOUND");
+ const noChange=authoritativeIntegratedOutcome({last:{state:"TERMINAL_SUCCESS",classification:"SUCCESS_NO_CHANGE"},run:{status:"SUCCESS_NO_CHANGE"},latestAcceptedPublication:{status:"LIVE_ACCEPTED"}});assert.equal(noChange.classification,"SUCCESS_NO_CHANGE");
  assert.equal(persisted.schemaVersion,"1.0");
  await writeFile(statePath,"{invalid json");
  await assert.rejects(repository.getAll(),/STATE_INVALID/);
