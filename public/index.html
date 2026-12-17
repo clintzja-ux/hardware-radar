@@ -65,7 +65,9 @@
 
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
     <link rel="stylesheet" href="css/styles.css">
     <link rel="icon" type="image/svg+xml" href="images/branding/favicon.svg">
     <link rel="alternate icon" href="images/branding/favicon.ico">
@@ -74,7 +76,7 @@
 
 <body>
 
-<header id="headerContainer"></header>
+<header id="headerContainer"><div class="site-header"><div class="header-inner"><a class="header-brand" href="index.html"><img class="header-logo-image" src="images/branding/hardware-radar-icon.svg" alt="" aria-hidden="true"><span class="header-brand-text">Hardware Radar</span></a><nav class="header-nav" aria-label="Primary navigation"><a href="ram/">RAM Catalog</a><a href="ssd/">SSD Catalog</a><a href="ram/compare/">Compare</a><a href="ram/terminal/">Market Terminal</a><a href="guides/">Guides</a><a href="about">About</a></nav></div></div></header>
 
 <header class="hero">
 
@@ -94,10 +96,12 @@
 <main>
 
   <!-- Overall Answer -->
-    <section id="overallSection" aria-live="polite"></section>
+    <!-- governed-homepage-price:start -->
+    <section id="overallSection" aria-live="polite" data-homepage-price-state="unavailable"><article class="overall-answer market-unavailable" role="status"><p class="eyebrow">SHOP RAM</p><h2>Compare RAM by type, capacity and speed</h2><p class="best-for">Current prices are temporarily unavailable.</p><p class="specs">Browse the catalog and product specifications while we refresh retailer prices.</p><a class="price-button" href="/ram/">Browse RAM products →</a></article></section>
+    <!-- governed-homepage-price:end -->
 
     <!-- Category Answers -->
-   <section class="category-grid">
+   <section class="category-grid price-category-grid">
 
     <section id="ddr5Section"></section>
 

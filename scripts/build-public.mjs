@@ -26,6 +26,8 @@ import { createPublicChronologicalPriceSeries } from "../packages/mercury/histor
 import { generateRamTerminalPage } from "./ram-terminal-publishing.mjs";
 import { generateSsdPublicArtifacts } from "./ssd-product-publishing.mjs";
 import { createPublicSsdCurrentRetailProjection } from "../packages/mercury/current-display/PublicSsdCurrentRetailProjection.js";
+import { winnerToDisplayProduct } from "../public/js/modules/marketData.js";
+import { serializeCertifiedHomepage } from "../public/js/modules/renderOverall.js";
 
 const runtimeRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workspaceRoot = path.resolve(process.env.HARDWARE_RADAR_PUBLICATION_WORKSPACE_ROOT || runtimeRoot);
@@ -145,6 +147,9 @@ const chronologicalSeriesByProduct = new Map(chronological.products.map(item => 
 const productPages = await generateRamProductPages({ catalog: ramCatalog, products, destinations: publicDestinations, currentRetailByProduct, terminalByProduct, chronologicalSeriesByProduct, disclosure: currentRetail.disclosure, outputDir: publicOutputRoot });
 const ssdCurrentByProduct = new Map(ssdCurrent.products.map(item => [item.atlasProductId, item]));
 const ssdPages = await generateSsdPublicArtifacts({ catalog: ssdCatalog, currentByProduct: ssdCurrentByProduct, historyByProduct: new Map((certifiedSsdChronology?.products ?? []).map(item=>[item.atlasProductId,item])), destinations: publicDestinations, outputDir: publicOutputRoot });
+const canonicalHomepage = await readFile(path.join(runtimeRoot, "public", "index.html"), "utf8");
+const homepageWinner = winnerToDisplayProduct(currentRetail, "overall", "overall", "Cheapest RAM Today");
+await writeFile(path.join(publicOutputRoot, "index.html"), serializeCertifiedHomepage(canonicalHomepage, homepageWinner), "utf8");
 await generateRamDiscoveryLinks({ catalog: ramCatalog, outputDir: publicOutputRoot });
 await generateRamTerminalPage({ artifact: terminal, outputDir: publicOutputRoot });
 const staticRoutes = await json(path.join(runtimeRoot, "content", "site-routes.json"));

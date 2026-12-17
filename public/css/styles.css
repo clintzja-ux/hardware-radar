@@ -47,6 +47,8 @@ body{
 
     font-family:'Inter', sans-serif;
 
+    font-size-adjust:.545;
+
     background:#fafafa;
 
     color:#1a1a1a;
@@ -317,7 +319,7 @@ footer{
 }
 
 .verified-time{
-    color:#10b981;
+    color:#047857;
     font-weight:700;
     margin:0;
     font-size:.95rem;
@@ -337,6 +339,10 @@ footer{
     max-width:1150px;
     margin:0 auto 32px;
     padding:0 20px;
+}
+
+.price-category-grid{
+    min-height:240px;
 }
 
 .category-card{
@@ -428,12 +434,20 @@ footer{
     .trust-grid{
         grid-template-columns:repeat(2,1fr);
     }
+
+    .price-category-grid{
+        min-height:500px;
+    }
 }
 
 @media(max-width:600px){
     .category-grid,
     .trust-grid{
         grid-template-columns:1fr;
+    }
+
+    .price-category-grid{
+        min-height:760px;
     }
 
     .overall-topline{

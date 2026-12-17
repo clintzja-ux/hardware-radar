@@ -137,7 +137,7 @@ assert.match(containers.get("recommendation").innerHTML, /Prices shown exclude a
 assert.match(containers.get("recommendation").innerHTML, /Cheapest DDR5 Today/);
 assert.doesNotMatch(containers.get("recommendation").innerHTML, /Comparison note|Item-price comparison/);
 
-const { renderOverallUnavailable } = await import(pathToFileURL(path.join(publicRoot, "js/modules/renderOverall.js")));
+const { renderOverallUnavailable, serializeCertifiedHomepage } = await import(pathToFileURL(path.join(publicRoot, "js/modules/renderOverall.js")));
 const { winnerToDisplayProduct } = await import(pathToFileURL(path.join(publicRoot, "js/modules/marketData.js")));
 const publicOffer = { atlasProductId: "ram_one", brand: "Example", family: "Winner", displayName: "Example Winner", publicPath: "ram/example-winner/", totalCapacityGb: 32, moduleCount: 2, capacityPerModuleGb: 16, ddrGeneration: "DDR5", formFactor: "DIMM", speedMtps: 6000, itemPriceUsd: 99, currency: "USD", retailerId: "RETAILER-0001", retailerName: "Retailer A", destinationUrl: "https://retailer.example/a", observedAt: "2026-08-31T12:00:00Z", comparisonSemantics: "ITEM_PRICE" };
 const projected = winnerToDisplayProduct({ winners: { ddr5: publicOffer }, products: [{ offers: [publicOffer] }] }, "ddr5", "ddr5", "Cheapest DDR5 Today");
@@ -152,6 +152,15 @@ assert.match(containers.get("overallSection").innerHTML, /CHEAPEST RAM TODAY/);
 assert.match(containers.get("overallSection").innerHTML, /Price checked/);
 assert.doesNotMatch(containers.get("overallSection").innerHTML, /Comparison note|Item-price comparison|prices checked|trusted retailer/i);
 assert.match(containers.get("overallSection").innerHTML, /DDR5 • 32GB • 6000 MT\/s/);
+assert.match(containers.get("overallSection").innerHTML, /data-currency="USD"/);
+assert.match(containers.get("overallSection").innerHTML, /data-atlas-product-id="ram_one"/);
+const homepageTemplate = await readPublic("index.html");
+const certifiedHomepage = serializeCertifiedHomepage(homepageTemplate, { ...projected, section: "overall" });
+assert.match(certifiedHomepage, /data-homepage-price-state="qualified"/);
+assert.match(certifiedHomepage, /href="https:\/\/retailer\.example\/a"/);
+assert.equal(serializeCertifiedHomepage(homepageTemplate, { ...projected, section: "overall" }), certifiedHomepage, "certified homepage generation must be byte deterministic");
+assert.match(serializeCertifiedHomepage(homepageTemplate, null), /data-homepage-price-state="unavailable"/);
+assert.throws(() => serializeCertifiedHomepage(homepageTemplate, { ...projected, offerUrl: "javascript:alert(1)" }), /HOMEPAGE_RETAILER_URL_INVALID/);
 
 const { renderCategoryUnavailable } = await import(pathToFileURL(path.join(publicRoot, "js/modules/renderCategory.js")));
 renderCategoryUnavailable("ddr5Section", "DDR5", "ddr5");
@@ -188,9 +197,19 @@ assert.match(styles, /\.comparison-item a\{[\s\S]*?min-height:44px/);
 assert.match(styles, /\.category-grid\{[\s\S]*?grid-template-columns:repeat\(3,1fr\)/);
 assert.match(styles, /\.current-retail-disclosure\{max-width:1150px;margin:16px auto 32px;padding:0 20px/);
 assert.match(styles, /@media\(max-width:600px\)[\s\S]*?\.price-row\{flex-wrap:wrap/);
+assert.match(styles, /\.verified-time\{[\s\S]*?color:#047857/);
+assert.match(styles, /font-size-adjust:\.545/);
+assert.match(styles, /\.price-category-grid\{[\s\S]*?min-height:240px/);
 
 const polishedHomepage = await readPublic("index.html");
 assert.equal((polishedHomepage.match(/Prices shown exclude applicable shipping, taxes, and fees\./g) ?? []).length, 1);
+assert.match(polishedHomepage, /<header id="headerContainer"><div class="site-header">/);
+assert.equal((polishedHomepage.match(/governed-homepage-price:start/g) ?? []).length, 1);
+assert.equal((polishedHomepage.match(/governed-homepage-price:end/g) ?? []).length, 1);
+assert.doesNotMatch(polishedHomepage, /Inter:wght@300/);
+assert.match(polishedHomepage, /Inter:wght@400;500;600;700/);
+assert.ok(homepageRuntime.indexOf('renderHeader("headerContainer")') < homepageRuntime.indexOf("loadCurrentRetailSnapshot()"), "shared header must render before market-data loading");
+assert.equal((homepageRuntime.match(/homepagePriceState !== "qualified"/g) ?? []).length, 2, "certified homepage price content must survive both normal initialization and secondary-data failure");
 
 const methodology = await readPublic("how-we-choose.html");
 assert.match(methodology, /lowest qualifying listed price within its monitored coverage/);
