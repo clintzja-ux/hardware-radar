@@ -12,8 +12,11 @@ const runtimeRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),".."
 const registryConfirmationDescriptor = "<STATUS>-UNATTENDED-PUBLICATION-MANDATE";
 void registryConfirmationDescriptor;
 const repository = new FileRecurringPublicationAuthorityRepository({ statePath: path.resolve(args["mandate-state"] ?? ".forge-review/publication/unattended-live-price.json") });
+const authorityRepositoryFingerprint=createHash("sha256").update(JSON.stringify({kind:"publication-authority-repository",value:path.resolve(args["mandate-state"]??".forge-review/publication/unattended-live-price.json")})).digest("hex");
+if(args["mandate-state-fingerprint"]&&args["mandate-state-fingerprint"]!==authorityRepositoryFingerprint)throw new Error("PUBLICATION_AUTHORITY_REPOSITORY_BINDING_INVALID");
 const mandateService = new RecurringPublicationMandateOperatorService({ repository });
-const candidateOwner = createSplitRootProductionPublicationCandidateOwner({ evidenceRoot:root, checkoutRoot });
+const sourceCandidateOwner = createSplitRootProductionPublicationCandidateOwner({ evidenceRoot:root, checkoutRoot });
+const candidateOwner={...sourceCandidateOwner,discoverRecovery:input=>sourceCandidateOwner.discoverRecovery(input),discover:async()=>{const candidate=await sourceCandidateOwner.discover(),accepted=await repository.getLatestAcceptedPublication();return candidate&&accepted?Object.freeze({...candidate,predecessorReleaseId:accepted.releaseId}):candidate;}};
 const fingerprint=(kind,value)=>createHash("sha256").update(JSON.stringify({kind,value:path.resolve(value)})).digest("hex");
 const candidateBindingContext={runtimeFingerprint:fingerprint("runtime",runtimeRoot),operationalRootFingerprint:fingerprint("operational-root",root),publicationCheckoutRootFingerprint:fingerprint("publication-checkout-root",checkoutRoot)};
 
