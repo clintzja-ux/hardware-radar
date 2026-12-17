@@ -145,7 +145,7 @@ export function renderGuidesIndex(metadata, articles = []) {
 export function generateSitemap({ staticRoutes, articles, additionalRoutes = [] }) {
     const entries = [...staticRoutes.map((route)=>({ ...route })), ...articles.map(({ metadata })=>({ path:metadata.canonicalPath,lastmod:metadata.updatedAt,changefreq:"monthly",priority:"0.70" })), ...additionalRoutes.map((route)=>({ ...route }))].sort((a,b)=>a.path.localeCompare(b.path));
     const seen = new Set(); for (const entry of entries) { if (seen.has(entry.path)) fail("EDITORIAL_ROUTE_DUPLICATE", entry.path); seen.add(entry.path); if (!validPath(entry.path) || !validDate(entry.lastmod)) fail("SITEMAP_ENTRY_INVALID", entry.path); }
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((entry)=>`  <url>\n    <loc>${SITE_ORIGIN}${entry.path}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n    <changefreq>${entry.changefreq}</changefreq>\n    <priority>${entry.priority}</priority>\n  </url>`).join("\n")}\n</urlset>\n`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries.map((entry)=>`  <url>\n    <loc>${SITE_ORIGIN}${entry.path}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n  </url>`).join("\n")}\n</urlset>\n`;
 }
 
 export async function loadEditorialArticles({ sourceDir, routeManifestPath }) {

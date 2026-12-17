@@ -69,6 +69,18 @@ assert.equal(sitemap, generateSitemap({ staticRoutes: [...routes].reverse(), art
 assert.match(sitemap, /fixture-memory-notation/);
 assert.match(sitemap, /<lastmod>2026-09-02<\/lastmod>/);
 assert.match(sitemap, /<loc>https:\/\/cheapestram\.com\/ddr5<\/loc>/);
+assert.doesNotMatch(sitemap, /<changefreq>|<priority>|undefined/);
+const mixedSitemap = generateSitemap({
+    staticRoutes: routes,
+    articles: [{ metadata }],
+    additionalRoutes: [
+        { path: "/ram/fixture-product/", lastmod: "2026-09-03", changefreq: "weekly", priority: "0.70" },
+        { path: "/ssd/fixture-product/", lastmod: "2026-12-03" }
+    ]
+});
+assert.match(mixedSitemap, /<loc>https:\/\/cheapestram\.com\/ram\/fixture-product\/<\/loc>\n    <lastmod>2026-09-03<\/lastmod>/);
+assert.match(mixedSitemap, /<loc>https:\/\/cheapestram\.com\/ssd\/fixture-product\/<\/loc>\n    <lastmod>2026-12-03<\/lastmod>/);
+assert.doesNotMatch(mixedSitemap, /<changefreq>|<priority>|undefined/);
 assert.throws(() => generateSitemap({ staticRoutes: [...routes, routes[0]], articles: [] }), /EDITORIAL_ROUTE_DUPLICATE/);
 
 async function generateFrom(sources) {
