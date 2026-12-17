@@ -10,6 +10,8 @@ import { validatePublicCurrentRetailProjection } from "../packages/mercury/curre
 import { createEmptyPublicCurrentRetailProjection } from "../packages/mercury/current-display/PublicCurrentRetailProjection.js";
 import { loadStaticPublicationRelease } from "./static-publication-release-runtime.mjs";
 import { renderSsdCatalogPage, renderSsdProductPage } from "./ssd-product-publishing.mjs";
+import { winnerToDisplayProduct } from "../public/js/modules/marketData.js";
+import { serializeCertifiedHomepage } from "../public/js/modules/renderOverall.js";
 
 const runtimeRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const workspaceRoot = path.resolve(process.env.HARDWARE_RADAR_PUBLICATION_WORKSPACE_ROOT || runtimeRoot);
@@ -107,6 +109,11 @@ try {
     if (portfolioFiles) destinations = JSON.parse(portfolioFiles.destinations);
     const expectedReleasedRetail = portfolioFiles ? JSON.parse(portfolioFiles.current) : staticRelease.exposed ? staticRelease.projection : createEmptyPublicCurrentRetailProjection({ asOf: currentRetail.asOf, state: "NO_CURRENT_RETAIL_STATE" });
     if (JSON.stringify(currentRetail) !== JSON.stringify(expectedReleasedRetail)) errors.push("Current retail: public artifact does not match the certified static release-control result.");
+    const canonicalHomepage = await readFile(path.join(runtimeRoot, "public", "index.html"), "utf8");
+    const homepageWinner = winnerToDisplayProduct(currentRetail, "overall", "overall", "Cheapest RAM Today");
+    const expectedHomepage = serializeCertifiedHomepage(canonicalHomepage, homepageWinner);
+    const actualHomepage = await readFile(path.join(publicOutputRoot, "index.html"), "utf8");
+    if (actualHomepage !== expectedHomepage) errors.push("Homepage: content outside the governed certified-price region changed or the certified winner is stale.");
     const productIds = new Set(products.map(item => item.identity.atlasProductId));
     const retailerIds = new Set(retailers.map(item => item.id));
     const destinationIds = new Set(destinations.map(item => item.destinationId));

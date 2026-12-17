@@ -2,6 +2,7 @@
     const container = document.getElementById(containerId);
 
     if (!container) return;
+    if (container.firstElementChild?.classList.contains("site-header")) return;
 
     container.innerHTML = `
         <div class="site-header">
