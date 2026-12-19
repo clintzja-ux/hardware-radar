@@ -312,6 +312,7 @@ const testModules = [
     ,"./CurrentSchemaMigration.test.mjs"
     ,"./PublicCurrentRetailProjection.test.mjs"
     ,"./RamTerminalPublicIntelligence.test.mjs"
+    ,"./HistoricalMovementSemantics.test.mjs"
     ,"./CurrentDisplayPublicationMultiOfferCompatibility.test.mjs"
     ,"./CurrentDisplayPublicationFreshnessContinuity.test.mjs"
     ,"./RamMarketSnapshotProjection.test.mjs"

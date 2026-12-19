@@ -26,7 +26,7 @@ Each page preserves its canonical identity/specification surface and may progres
 4. governed retailer actions;
 5. methodology and navigation to the RAM Market Terminal and relevant category.
 
-Current and History are visibly separate. Current is qualified item-price evidence and excludes applicable shipping, taxes, and fees. Historical movement is the latest comparable historical observation minus the previous distinct-time comparable historical observation; it never means Current minus previous History.
+Current and History are visibly separate. Current is qualified item-price evidence and excludes applicable shipping, taxes, and fees. Historical movement compares the lowest standalone-comparable item price at each of the latest two distinct observation times; it never means Current minus previous History.
 
 ## Evidence progression
 

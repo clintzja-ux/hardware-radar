@@ -25,7 +25,7 @@ Identical frozen semantic inputs and methodology produce the same `mer_ramsnapsh
 
 ## Public semantics
 
-Current and History remain separate. Current metrics are qualified USD item-price facts from the exact bound Current snapshot. Historical Market Pulse compares latest and previous distinct-time standalone-comparable observations. “Latest at Hardware Radar-observed low” is bounded to comparable observations frozen for the snapshot and is not an all-time or internet-wide claim.
+Current and History remain separate. Current metrics are qualified USD item-price facts from the exact bound Current snapshot. Historical Market Pulse compares the lowest standalone-comparable item price at each of the latest two distinct observation times. “Latest at Hardware Radar-observed low” is bounded to comparable observations frozen for the snapshot and is not an all-time or internet-wide claim.
 
 The existing five-current-product threshold controls median and aggregate range. Sparse cohorts are suppressed, not extrapolated. Source-private operational lineage, sellers, provider/task/evidence IDs, rights digests, operator identities, raw payloads, private URLs, and affiliate state are excluded.
 

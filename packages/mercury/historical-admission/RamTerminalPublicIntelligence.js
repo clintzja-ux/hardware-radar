@@ -29,7 +29,12 @@ function currentValue(currentProduct) {
 
 function productHistory(intelligence) {
     const comparable = intelligence.chronologicalObservations.filter(row => row.comparability.standaloneEligible === true && row.currency === "USD");
-    const byTime = [...new Map(comparable.map(row => [row.observationTime, row])).values()].sort((a, b) => Date.parse(a.observationTime) - Date.parse(b.observationTime) || a.observationId.localeCompare(b.observationId));
+    const lowestByTime = new Map();
+    for (const row of comparable) {
+        const selected = lowestByTime.get(row.observationTime);
+        if (!selected || row.basePrice < selected.basePrice || (row.basePrice === selected.basePrice && row.observationId.localeCompare(selected.observationId) < 0)) lowestByTime.set(row.observationTime, row);
+    }
+    const byTime = [...lowestByTime.values()].sort((a, b) => Date.parse(a.observationTime) - Date.parse(b.observationTime) || a.observationId.localeCompare(b.observationId));
     const first = byTime[0] ?? null, latest = byTime.at(-1) ?? null, previous = byTime.at(-2) ?? null;
     const values = comparable.map(row => row.basePrice), minimum = values.length ? Math.min(...values) : null, maximum = values.length ? Math.max(...values) : null;
     const compatibleMovement = previous && latest && previous.currency === latest.currency && previous.condition === latest.condition && previous.comparability.classification === latest.comparability.classification;
