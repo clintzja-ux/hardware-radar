@@ -146,9 +146,9 @@ function historyMetric(label, value, detail = "") {
 
 function historyMovement(history) {
     const amount = formatMoney(Math.abs(Number(history.changeFromPreviousAmount)));
-    if (history.movement === "DOWN") return `<span class="ram-product-history__movement ram-product-history__movement--down"><span aria-hidden="true">↓</span> ${amount}</span><span class="sr-only">Latest comparable observation down ${amount} from previous comparable observation</span>`;
-    if (history.movement === "UP") return `<span class="ram-product-history__movement ram-product-history__movement--up"><span aria-hidden="true">↑</span> ${amount}</span><span class="sr-only">Latest comparable observation up ${amount} from previous comparable observation</span>`;
-    return `<span class="ram-product-history__movement ram-product-history__movement--flat"><span aria-hidden="true">—</span> Unchanged</span><span class="sr-only">Latest comparable observation unchanged from previous comparable observation</span>`;
+    if (history.movement === "DOWN") return `<span class="ram-product-history__movement ram-product-history__movement--down"><span aria-hidden="true">↓</span> ${amount}</span><span class="sr-only">Latest lowest standalone-comparable price down ${amount} from previous lowest standalone-comparable price</span>`;
+    if (history.movement === "UP") return `<span class="ram-product-history__movement ram-product-history__movement--up"><span aria-hidden="true">↑</span> ${amount}</span><span class="sr-only">Latest lowest standalone-comparable price up ${amount} from previous lowest standalone-comparable price</span>`;
+    return `<span class="ram-product-history__movement ram-product-history__movement--flat"><span aria-hidden="true">—</span> Unchanged</span><span class="sr-only">Latest lowest standalone-comparable price unchanged from previous lowest standalone-comparable price</span>`;
 }
 
 function historySection(summary) {
@@ -161,10 +161,10 @@ function historySection(summary) {
     }
     const latest = history.latestComparableObservation;
     const timestamps = history.distinctComparableTimestampCount;
-    let metrics = historyMetric("Latest observed price", formatMoney(latest.itemPriceUsd), formatHistoryDate(latest.observedAt));
+    let metrics = historyMetric("Latest lowest comparable price", formatMoney(latest.itemPriceUsd), formatHistoryDate(latest.observedAt));
     if (timestamps >= 2) {
         const previous = history.previousComparableObservation;
-        metrics += historyMetric("Previous observed price", formatMoney(previous.itemPriceUsd), formatHistoryDate(previous.observedAt));
+        metrics += historyMetric("Previous lowest comparable price", formatMoney(previous.itemPriceUsd), formatHistoryDate(previous.observedAt));
         metrics += historyMetric("Price change", historyMovement(history));
         metrics += historyMetric("Observed price range", `${formatMoney(history.observedMinimumItemPrice)}–${formatMoney(history.observedMaximumItemPrice)}`);
     }
@@ -172,7 +172,7 @@ function historySection(summary) {
     if (timestamps >= 2) metrics += historyMetric("Observed history span", formatHistorySpan(history.historySpanDays));
     const low = timestamps >= 2 && history.atObservedLow === true ? `<p class="ram-product-history__low"><span aria-hidden="true">★</span> Latest at observed low</p>` : "";
     const insufficient = timestamps === 1 ? `<p class="ram-product-history__insufficient">Not enough price history to show a trend yet.</p>` : "";
-    return `<section class="ram-product-history" aria-labelledby="observed-history-heading"><p class="eyebrow">Price history</p><h2 id="observed-history-heading">Prices observed by Hardware Radar</h2><p>This history includes comparable prices we recorded at the times shown. It is not a complete record of every price online.</p><dl class="ram-product-history__metrics">${metrics}</dl>${low}${insufficient}<p class="ram-product-history__separation">Current prices and price history are checked separately.</p></section>`;
+    return `<section class="ram-product-history" aria-labelledby="observed-history-heading"><p class="eyebrow">Price history</p><h2 id="observed-history-heading">Prices observed by Hardware Radar</h2><p>Movement uses the lowest standalone-comparable item price at each distinct observation time. This history is not a complete record of every price online.</p><dl class="ram-product-history__metrics">${metrics}</dl>${low}${insufficient}<p class="ram-product-history__separation">Current prices and price history are checked separately.</p></section>`;
 }
 
 function pointShape({ x, y, index, label }) {
@@ -239,7 +239,7 @@ function chronologicalSeriesSection(series) {
 }
 
 function methodologySection() {
-    return `<section class="ram-product-methodology" aria-labelledby="product-methodology-heading"><p class="eyebrow">How to read this page</p><h2 id="product-methodology-heading">About these prices</h2><p>Current prices are item prices. When known, shipping and mandatory fees are included in comparisons; unknown costs are never treated as zero. Price history includes only comparable standalone products. Each point is a price check, not continuous monitoring. Historical changes compare the two latest comparable price-check times and do not compare a current price with an older historical price.</p></section>`;
+    return `<section class="ram-product-methodology" aria-labelledby="product-methodology-heading"><p class="eyebrow">How to read this page</p><h2 id="product-methodology-heading">About these prices</h2><p>Current prices are item prices. When known, shipping and mandatory fees are included in comparisons; unknown costs are never treated as zero. Price history includes only comparable standalone products. Each point is a price check, not continuous monitoring. Historical changes compare the lowest standalone-comparable item price at each of the two latest distinct observation times and do not compare a current price with an older historical price.</p></section>`;
 }
 
 function renderRamProductPageBase(product, destinations = [], currentRetail = null, disclosure = "", terminalSummary = null, chronologicalSeries = null, relatedProducts = []) {

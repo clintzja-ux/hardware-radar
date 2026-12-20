@@ -47,14 +47,15 @@ assert.equal(formatHistorySpan(1), "1 day");
 assert.equal(formatHistorySpan(1.99), "1 day");
 assert.equal(formatHistorySpan(39.26), "39 days");
 assert.equal(formatMarketDate("2026-09-30T23:59:59.000Z"), "September 30, 2026");
-assert.deepEqual(formatMovement({ movement: "DOWN", changeFromPreviousAmount: -1.95 }), { symbol: "↓", visible: "↓ $1.95", accessible: "Latest comparable observation down $1.95 from previous comparable observation", state: "down" });
-assert.deepEqual(formatMovement({ movement: "UP", changeFromPreviousAmount: 2 }), { symbol: "↑", visible: "↑ $2.00", accessible: "Latest comparable observation up $2.00 from previous comparable observation", state: "up" });
+assert.deepEqual(formatMovement({ movement: "DOWN", changeFromPreviousAmount: -1.95 }), { symbol: "↓", visible: "↓ $1.95", accessible: "Latest lowest standalone-comparable price down $1.95 from previous lowest standalone-comparable price", state: "down" });
+assert.deepEqual(formatMovement({ movement: "UP", changeFromPreviousAmount: 2 }), { symbol: "↑", visible: "↑ $2.00", accessible: "Latest lowest standalone-comparable price up $2.00 from previous lowest standalone-comparable price", state: "up" });
 assert.equal(formatMovement({ movement: "FLAT", changeFromPreviousAmount: 0 }).visible, "— Unchanged");
 assert.equal(formatProductName("Crucial", "Crucial Crucial Pro 32GB"), "Crucial Pro 32GB");
 assert.equal(formatProductName("G.Skill", "G.Skill Ripjaws Ripjaws S5"), "G.Skill Ripjaws Ripjaws S5");
 
 const fixture = (name, current, change, observations, span) => ({ brand: "Test", productName: name, current: current == null ? null : { itemPriceUsd: current, retailerCount: 1 }, history: { movement: change == null ? "INSUFFICIENT_HISTORY" : change === 0 ? "FLAT" : change < 0 ? "DOWN" : "UP", changeFromPreviousAmount: change, comparableObservationCount: observations, distinctComparableTimestampCount: observations, historySpanDays: span, previousComparableObservation: null, observedMinimumItemPrice: null, observedMaximumItemPrice: null, atObservedLow: false }, publicPath: "/ram/test/", memoryType: "DDR5", formFactor: "DIMM", capacityGb: 32, moduleCount: 2, capacityPerModuleGb: 16, dataRateMtps: 6000 });
 const rows = [fixture("Zulu", null, null, 1, null), fixture("Alpha", 100, -5, 3, 8), fixture("Bravo", 80, 2, 2, 4)];
+assert.match(renderTerminalRow({ ...rows[1], history: { ...rows[1].history, latestComparableObservation: { itemPriceUsd: 90 }, previousComparableObservation: { itemPriceUsd: 95 } } }), /Latest lowest standalone-comparable historical price/);
 assert.deepEqual(sortTerminalRows(rows, "product", "ascending").map(row => row.productName), ["Alpha", "Bravo", "Zulu"]);
 assert.deepEqual(sortTerminalRows(rows, "current", "ascending").map(row => row.productName), ["Bravo", "Alpha", "Zulu"]);
 assert.deepEqual(sortTerminalRows(rows, "current", "descending").map(row => row.productName), ["Alpha", "Bravo", "Zulu"]);
@@ -72,6 +73,7 @@ assert.match(enhanced, /<title>RAM Price Trends & Market Indexes \| Hardware Rad
 assert.match(enhanced, /RAM prices at a glance/);
 assert.match(enhanced, /Desktop RAM price indexes/);
 assert.match(enhanced, /at least five distinct products/);
+assert.match(enhanced, /lowest standalone-comparable item price at each of the latest two distinct observation times/i);
 assert.match(enhanced, /32GB DDR5 desktop \(2×16GB\)/);
 assert.match(enhanced, /Not published:<\/strong> 64GB DDR5 desktop/);
 assert.match(enhanced, /href="\.\.\/\.\.\/ddr5\.html">Compare DDR5 RAM<\/a>/);

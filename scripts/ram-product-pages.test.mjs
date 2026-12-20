@@ -326,17 +326,19 @@ assert.doesNotMatch(nonComparableHtml, /<h2 id="current-retail-heading">Current 
 
 const oneHistory = { status: "INSUFFICIENT_HISTORY", admittedObservationCount: 2, comparableObservationCount: 2, distinctComparableTimestampCount: 1, latestComparableObservation: { observedAt: "2026-09-29T17:35:00-05:00", itemPriceUsd: 128 }, historySpanDays: 0, movement: "INSUFFICIENT_HISTORY" };
 const oneHtml = renderRamProductPage(pricedPage, [], null, currentRetail.disclosure, summary(oneHistory));
-assert.match(oneHtml, /Latest observed price/);
+assert.match(oneHtml, /Latest lowest comparable price/);
 assert.match(oneHtml, /Sep 29, 2026/);
 assert.match(oneHtml, /2 distinct time|1 distinct time/);
 assert.match(oneHtml, /Not enough price history to show a trend yet\./);
-assert.doesNotMatch(oneHtml, /Previous observed price|Observed price range|Observed history span/);
+assert.doesNotMatch(oneHtml, /Previous lowest comparable price|Observed price range|Observed history span/);
 
 const twoHistory = { status: "COMPARABLE_HISTORY", admittedObservationCount: 2, comparableObservationCount: 2, distinctComparableTimestampCount: 2, latestComparableObservation: { observedAt: "2026-09-29T17:35:00-05:00", itemPriceUsd: 90 }, previousComparableObservation: { observedAt: "2026-09-20T17:35:00-05:00", itemPriceUsd: 100 }, historySpanDays: 9, observedMinimumItemPrice: 90, observedMaximumItemPrice: 100, movement: "DOWN", changeFromPreviousAmount: -10, atObservedLow: true };
 const twoHtml = renderRamProductPage(pricedPage, [], null, currentRetail.disclosure, summary(twoHistory));
-assert.match(twoHtml, /Previous observed price/);
+assert.match(twoHtml, /Previous lowest comparable price/);
 assert.match(twoHtml, /Price change/);
 assert.match(twoHtml, /↓<\/span> \$10\.00/);
+assert.match(twoHtml, /lowest standalone-comparable item price at each distinct observation time/i);
+assert.match(twoHtml, /Latest lowest standalone-comparable price down/);
 assert.match(twoHtml, /\$90\.00–\$100\.00/);
 assert.match(twoHtml, /Latest at observed low/);
 assert.match(twoHtml, /9 days/);

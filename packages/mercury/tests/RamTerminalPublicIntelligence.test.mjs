@@ -89,17 +89,53 @@ assert.equal(signal.comparableObservationCount, 3);
 assert.equal(signal.distinctComparableTimestampCount, 2);
 assert.equal(signal.movement, "DOWN");
 assert.equal(signal.previousComparableObservation.itemPriceUsd, 100);
-assert.equal(signal.latestComparableObservation.itemPriceUsd, 90);
+assert.equal(signal.latestComparableObservation.itemPriceUsd, 80);
 assert.equal(signal.observedMinimumItemPrice, 80);
-assert.equal(signal.atObservedLow, false);
+assert.equal(signal.atObservedLow, true);
+assert.equal(signal.newObservedLow, true);
 const independentCurrent = await createRamTerminalPublicIntelligence({ catalog: { products: miniProducts.slice(0, 1) }, currentRetail: { state: "AVAILABLE", products: [offer(0, 60)] }, historicalRepository: { getAll: async () => historyRows }, asOf });
 const independentRow = independentCurrent.lenses.ALL_RAM.productRows[0];
 assert.equal(independentRow.current.itemPriceUsd, 60);
-assert.equal(independentRow.history.latestComparableObservation.itemPriceUsd, 90);
+assert.equal(independentRow.history.latestComparableObservation.itemPriceUsd, 80);
 assert.equal(independentRow.history.previousComparableObservation.itemPriceUsd, 100);
-assert.equal(independentRow.history.changeFromPreviousAmount, -10);
+assert.equal(independentRow.history.changeFromPreviousAmount, -20);
 assert.equal(independentRow.history.movement, "DOWN");
 assert.equal(independentRow.current.itemPriceUsd < independentRow.history.observedMinimumItemPrice, true);
+
+const timestampSelectionRows = [
+    historical({ id: "multi-previous-high", time: "2026-09-10T00:00:00Z", price: 110 }),
+    historical({ id: "multi-previous-low", time: "2026-09-10T00:00:00Z", price: 90 }),
+    historical({ id: "multi-latest-low-z", time: "2026-09-11T00:00:00Z", price: 90 }),
+    historical({ id: "multi-latest-low-a", time: "2026-09-11T00:00:00Z", price: 90 }),
+    historical({ id: "multi-latest-high", time: "2026-09-11T00:00:00Z", price: 120 }),
+    historical({ id: "multi-latest-ineligible", time: "2026-09-11T00:00:00Z", price: 1, comparable: false })
+];
+const timestampSelection = await createRamTerminalPublicIntelligence({ catalog: { products: miniProducts.slice(0, 1) }, currentRetail: { state: "NO_QUALIFYING_CURRENT_PRICE", products: [] }, historicalRepository: { getAll: async () => timestampSelectionRows }, asOf });
+const timestampSignal = timestampSelection.lenses.ALL_RAM.productRows[0].history;
+assert.equal(timestampSignal.comparableObservationCount, 5);
+assert.equal(timestampSignal.distinctComparableTimestampCount, 2);
+assert.equal(timestampSignal.previousComparableObservation.itemPriceUsd, 90);
+assert.equal(timestampSignal.latestComparableObservation.itemPriceUsd, 90);
+assert.equal(timestampSignal.movement, "FLAT");
+assert.equal(timestampSignal.changeFromPreviousAmount, 0);
+assert.equal(timestampSignal.changeFromPreviousPercent, 0);
+assert.equal(timestampSignal.atObservedLow, true);
+assert.equal(timestampSignal.newObservedLow, false);
+assert.deepEqual(await createRamTerminalPublicIntelligence({ catalog: { products: miniProducts.slice(0, 1) }, currentRetail: { state: "NO_QUALIFYING_CURRENT_PRICE", products: [] }, historicalRepository: { getAll: async () => [...timestampSelectionRows].reverse() }, asOf }), timestampSelection, "Lowest-price selection and equal-price observation-ID ties must be deterministic regardless of repository ordering.");
+assert.deepEqual(timestampSelection.lenses.ALL_RAM.signalSummary, { productsDownFromPrevious: 0, productsUpFromPrevious: 0, productsFlatFromPrevious: 1, productsAtObservedLow: 1, productsWithInsufficientComparableHistory: 0 });
+
+const directionRows = [
+    historical({ id: "up-1", productId: "ram_fixture_0", time: "2026-09-20T00:00:00Z", price: 80 }),
+    historical({ id: "up-2", productId: "ram_fixture_0", time: "2026-09-21T00:00:00Z", price: 90 }),
+    historical({ id: "down-1", productId: "ram_fixture_1", time: "2026-09-20T00:00:00Z", price: 100 }),
+    historical({ id: "down-2", productId: "ram_fixture_1", time: "2026-09-21T00:00:00Z", price: 70 }),
+    historical({ id: "flat-1", productId: "ram_fixture_2", time: "2026-09-20T00:00:00Z", price: 50 }),
+    historical({ id: "flat-2", productId: "ram_fixture_2", time: "2026-09-21T00:00:00Z", price: 50 }),
+    historical({ id: "single", productId: "ram_fixture_3", time: "2026-09-21T00:00:00Z", price: 40 })
+];
+const directions = await createRamTerminalPublicIntelligence({ catalog: { products: miniProducts.slice(0, 4) }, currentRetail: { state: "NO_QUALIFYING_CURRENT_PRICE", products: [] }, historicalRepository: { getAll: async () => directionRows }, asOf });
+assert.deepEqual(directions.lenses.ALL_RAM.productRows.map(row => [row.atlasProductId, row.history.movement]).sort(), [["ram_fixture_0", "UP"], ["ram_fixture_1", "DOWN"], ["ram_fixture_2", "FLAT"], ["ram_fixture_3", "INSUFFICIENT_HISTORY"]]);
+assert.deepEqual(directions.lenses.ALL_RAM.signalSummary, { productsDownFromPrevious: 1, productsUpFromPrevious: 1, productsFlatFromPrevious: 1, productsAtObservedLow: 2, productsWithInsufficientComparableHistory: 1 });
 
 const cohortProducts = miniProducts.map(product => ({ ...product, capacityGb: 32, capacityPerModuleGb: 16 }));
 const cohortHistory = [];

@@ -9,7 +9,15 @@ const catalog = { schemaVersion: "1.0", productCount: products.length, products 
 const currentSnapshot = createCurrentDisplaySnapshot({ observedAt: asOf, importedAt: asOf, source: { workbook: "fixture", sheet: "fixture", digest: "a".repeat(64) }, offers: products.slice(0, 5).map((product, index) => ({ atlasProductId: product.atlasProductId, retailer: "AMAZON", retailerId: "RETAILER-0001", destinationId: null, marketplace: "amazon.com", priceUsd: 100 + index, currency: "USD", availability: "AVAILABLE", condition: "NEW", shippingUsd: null, feesUsd: null, matchStatus: "EXACT", researchUrl: null, sourceRow: index + 1, comparisonEligible: true, comparisonReasons: [] })) });
 const currentRetail = { state: "AVAILABLE", products: products.slice(0, 5).map((product, index) => ({ atlasProductId: product.atlasProductId, offers: [{ atlasProductId: product.atlasProductId, retailerId: "RETAILER-0001", itemPriceUsd: 100 + index, currency: "USD", comparisonEligible: true }] })) };
 const history = ({ id, product = 0, observedAt, admittedAt = observedAt, price = 100, comparable = true }) => createHistoricalObservation({ factLevel: true, observationId: createHistoricalObservationId(id), atlasProductId: `ram_fixture_${product}`, retailerId: null, marketplace: "amazon.com", observationTime: observedAt, admittedAt, market: { sellerName: null, sourceUrl: "https://example.com", basePrice: price, totalPrice: null, shipping: null, tax: null, currency: "USD", condition: "NEW", availability: "in_stock" }, provenance: { retainedEvidenceId: id, provider: "DATAFORSEO", source: "DATAFORSEO_AMAZON", rawPayloadReference: `fixture:${id}`, acquisition: { type: "REUSABLE_IDENTITY_REPEAT", atlasProductId: `ram_fixture_${product}`, sourceId: "DATAFORSEO_AMAZON", operation: "AMAZON_SELLERS", reusableIdentityRecordId: "identity", reusableIdentityDigest: "digest", sourceRightsProfileDigest: "rights", preparedObservationId: "prepared", repeatAuthorizationId: "auth", paidActionIntentId: "intent", acquisitionCycleId: "cycle", observationCycle: "obs-cycle", providerTaskId: "task", canonicalResultId: "result", canonicalResultDigest: "result-digest", lineageBindingDigest: "lineage" } }, observedMerchant: { resolutionState: "UNRESOLVED" }, comparability: { classification: comparable ? "STANDALONE_COMPARABLE" : "UNKNOWN_COMPARABILITY", standaloneEligible: comparable, reasons: [] }, admittedBy: "fixture", idempotencyKey: id });
-const rows = [history({ id: "h1", observedAt: "2026-09-01T00:00:00Z", price: 110 }), history({ id: "h2", observedAt: "2026-09-20T00:00:00Z", price: 100 }), history({ id: "h3", product: 1, observedAt: "2026-09-10T00:00:00Z", price: 120 })];
+const rows = [
+    history({ id: "h1", observedAt: "2026-09-01T00:00:00Z", price: 110 }),
+    history({ id: "h2", observedAt: "2026-09-20T00:00:00Z", price: 100 }),
+    history({ id: "h3", product: 1, observedAt: "2026-09-10T00:00:00Z", price: 120 }),
+    history({ id: "multi-early-low", product: 2, observedAt: "2026-09-10T00:00:00Z", price: 80 }),
+    history({ id: "multi-early-high", product: 2, observedAt: "2026-09-10T00:00:00Z", price: 140 }),
+    history({ id: "multi-late-low", product: 2, observedAt: "2026-09-20T00:00:00Z", price: 80 }),
+    history({ id: "multi-late-high", product: 2, observedAt: "2026-09-20T00:00:00Z", price: 160 })
+];
 
 const frozen = freezeRamMarketSnapshotInputs({ catalog, currentSnapshot, currentRetail, effectiveHistory: rows, asOf, historyKnowledgeCutoff: cutoff, generatedAt: "2026-10-01T01:00:00Z" });
 const projection = await createRamMarketSnapshotProjection({ frozenInput: frozen });
@@ -20,7 +28,8 @@ assert.equal(projection.generatedAt, "2026-10-01T01:00:00Z");
 assert.equal(projection.coverage.productsTracked, 6);
 assert.equal(projection.currentMarket.medianCurrentItemPrice, 102);
 assert.equal(projection.historyMaturity.h1, 1);
-assert.equal(projection.historyMaturity.h2, 1);
+assert.equal(projection.historyMaturity.h2, 2);
+assert.deepEqual(projection.marketPulse, { productsDownFromPrevious: 1, productsUpFromPrevious: 0, productsFlatFromPrevious: 1, productsAtObservedLow: 2, productsWithInsufficientComparableHistory: 4 });
 
 const replay = await createRamMarketSnapshotProjection({ frozenInput: frozen });
 assert.deepEqual(replay, projection);
