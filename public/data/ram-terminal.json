@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "artifactType": "MERCURY_RAM_TERMINAL_PUBLIC_INTELLIGENCE",
   "methodologyVersion": "MERCURY-RAM-TERMINAL-P1-1.0",
-  "asOf": "2026-12-21T01:16:47.761Z",
+  "asOf": "2026-12-22T00:03:05.336Z",
   "currentState": "AVAILABLE",
   "currentSnapshotId": null,
   "comparisonSemantics": "ITEM_PRICE",
@@ -2411,16 +2411,16 @@
       "lens": "ALL_RAM",
       "coverage": {
         "productsTracked": 199,
-        "productsCurrentlyPriced": 74,
-        "currentCoverageNumerator": 74,
+        "productsCurrentlyPriced": 72,
+        "currentCoverageNumerator": 72,
         "currentCoverageDenominator": 199,
-        "qualifiedCurrentOfferCount": 74
+        "qualifiedCurrentOfferCount": 72
       },
       "currentMarket": {
         "state": "AVAILABLE",
         "minimumProductsRequired": 5,
         "lowestCurrentItemPrice": 83.99,
-        "medianCurrentItemPrice": 274.99,
+        "medianCurrentItemPrice": 282.49,
         "currentItemPriceMinimum": 83.99,
         "currentItemPriceMaximum": 1249.99,
         "retailerCoverage": 1
@@ -2720,53 +2720,6 @@
             "changeFromPreviousAmount": 0,
             "changeFromPreviousPercent": 0,
             "atObservedLow": false,
-            "newObservedLow": false,
-            "retailerCoverage": 1
-          }
-        },
-        {
-          "atlasProductId": "ram_lexar_ld4as008g_b3200gsst",
-          "publicPath": "/ram/lexar-ld4as008g-b3200gsst/",
-          "brand": "Lexar",
-          "productName": "Lexar Lexar Memory DDR4 8GB (1×8GB) 3200 MT/s",
-          "memoryType": "DDR4",
-          "formFactor": "SO_DIMM",
-          "capacityGb": 8,
-          "moduleCount": 1,
-          "capacityPerModuleGb": 8,
-          "dataRateMtps": 3200,
-          "current": {
-            "itemPriceUsd": 129.9,
-            "currency": "USD",
-            "retailerCount": 1,
-            "qualifiedOfferCount": 1
-          },
-          "history": {
-            "status": "COMPARABLE_HISTORY",
-            "admittedObservationCount": 52,
-            "comparableObservationCount": 52,
-            "distinctComparableTimestampCount": 52,
-            "firstComparableObservation": {
-              "observedAt": "2026-10-04T19:12:22.000Z",
-              "itemPriceUsd": 129.9
-            },
-            "latestComparableObservation": {
-              "observedAt": "2026-12-19T14:52:58.000Z",
-              "itemPriceUsd": 129.9
-            },
-            "previousComparableObservation": {
-              "observedAt": "2026-12-18T14:45:04.000Z",
-              "itemPriceUsd": 129.9
-            },
-            "historyStart": "2026-10-04T19:12:22.000Z",
-            "historyEnd": "2026-12-19T14:52:58.000Z",
-            "historySpanDays": 75.82,
-            "observedMinimumItemPrice": 129.9,
-            "observedMaximumItemPrice": 129.9,
-            "movement": "FLAT",
-            "changeFromPreviousAmount": 0,
-            "changeFromPreviousPercent": 0,
-            "atObservedLow": true,
             "newObservedLow": false,
             "retailerCoverage": 1
           }
@@ -3425,53 +3378,6 @@
             "changeFromPreviousAmount": 0,
             "changeFromPreviousPercent": 0,
             "atObservedLow": false,
-            "newObservedLow": false,
-            "retailerCoverage": 1
-          }
-        },
-        {
-          "atlasProductId": "ram_teamgroup_ttced432g3200hc16fdc01",
-          "publicPath": "/ram/teamgroup-ttced432g3200hc16fdc01/",
-          "brand": "TEAMGROUP",
-          "productName": "TEAMGROUP T-CREATE EXPERT DDR4 32GB (2×16GB) 3200 MT/s",
-          "memoryType": "DDR4",
-          "formFactor": "DIMM",
-          "capacityGb": 32,
-          "moduleCount": 2,
-          "capacityPerModuleGb": 16,
-          "dataRateMtps": 3200,
-          "current": {
-            "itemPriceUsd": 219.99,
-            "currency": "USD",
-            "retailerCount": 1,
-            "qualifiedOfferCount": 1
-          },
-          "history": {
-            "status": "COMPARABLE_HISTORY",
-            "admittedObservationCount": 14,
-            "comparableObservationCount": 14,
-            "distinctComparableTimestampCount": 14,
-            "firstComparableObservation": {
-              "observedAt": "2026-11-30T15:23:35.000Z",
-              "itemPriceUsd": 259.99
-            },
-            "latestComparableObservation": {
-              "observedAt": "2026-12-19T14:52:58.000Z",
-              "itemPriceUsd": 219.99
-            },
-            "previousComparableObservation": {
-              "observedAt": "2026-12-18T14:45:04.000Z",
-              "itemPriceUsd": 219.99
-            },
-            "historyStart": "2026-11-30T15:23:35.000Z",
-            "historyEnd": "2026-12-19T14:52:58.000Z",
-            "historySpanDays": 18.98,
-            "observedMinimumItemPrice": 219.99,
-            "observedMaximumItemPrice": 259.99,
-            "movement": "FLAT",
-            "changeFromPreviousAmount": 0,
-            "changeFromPreviousPercent": 0,
-            "atObservedLow": true,
             "newObservedLow": false,
             "retailerCoverage": 1
           }
@@ -9039,6 +8945,48 @@
           }
         },
         {
+          "atlasProductId": "ram_lexar_ld4as008g_b3200gsst",
+          "publicPath": "/ram/lexar-ld4as008g-b3200gsst/",
+          "brand": "Lexar",
+          "productName": "Lexar Lexar Memory DDR4 8GB (1×8GB) 3200 MT/s",
+          "memoryType": "DDR4",
+          "formFactor": "SO_DIMM",
+          "capacityGb": 8,
+          "moduleCount": 1,
+          "capacityPerModuleGb": 8,
+          "dataRateMtps": 3200,
+          "current": null,
+          "history": {
+            "status": "COMPARABLE_HISTORY",
+            "admittedObservationCount": 52,
+            "comparableObservationCount": 52,
+            "distinctComparableTimestampCount": 52,
+            "firstComparableObservation": {
+              "observedAt": "2026-10-04T19:12:22.000Z",
+              "itemPriceUsd": 129.9
+            },
+            "latestComparableObservation": {
+              "observedAt": "2026-12-19T14:52:58.000Z",
+              "itemPriceUsd": 129.9
+            },
+            "previousComparableObservation": {
+              "observedAt": "2026-12-18T14:45:04.000Z",
+              "itemPriceUsd": 129.9
+            },
+            "historyStart": "2026-10-04T19:12:22.000Z",
+            "historyEnd": "2026-12-19T14:52:58.000Z",
+            "historySpanDays": 75.82,
+            "observedMinimumItemPrice": 129.9,
+            "observedMaximumItemPrice": 129.9,
+            "movement": "FLAT",
+            "changeFromPreviousAmount": 0,
+            "changeFromPreviousPercent": 0,
+            "atObservedLow": true,
+            "newObservedLow": false,
+            "retailerCoverage": 1
+          }
+        },
+        {
           "atlasProductId": "ram_patriot_psd432g26662s",
           "publicPath": "/ram/patriot-psd432g26662s/",
           "brand": "Patriot",
@@ -9530,6 +9478,48 @@
             "comparableObservationCount": 0,
             "distinctComparableTimestampCount": 0,
             "movement": "INSUFFICIENT_HISTORY"
+          }
+        },
+        {
+          "atlasProductId": "ram_teamgroup_ttced432g3200hc16fdc01",
+          "publicPath": "/ram/teamgroup-ttced432g3200hc16fdc01/",
+          "brand": "TEAMGROUP",
+          "productName": "TEAMGROUP T-CREATE EXPERT DDR4 32GB (2×16GB) 3200 MT/s",
+          "memoryType": "DDR4",
+          "formFactor": "DIMM",
+          "capacityGb": 32,
+          "moduleCount": 2,
+          "capacityPerModuleGb": 16,
+          "dataRateMtps": 3200,
+          "current": null,
+          "history": {
+            "status": "COMPARABLE_HISTORY",
+            "admittedObservationCount": 14,
+            "comparableObservationCount": 14,
+            "distinctComparableTimestampCount": 14,
+            "firstComparableObservation": {
+              "observedAt": "2026-11-30T15:23:35.000Z",
+              "itemPriceUsd": 259.99
+            },
+            "latestComparableObservation": {
+              "observedAt": "2026-12-19T14:52:58.000Z",
+              "itemPriceUsd": 219.99
+            },
+            "previousComparableObservation": {
+              "observedAt": "2026-12-18T14:45:04.000Z",
+              "itemPriceUsd": 219.99
+            },
+            "historyStart": "2026-11-30T15:23:35.000Z",
+            "historyEnd": "2026-12-19T14:52:58.000Z",
+            "historySpanDays": 18.98,
+            "observedMinimumItemPrice": 219.99,
+            "observedMaximumItemPrice": 259.99,
+            "movement": "FLAT",
+            "changeFromPreviousAmount": 0,
+            "changeFromPreviousPercent": 0,
+            "atObservedLow": true,
+            "newObservedLow": false,
+            "retailerCoverage": 1
           }
         },
         {
@@ -14430,16 +14420,16 @@
       "lens": "DDR4",
       "coverage": {
         "productsTracked": 35,
-        "productsCurrentlyPriced": 16,
-        "currentCoverageNumerator": 16,
+        "productsCurrentlyPriced": 15,
+        "currentCoverageNumerator": 15,
         "currentCoverageDenominator": 35,
-        "qualifiedCurrentOfferCount": 16
+        "qualifiedCurrentOfferCount": 15
       },
       "currentMarket": {
         "state": "AVAILABLE",
         "minimumProductsRequired": 5,
         "lowestCurrentItemPrice": 83.99,
-        "medianCurrentItemPrice": 187.99,
+        "medianCurrentItemPrice": 155.99,
         "currentItemPriceMinimum": 83.99,
         "currentItemPriceMaximum": 284.99,
         "retailerCoverage": 1
@@ -14833,53 +14823,6 @@
             "changeFromPreviousAmount": 0,
             "changeFromPreviousPercent": 0,
             "atObservedLow": false,
-            "newObservedLow": false,
-            "retailerCoverage": 1
-          }
-        },
-        {
-          "atlasProductId": "ram_teamgroup_ttced432g3200hc16fdc01",
-          "publicPath": "/ram/teamgroup-ttced432g3200hc16fdc01/",
-          "brand": "TEAMGROUP",
-          "productName": "TEAMGROUP T-CREATE EXPERT DDR4 32GB (2×16GB) 3200 MT/s",
-          "memoryType": "DDR4",
-          "formFactor": "DIMM",
-          "capacityGb": 32,
-          "moduleCount": 2,
-          "capacityPerModuleGb": 16,
-          "dataRateMtps": 3200,
-          "current": {
-            "itemPriceUsd": 219.99,
-            "currency": "USD",
-            "retailerCount": 1,
-            "qualifiedOfferCount": 1
-          },
-          "history": {
-            "status": "COMPARABLE_HISTORY",
-            "admittedObservationCount": 14,
-            "comparableObservationCount": 14,
-            "distinctComparableTimestampCount": 14,
-            "firstComparableObservation": {
-              "observedAt": "2026-11-30T15:23:35.000Z",
-              "itemPriceUsd": 259.99
-            },
-            "latestComparableObservation": {
-              "observedAt": "2026-12-19T14:52:58.000Z",
-              "itemPriceUsd": 219.99
-            },
-            "previousComparableObservation": {
-              "observedAt": "2026-12-18T14:45:04.000Z",
-              "itemPriceUsd": 219.99
-            },
-            "historyStart": "2026-11-30T15:23:35.000Z",
-            "historyEnd": "2026-12-19T14:52:58.000Z",
-            "historySpanDays": 18.98,
-            "observedMinimumItemPrice": 219.99,
-            "observedMaximumItemPrice": 259.99,
-            "movement": "FLAT",
-            "changeFromPreviousAmount": 0,
-            "changeFromPreviousPercent": 0,
-            "atObservedLow": true,
             "newObservedLow": false,
             "retailerCoverage": 1
           }
@@ -15721,6 +15664,48 @@
           }
         },
         {
+          "atlasProductId": "ram_teamgroup_ttced432g3200hc16fdc01",
+          "publicPath": "/ram/teamgroup-ttced432g3200hc16fdc01/",
+          "brand": "TEAMGROUP",
+          "productName": "TEAMGROUP T-CREATE EXPERT DDR4 32GB (2×16GB) 3200 MT/s",
+          "memoryType": "DDR4",
+          "formFactor": "DIMM",
+          "capacityGb": 32,
+          "moduleCount": 2,
+          "capacityPerModuleGb": 16,
+          "dataRateMtps": 3200,
+          "current": null,
+          "history": {
+            "status": "COMPARABLE_HISTORY",
+            "admittedObservationCount": 14,
+            "comparableObservationCount": 14,
+            "distinctComparableTimestampCount": 14,
+            "firstComparableObservation": {
+              "observedAt": "2026-11-30T15:23:35.000Z",
+              "itemPriceUsd": 259.99
+            },
+            "latestComparableObservation": {
+              "observedAt": "2026-12-19T14:52:58.000Z",
+              "itemPriceUsd": 219.99
+            },
+            "previousComparableObservation": {
+              "observedAt": "2026-12-18T14:45:04.000Z",
+              "itemPriceUsd": 219.99
+            },
+            "historyStart": "2026-11-30T15:23:35.000Z",
+            "historyEnd": "2026-12-19T14:52:58.000Z",
+            "historySpanDays": 18.98,
+            "observedMinimumItemPrice": 219.99,
+            "observedMaximumItemPrice": 259.99,
+            "movement": "FLAT",
+            "changeFromPreviousAmount": 0,
+            "changeFromPreviousPercent": 0,
+            "atObservedLow": true,
+            "newObservedLow": false,
+            "retailerCoverage": 1
+          }
+        },
+        {
           "atlasProductId": "ram_teamgroup_tlzgd432g3200hc16fdc01",
           "publicPath": "/ram/teamgroup-t-force-vulcan-z-tlzgd432g3200hc16fdc01/",
           "brand": "TEAMGROUP",
@@ -15830,16 +15815,16 @@
       "lens": "LAPTOP_SODIMM",
       "coverage": {
         "productsTracked": 66,
-        "productsCurrentlyPriced": 22,
-        "currentCoverageNumerator": 22,
+        "productsCurrentlyPriced": 21,
+        "currentCoverageNumerator": 21,
         "currentCoverageDenominator": 66,
-        "qualifiedCurrentOfferCount": 22
+        "qualifiedCurrentOfferCount": 21
       },
       "currentMarket": {
         "state": "AVAILABLE",
         "minimumProductsRequired": 5,
         "lowestCurrentItemPrice": 84.33,
-        "medianCurrentItemPrice": 179.28,
+        "medianCurrentItemPrice": 179.84,
         "currentItemPriceMinimum": 84.33,
         "currentItemPriceMaximum": 508.99,
         "retailerCoverage": 1
@@ -16041,53 +16026,6 @@
             "historySpanDays": 19.97,
             "observedMinimumItemPrice": 124.99,
             "observedMaximumItemPrice": 124.99,
-            "movement": "FLAT",
-            "changeFromPreviousAmount": 0,
-            "changeFromPreviousPercent": 0,
-            "atObservedLow": true,
-            "newObservedLow": false,
-            "retailerCoverage": 1
-          }
-        },
-        {
-          "atlasProductId": "ram_lexar_ld4as008g_b3200gsst",
-          "publicPath": "/ram/lexar-ld4as008g-b3200gsst/",
-          "brand": "Lexar",
-          "productName": "Lexar Lexar Memory DDR4 8GB (1×8GB) 3200 MT/s",
-          "memoryType": "DDR4",
-          "formFactor": "SO_DIMM",
-          "capacityGb": 8,
-          "moduleCount": 1,
-          "capacityPerModuleGb": 8,
-          "dataRateMtps": 3200,
-          "current": {
-            "itemPriceUsd": 129.9,
-            "currency": "USD",
-            "retailerCount": 1,
-            "qualifiedOfferCount": 1
-          },
-          "history": {
-            "status": "COMPARABLE_HISTORY",
-            "admittedObservationCount": 52,
-            "comparableObservationCount": 52,
-            "distinctComparableTimestampCount": 52,
-            "firstComparableObservation": {
-              "observedAt": "2026-10-04T19:12:22.000Z",
-              "itemPriceUsd": 129.9
-            },
-            "latestComparableObservation": {
-              "observedAt": "2026-12-19T14:52:58.000Z",
-              "itemPriceUsd": 129.9
-            },
-            "previousComparableObservation": {
-              "observedAt": "2026-12-18T14:45:04.000Z",
-              "itemPriceUsd": 129.9
-            },
-            "historyStart": "2026-10-04T19:12:22.000Z",
-            "historyEnd": "2026-12-19T14:52:58.000Z",
-            "historySpanDays": 75.82,
-            "observedMinimumItemPrice": 129.9,
-            "observedMaximumItemPrice": 129.9,
             "movement": "FLAT",
             "changeFromPreviousAmount": 0,
             "changeFromPreviousPercent": 0,
@@ -17969,6 +17907,48 @@
             "comparableObservationCount": 0,
             "distinctComparableTimestampCount": 0,
             "movement": "INSUFFICIENT_HISTORY"
+          }
+        },
+        {
+          "atlasProductId": "ram_lexar_ld4as008g_b3200gsst",
+          "publicPath": "/ram/lexar-ld4as008g-b3200gsst/",
+          "brand": "Lexar",
+          "productName": "Lexar Lexar Memory DDR4 8GB (1×8GB) 3200 MT/s",
+          "memoryType": "DDR4",
+          "formFactor": "SO_DIMM",
+          "capacityGb": 8,
+          "moduleCount": 1,
+          "capacityPerModuleGb": 8,
+          "dataRateMtps": 3200,
+          "current": null,
+          "history": {
+            "status": "COMPARABLE_HISTORY",
+            "admittedObservationCount": 52,
+            "comparableObservationCount": 52,
+            "distinctComparableTimestampCount": 52,
+            "firstComparableObservation": {
+              "observedAt": "2026-10-04T19:12:22.000Z",
+              "itemPriceUsd": 129.9
+            },
+            "latestComparableObservation": {
+              "observedAt": "2026-12-19T14:52:58.000Z",
+              "itemPriceUsd": 129.9
+            },
+            "previousComparableObservation": {
+              "observedAt": "2026-12-18T14:45:04.000Z",
+              "itemPriceUsd": 129.9
+            },
+            "historyStart": "2026-10-04T19:12:22.000Z",
+            "historyEnd": "2026-12-19T14:52:58.000Z",
+            "historySpanDays": 75.82,
+            "observedMinimumItemPrice": 129.9,
+            "observedMaximumItemPrice": 129.9,
+            "movement": "FLAT",
+            "changeFromPreviousAmount": 0,
+            "changeFromPreviousPercent": 0,
+            "atObservedLow": true,
+            "newObservedLow": false,
+            "retailerCoverage": 1
           }
         },
         {
