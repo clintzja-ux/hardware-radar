@@ -8188,6 +8188,546 @@
       "createdAt": "2026-12-02T00:00:00.000Z",
       "createdBy": "operator:JRVR",
       "materialFingerprint": "45a0e1d429cdc6610a7a36ed54feb1071f81502b25f01c8347cd3b1b747fd42c"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_650802522481a1f70e81ccb8",
+      "atlasProductId": "ram_g_skill_f4_3200c16d_32gtzr",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820232748",
+      "retailerListingId": "N82E16820232748",
+      "binding": {
+        "manufacturerPartNumber": "F4-3200C16D-32GTZR",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.gskill.com/cn/specification/204/206/1536654621/F4-3200C16D-32GTZR-Specification",
+          "https://www.newegg.com/p/N82E16820232748"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-24T06:06:38.429Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-24T06:06:38.429Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "0df9d91d054e0f27649b9eba9b5bd0087499946a8d3df3176a0448381a130c91"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_5df4007fbec108302fa90d97",
+      "atlasProductId": "ssd_kingston_snv3s_1000g",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820242902",
+      "retailerListingId": "N82E16820242902",
+      "binding": {
+        "manufacturerPartNumber": "SNV3S/1000G",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "https://www.newegg.com/p/N82E16820242902"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-24T06:06:38.429Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-24T06:06:38.429Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "ab0405a31ae8b2af4f8b31f5ff03a8c7333ab94f70d1d495bfefd8b2004ef132"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_91021036e7b3339ba47c518b",
+      "atlasProductId": "ram_g_skill_f4_3200c16d_16gtzr",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820232476",
+      "retailerListingId": "N82E16820232476",
+      "binding": {
+        "manufacturerPartNumber": "F4-3200C16D-16GTZR",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.gskill.com/cn/specification/204/206/1536654268/F4-3200C16D-16GTZR-Specification",
+          "https://www.newegg.com/p/N82E16820232476"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "7cce1287a493aa98e132dc41cb13deda1eed92e8934a47a9bbacdf892a2ca705"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_f2538c67c70d5934b3e79864",
+      "atlasProductId": "ram_g_skill_f4_3200c16q_64gvk",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820232092",
+      "retailerListingId": "N82E16820232092",
+      "binding": {
+        "manufacturerPartNumber": "F4-3200C16Q-64GVK",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.gskill.com/cn/specification/204/218/1536139226/F4-3200C16Q-64GVK-Specification",
+          "https://www.newegg.com/p/N82E16820232092"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "ee3713545af6aae44dd47578021e50a3ffae393848b3332cfdb1e7ea0d9e7238"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_61aa7c4348dba9ef23f37491",
+      "atlasProductId": "ram_g_skill_f4_3600c18d_32gtzr",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820232920",
+      "retailerListingId": "N82E16820232920",
+      "binding": {
+        "manufacturerPartNumber": "F4-3600C18D-32GTZR",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.gskill.com/cn/specification/204/206/1562823993/F4-3600C18D-32GTZR-Specification",
+          "https://www.newegg.com/p/N82E16820232920"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "239306c74fbfff9805b86416b242ef1057edc17f8e85b68f288ddcb3ebca3317"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_0e5ff4914d2ce84aae74ee60",
+      "atlasProductId": "ram_klevv_kd5agua80_60a300h",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820101095",
+      "retailerListingId": "N82E16820101095",
+      "binding": {
+        "manufacturerPartNumber": "KD5AGUA80-60A300H",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.klevv.com/HyAdmin/downGoods.php?file_name=KLEVV_Product+Sheet_MEMORY_BOLT+V_v1_EN.pdf&file_nameRel=KLEVV_Product+Sheet_MEMORY_BOLT+V_v1_EN.pdf",
+          "https://www.newegg.com/p/N82E16820101095"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "c231e3bcb6a5f3aae207580dffe2f1dd801725c7ac730f4749006dc91a05ada5"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_654a94a93aa165744adb3e70",
+      "atlasProductId": "ram_klevv_kd5agua80_60a300v",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820101125",
+      "retailerListingId": "N82E16820101125",
+      "binding": {
+        "manufacturerPartNumber": "KD5AGUA80-60A300V",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.klevv.com/HyAdmin/upload/goodFile/KLEVV_Product%20Sheet_MEMORY_URBANE%20V%20RGB_v5_KR.pdf",
+          "https://www.newegg.com/p/N82E16820101125"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "009bb39260621938da274a0882d95e7072d6f321d5acf63fa1f1f800eb60e2d9"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_5d57e1fac6b86b8dd1c7a68a",
+      "atlasProductId": "ssd_samsung_mz_77e500b_am",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820147792",
+      "retailerListingId": "N82E16820147792",
+      "binding": {
+        "manufacturerPartNumber": "MZ-77E500B/AM",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "https://www.newegg.com/p/N82E16820147792"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "d260353049d97e9688493cc924117ed1c79753f7180b48617b613fed7f0b0f70"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_2ba5740901f404ad671ee8e9",
+      "atlasProductId": "ssd_samsung_mz_77e1t0b_am",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820147793",
+      "retailerListingId": "N82E16820147793",
+      "binding": {
+        "manufacturerPartNumber": "MZ-77E1T0B/AM",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "https://www.newegg.com/p/N82E16820147793"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "def60c58fcb9c756ee16f47b572ae546fe8fc2194b1197ca1e9cdb650b0f505e"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_0f5137a7c2f5ea90fc9898ef",
+      "atlasProductId": "ssd_samsung_mz_v9p2t0b_am",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820147861",
+      "retailerListingId": "N82E16820147861",
+      "binding": {
+        "manufacturerPartNumber": "MZ-V9P2T0B/AM",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.samsung.com/ca/memory-storage/nvme-ssd/990-pro-2tb-nvme-pcie-gen-4-mz-v9p2t0b-am/",
+          "https://www.newegg.com/p/N82E16820147861"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "a3576112ff4a76e9bdc76a869458ca2d453627ca47c7e1c78fa0aa05ecbd98a9"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_efbe007427e48176faf5d70c",
+      "atlasProductId": "ssd_samsung_mz_vap1t0b_am",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820147902",
+      "retailerListingId": "N82E16820147902",
+      "binding": {
+        "manufacturerPartNumber": "MZ-VAP1T0B/AM",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.samsung.com/us/memory-storage/nvme-ssd/9100-pro-nvme-ssd-sku-mz-vap1t0b-am/",
+          "https://www.newegg.com/p/N82E16820147902"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "1c2229d32d0f374b0f309ddd57eca1dc0cfb534cba2a2cfe2919976a0eb5de49"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_fd45e0ec7d70a67efc3b0875",
+      "atlasProductId": "ssd_samsung_mz_vap2t0b_am",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820147903",
+      "retailerListingId": "N82E16820147903",
+      "binding": {
+        "manufacturerPartNumber": "MZ-VAP2T0B/AM",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.samsung.com/us/business/memory-storage/nvme-ssd/9100-pro-nvme-ssd-sku-mz-vap2t0b-am/",
+          "https://www.newegg.com/p/N82E16820147903"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "5bc9e9f812e079412797b28d7889ccf478d73c537053ec0b6639e53938ae09b6"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_ed92e9a9f1c7475ffac63a31",
+      "atlasProductId": "ssd_samsung_mz_vap2t0cw",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820147907",
+      "retailerListingId": "N82E16820147907",
+      "binding": {
+        "manufacturerPartNumber": "MZ-VAP2T0CW",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.samsung.com/au/business/memory-storage/nvme-ssd/9100-pro-2tb-nvme-pcie-gen-5-mz-vap2t0cw/",
+          "https://www.newegg.com/p/N82E16820147907"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "2697b76eb59a07dee49bcac5a0e3f3a14051eb7925f55290defce500da768c64"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_76ab979b0a404b0a8dab170c",
+      "atlasProductId": "ssd_kingston_skc600_2048g",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820242519",
+      "retailerListingId": "N82E16820242519",
+      "binding": {
+        "manufacturerPartNumber": "SKC600/2048G",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.kingston.com/en/ssd/kc600-sata-solid-state-drive?capacity=2048gb&options=upgrade%2Bkit",
+          "https://www.newegg.com/p/N82E16820242519"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "f169ce6f79a35d4ec5c13077b95f85df33249372f2d859355d6279bd82aa64f2"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_a180f1e4bf548c273ef1d1f2",
+      "atlasProductId": "ssd_sandisk_sdsp82100tan_000e0",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820173698",
+      "retailerListingId": "N82E16820173698",
+      "binding": {
+        "manufacturerPartNumber": "SDSP82100TAN-000E0",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "https://www.newegg.com/p/N82E16820173698"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "13bf4b03f3af7b675abe765cb261826885291be4f7e81f365240aca92a586388"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_d48bd349e7e8f91fe5259890",
+      "atlasProductId": "ssd_sandisk_sdsp82200tah_000e0",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820173701",
+      "retailerListingId": "N82E16820173701",
+      "binding": {
+        "manufacturerPartNumber": "SDSP82200TAH-000E0",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "https://www.newegg.com/p/N82E16820173701"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "7529dbbc24c00d586db1c608ef64f9a9d85cfaad9d6a2050c6db78178ab91f86"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_bc4e9b57f5549c044456936d",
+      "atlasProductId": "ssd_sandisk_sdsp51500gan_000e0",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820173720",
+      "retailerListingId": "N82E16820173720",
+      "binding": {
+        "manufacturerPartNumber": "SDSP51500GAN-000E0",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-5100-internal-nvme-ssd",
+          "https://www.newegg.com/p/N82E16820173720"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "5e7fa90b95192f19e83c9bc744a13d6a6d1cf9560668ae58f293d1ae154ab00b"
+    },
+    {
+      "schemaVersion": "1.0",
+      "destinationId": "mer_dest_cc1c683a83383d230e92db82",
+      "atlasProductId": "ssd_wd_blue_wds100t5b0e_00cpe0",
+      "retailerId": "RETAILER-0004",
+      "marketplace": "newegg.com",
+      "destinationType": "PRODUCT_PAGE",
+      "destinationUrl": "https://newegg.com/p/N82E16820173682",
+      "retailerListingId": "N82E16820173682",
+      "binding": {
+        "manufacturerPartNumber": "WDS100T5B0E-00CPE0",
+        "method": "OPERATOR_EXACT_PRODUCT_REVIEW",
+        "scope": "EXACT_STANDALONE_PRODUCT",
+        "evidenceReferences": [
+          "https://documents.sandisk.com/content/dam/asset-library/en_us/assets/public/sandisk/product/internal-drives/wd-blue-sn5100-nvme-ssd/data-sheet-wd-blue-sn5100-nvme-ssd.pdf",
+          "https://www.newegg.com/p/N82E16820173682"
+        ]
+      },
+      "provenance": {
+        "sourceType": "OPERATOR_CURATED_RETAIL_REVIEW"
+      },
+      "reviewedBy": "operator:JRVR",
+      "reviewedAt": "2026-12-28T16:36:41.740Z",
+      "status": "ACTIVE",
+      "supersedesDestinationId": null,
+      "retirementReason": null,
+      "createdAt": "2026-12-28T16:36:41.740Z",
+      "createdBy": "operator:JRVR",
+      "materialFingerprint": "b030d1a75057b2bf8154a8e6b5d09f902d3309adc8982aa3d6bcb72c2175519f"
     }
   ]
 }

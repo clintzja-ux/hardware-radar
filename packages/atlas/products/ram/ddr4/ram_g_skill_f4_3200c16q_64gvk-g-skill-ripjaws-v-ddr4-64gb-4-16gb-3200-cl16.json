@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "atlasProductId": "ram_g_skill_f4_3200c16q_64gvk",
+    "schemaVersion": "1.0",
+    "productType": "ram",
+    "recordRevision": 2,
+    "createdAt": "2026-12-28T16:36:41.740Z",
+    "updatedAt": "2026-12-28T16:45:06.198Z",
+    "createdBy": "proposal:hr-feed-006",
+    "updatedBy": "operator:JRVR",
+    "brand": "G.SKILL",
+    "manufacturer": "G.SKILL",
+    "productFamily": "Ripjaws V",
+    "series": null,
+    "modelName": "Ripjaws V F4-3200C16Q-64GVK",
+    "manufacturerPartNumber": "F4-3200C16Q-64GVK",
+    "alternatePartNumbers": [],
+    "gtin": null,
+    "upc": null,
+    "ean": null,
+    "countryOfOrigin": null,
+    "displayName": "G.SKILL Ripjaws V DDR4 64GB (4×16GB) 3200 CL16",
+    "slug": "g-skill-ripjaws-v-ddr4-64gb-4-16gb-3200-cl16-f4-3200c16q-64gvk"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "manufacturerStatus": "UNKNOWN",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-28T16:45:06.198Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied.",
+    "supersedesRevision": null,
+    "archivalReason": null,
+    "launchDate": null,
+    "discontinuedDate": null,
+    "replacementAtlasProductId": null,
+    "predecessorAtlasProductId": null,
+    "warranty": null
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232092",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/218/1536139226/F4-3200C16Q-64GVK-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Ripjaws V DDR4 64GB (4×16GB) 3200 CL16 F4-3200C16Q-64GVK"
+        }
+      ],
+      "extension.data.classification": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232092",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/218/1536139226/F4-3200C16Q-64GVK-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Ripjaws V DDR4 64GB (4×16GB) 3200 CL16 F4-3200C16Q-64GVK"
+        }
+      ],
+      "extension.data.capacity": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232092",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/218/1536139226/F4-3200C16Q-64GVK-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Ripjaws V DDR4 64GB (4×16GB) 3200 CL16 F4-3200C16Q-64GVK"
+        }
+      ],
+      "extension.data.performance": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232092",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/218/1536139226/F4-3200C16Q-64GVK-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Ripjaws V DDR4 64GB (4×16GB) 3200 CL16 F4-3200C16Q-64GVK"
+        }
+      ],
+      "extension.data.electrical": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232092",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/218/1536139226/F4-3200C16Q-64GVK-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Ripjaws V DDR4 64GB (4×16GB) 3200 CL16 F4-3200C16Q-64GVK"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-28T16:45:06.198Z",
+    "validatorVersion": "atlas-product-validator/1.0.0+sentinel-ram/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ram",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "memoryType": "DDR4",
+        "formFactor": "DIMM",
+        "applicationClass": "DESKTOP",
+        "moduleType": "UDIMM",
+        "buffering": "UNBUFFERED",
+        "eccType": "NONE",
+        "isKit": true,
+        "gamingPositioning": null,
+        "workstationPositioning": false,
+        "serverPositioning": false
+      },
+      "capacity": {
+        "capacityGb": 64,
+        "moduleCount": 4,
+        "capacityPerModuleGb": 16,
+        "rankConfiguration": "UNKNOWN",
+        "chipDensityGb": null,
+        "organization": null
+      },
+      "performance": {
+        "dataRateMtps": 3200,
+        "baseJedecDataRateMtps": null,
+        "speedLabel": "DDR4-3200",
+        "casLatency": 16,
+        "tRcd": 18,
+        "tRp": 18,
+        "tRas": 38,
+        "primaryTimings": "16-18-18-38",
+        "xmpSupport": "PROFILE_INCLUDED",
+        "expoSupport": "NONE",
+        "jedecProfiles": [],
+        "overclockProfiles": [],
+        "testedSpeedMtps": null,
+        "testedLatencyCl": null,
+        "bandwidthGbps": 25.6
+      },
+      "electrical": {
+        "ratedVoltage": 1.35,
+        "baseVoltage": null,
+        "pmicLocation": "UNKNOWN",
+        "powerManagementNotes": null
+      },
+      "physical": {
+        "heatSpreader": true,
+        "heatSpreaderMaterial": null,
+        "heightMm": null,
+        "lengthMm": null,
+        "widthMm": null,
+        "color": null,
+        "rgbLighting": false,
+        "lightingEcosystem": [],
+        "lowProfile": false,
+        "moduleWeightGrams": null,
+        "kitWeightGrams": null
+      },
+      "compatibility": {
+        "platformCompatibility": [],
+        "chipsetCompatibility": [],
+        "cpuGenerationCompatibility": [],
+        "qvlReferences": [],
+        "requiresBiosSupport": null,
+        "compatibilityNotes": null
+      }
+    }
+  }
+}

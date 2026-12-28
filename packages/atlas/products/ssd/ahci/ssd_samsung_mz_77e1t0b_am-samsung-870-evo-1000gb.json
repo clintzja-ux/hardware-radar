@@ -1,0 +1,160 @@
+{
+  "identity": {
+    "atlasProductId": "ssd_samsung_mz_77e1t0b_am",
+    "schemaVersion": "1.0",
+    "productType": "ssd",
+    "recordRevision": 2,
+    "createdAt": "2026-12-28T16:36:41.740Z",
+    "updatedAt": "2026-12-28T16:45:06.509Z",
+    "createdBy": "proposal:hr-feed-006",
+    "updatedBy": "operator:JRVR",
+    "brand": "Samsung",
+    "manufacturer": "Samsung",
+    "modelName": "870 EVO",
+    "manufacturerPartNumber": "MZ-77E1T0B/AM",
+    "displayName": "Samsung 870 EVO 1000GB",
+    "slug": "samsung-870-evo-1000gb-mz-77e1t0b-am"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-28T16:45:06.509Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied."
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820147793",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "Samsung 870 EVO 1000GB MZ-77E1T0B/AM"
+        }
+      ],
+      "extension.data.classification.interface": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820147793",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "Samsung 870 EVO 1000GB MZ-77E1T0B/AM"
+        }
+      ],
+      "extension.data.classification.transport": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820147793",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "Samsung 870 EVO 1000GB MZ-77E1T0B/AM"
+        }
+      ],
+      "extension.data.classification.formFactor": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820147793",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "Samsung 870 EVO 1000GB MZ-77E1T0B/AM"
+        }
+      ],
+      "extension.data.classification.m2LengthMm": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820147793",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "Samsung 870 EVO 1000GB MZ-77E1T0B/AM"
+        }
+      ],
+      "extension.data.capacity.capacityGb": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820147793",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "Samsung 870 EVO 1000GB MZ-77E1T0B/AM"
+        }
+      ],
+      "extension.data.variant.hasHeatsink": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820147793",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://download.semiconductor.samsung.com/resources/data-sheet/Samsung_SSD_870_EVO_Data_Sheet_Rev1.1_230509_10129505074839.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "Samsung 870 EVO 1000GB MZ-77E1T0B/AM"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-28T16:45:06.509Z",
+    "validatorVersion": "atlas-product-validator/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ssd",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "interface": "SATA",
+        "transport": "AHCI",
+        "formFactor": "TWO_POINT_FIVE_INCH",
+        "m2LengthMm": null,
+        "pcie": {
+          "generation": null,
+          "lanes": null
+        }
+      },
+      "capacity": {
+        "capacityGb": 1000
+      },
+      "variant": {
+        "hasHeatsink": false,
+        "condition": "NEW",
+        "standaloneDrive": true
+      },
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    }
+  }
+}

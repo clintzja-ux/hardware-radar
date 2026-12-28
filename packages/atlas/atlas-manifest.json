@@ -2,7 +2,7 @@
   "atlasVersion": "1.0.0",
   "coreSchemaVersion": "1.0",
   "repositoryStatus": "stable",
-  "generatedAt": "2026-12-03T17:01:13.184Z",
+  "generatedAt": "2026-12-28T16:45:07.050Z",
   "products": [
     {
       "atlasProductId": "ram_adata_ad4s26668g19_sgn",
@@ -270,14 +270,29 @@
       "path": "products/ram/sodimm/HR-RAM-SODIMM-000177-g-skill-f4-2666c19s-32grs.json"
     },
     {
+      "atlasProductId": "ram_g_skill_f4_3200c16d_16gtzr",
+      "productType": "ram",
+      "path": "products/ram/ddr4/ram_g_skill_f4_3200c16d_16gtzr-g-skill-trident-z-rgb-ddr4-16gb-2-8gb-3200-cl16.json"
+    },
+    {
       "atlasProductId": "ram_g_skill_f4_3200c16d_16gvkb",
       "productType": "ram",
       "path": "products/ram/ddr4/HR-RAM-DDR4-000174-g-skill-f4-3200c16d-16gvkb.json"
     },
     {
+      "atlasProductId": "ram_g_skill_f4_3200c16d_32gtzr",
+      "productType": "ram",
+      "path": "products/ram/ddr4/ram_g_skill_f4_3200c16d_32gtzr-g-skill-trident-z-rgb-ddr4-32gb-2-16gb-3200-cl16.json"
+    },
+    {
       "atlasProductId": "ram_g_skill_f4_3200c16d_32gvk",
       "productType": "ram",
       "path": "products/ram/ddr4/HR-RAM-DDR4-000011-g-skill-ripjaws-v-f4-3200c16d-32gvk.json"
+    },
+    {
+      "atlasProductId": "ram_g_skill_f4_3200c16q_64gvk",
+      "productType": "ram",
+      "path": "products/ram/ddr4/ram_g_skill_f4_3200c16q_64gvk-g-skill-ripjaws-v-ddr4-64gb-4-16gb-3200-cl16.json"
     },
     {
       "atlasProductId": "ram_g_skill_f4_3200c16s_16gvk",
@@ -298,6 +313,11 @@
       "atlasProductId": "ram_g_skill_f4_3600c18d_16gvk",
       "productType": "ram",
       "path": "products/ram/ddr4/HR-RAM-DDR4-000175-g-skill-f4-3600c18d-16gvk.json"
+    },
+    {
+      "atlasProductId": "ram_g_skill_f4_3600c18d_32gtzr",
+      "productType": "ram",
+      "path": "products/ram/ddr4/ram_g_skill_f4_3600c18d_32gtzr-g-skill-trident-z-rgb-ddr4-32gb-2-16gb-3600-cl18.json"
     },
     {
       "atlasProductId": "ram_g_skill_f4_3600c18d_32gvk",
@@ -593,6 +613,16 @@
       "atlasProductId": "ram_klevv_kd5agu880_64b300k",
       "productType": "ram",
       "path": "products/ram/ddr5/HR-RAM-DDR5-000162-klevv-kd5agu880-64b300k.json"
+    },
+    {
+      "atlasProductId": "ram_klevv_kd5agua80_60a300h",
+      "productType": "ram",
+      "path": "products/ram/ddr5/ram_klevv_kd5agua80_60a300h-klevv-bolt-v-ddr5-32gb-2-16gb-6000-cl30.json"
+    },
+    {
+      "atlasProductId": "ram_klevv_kd5agua80_60a300v",
+      "productType": "ram",
+      "path": "products/ram/ddr5/ram_klevv_kd5agua80_60a300v-klevv-urbane-v-rgb-ddr5-32gb-2-16gb-6000-cl30.json"
     },
     {
       "atlasProductId": "ram_klevv_kd5agua80_64b300h",
@@ -1025,6 +1055,16 @@
       "path": "products/ssd/nvme/ssd_crucial_ct2000p310ssd8-crucial-p310-2280-2000gb.json"
     },
     {
+      "atlasProductId": "ssd_kingston_skc600_2048g",
+      "productType": "ssd",
+      "path": "products/ssd/ahci/ssd_kingston_skc600_2048g-kingston-kc600-2048gb.json"
+    },
+    {
+      "atlasProductId": "ssd_kingston_snv3s_1000g",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_kingston_snv3s_1000g-kingston-nv3-1tb.json"
+    },
+    {
       "atlasProductId": "ssd_kingston_snv3s_2000g",
       "productType": "ssd",
       "path": "products/ssd/nvme/ssd_kingston_snv3s_2000g-kingston-nv3-2000gb.json"
@@ -1045,9 +1085,19 @@
       "path": "products/ssd/nvme/ssd_patriot_p400lp2kgm28h-patriot-p400-lite-2000gb.json"
     },
     {
+      "atlasProductId": "ssd_samsung_mz_77e1t0b_am",
+      "productType": "ssd",
+      "path": "products/ssd/ahci/ssd_samsung_mz_77e1t0b_am-samsung-870-evo-1000gb.json"
+    },
+    {
       "atlasProductId": "ssd_samsung_mz_77e2t0b_am",
       "productType": "ssd",
       "path": "products/ssd/ahci/ssd_samsung_mz_77e2t0b_am-samsung-870-evo-2000gb.json"
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_77e500b_am",
+      "productType": "ssd",
+      "path": "products/ssd/ahci/ssd_samsung_mz_77e500b_am-samsung-870-evo-500gb.json"
     },
     {
       "atlasProductId": "ssd_samsung_mz_v9p1t0b_am",
@@ -1055,14 +1105,49 @@
       "path": "products/ssd/nvme/ssd_samsung_mz_v9p1t0b_am-samsung-990-pro-1000gb.json"
     },
     {
+      "atlasProductId": "ssd_samsung_mz_v9p2t0b_am",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_samsung_mz_v9p2t0b_am-samsung-990-pro-2000gb.json"
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_vap1t0b_am",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_samsung_mz_vap1t0b_am-samsung-9100-pro-1000gb.json"
+    },
+    {
       "atlasProductId": "ssd_samsung_mz_vap1t0cw",
       "productType": "ssd",
       "path": "products/ssd/nvme/ssd_samsung_mz_vap1t0cw-samsung-9100-pro-with-heatsink-1000gb.json"
     },
     {
+      "atlasProductId": "ssd_samsung_mz_vap2t0b_am",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_samsung_mz_vap2t0b_am-samsung-9100-pro-2000gb.json"
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_vap2t0cw",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_samsung_mz_vap2t0cw-samsung-9100-pro-with-heatsink-2000gb.json"
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdsp51500gan_000e0",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_sandisk_sdsp51500gan_000e0-sandisk-optimus-5100-500gb.json"
+    },
+    {
       "atlasProductId": "ssd_sandisk_sdsp81100tan_000e0",
       "productType": "ssd",
       "path": "products/ssd/nvme/ssd_sandisk_sdsp81100tan_000e0-sandisk-optimus-gx-pro-850x-1000gb.json"
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdsp82100tan_000e0",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_sandisk_sdsp82100tan_000e0-sandisk-optimus-gx-pro-8100-1000gb.json"
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdsp82200tah_000e0",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_sandisk_sdsp82200tah_000e0-sandisk-optimus-gx-pro-8100-with-heatsink-2000gb.json"
     },
     {
       "atlasProductId": "ssd_sandisk_sdssdh3_500g_g26",
@@ -1085,13 +1170,18 @@
       "path": "products/ssd/nvme/ssd_wd_blue_wds100t4b0e_00cnz0-wd-blue-sn5000-1000gb.json"
     },
     {
+      "atlasProductId": "ssd_wd_blue_wds100t5b0e_00cpe0",
+      "productType": "ssd",
+      "path": "products/ssd/nvme/ssd_wd_blue_wds100t5b0e_00cpe0-wd-blue-sn5100-1000gb.json"
+    },
+    {
       "atlasProductId": "ssd_wd_blue_wds500g2b0a",
       "productType": "ssd",
       "path": "products/ssd/ahci/ssd_wd_blue_wds500g2b0a-wd-blue-wd-blue-3d-nand-sata-ssd-500gb.json"
     }
   ],
   "counts": {
-    "products": 217,
+    "products": 235,
     "brands": 17,
     "categories": 2,
     "retailers": 4

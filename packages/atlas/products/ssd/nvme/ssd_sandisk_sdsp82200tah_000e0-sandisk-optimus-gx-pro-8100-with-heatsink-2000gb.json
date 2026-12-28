@@ -1,0 +1,160 @@
+{
+  "identity": {
+    "atlasProductId": "ssd_sandisk_sdsp82200tah_000e0",
+    "schemaVersion": "1.0",
+    "productType": "ssd",
+    "recordRevision": 2,
+    "createdAt": "2026-12-28T16:36:41.740Z",
+    "updatedAt": "2026-12-28T16:45:06.927Z",
+    "createdBy": "proposal:hr-feed-006",
+    "updatedBy": "operator:JRVR",
+    "brand": "SanDisk",
+    "manufacturer": "SanDisk",
+    "modelName": "Optimus GX PRO 8100 with Heatsink",
+    "manufacturerPartNumber": "SDSP82200TAH-000E0",
+    "displayName": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB",
+    "slug": "sandisk-optimus-gx-pro-8100-with-heatsink-2000gb-sdsp82200tah-000e0"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-28T16:45:06.927Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied."
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820173701",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB SDSP82200TAH-000E0"
+        }
+      ],
+      "extension.data.classification.interface": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820173701",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB SDSP82200TAH-000E0"
+        }
+      ],
+      "extension.data.classification.transport": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820173701",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB SDSP82200TAH-000E0"
+        }
+      ],
+      "extension.data.classification.formFactor": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820173701",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB SDSP82200TAH-000E0"
+        }
+      ],
+      "extension.data.classification.m2LengthMm": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820173701",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB SDSP82200TAH-000E0"
+        }
+      ],
+      "extension.data.capacity.capacityGb": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820173701",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB SDSP82200TAH-000E0"
+        }
+      ],
+      "extension.data.variant.hasHeatsink": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820173701",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.sandisk.com/products/ssd/internal-ssd/sandisk-optimus-gx-pro-8100-internal-nvme-ssd",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "SanDisk Optimus GX PRO 8100 with Heatsink 2000GB SDSP82200TAH-000E0"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-28T16:45:06.927Z",
+    "validatorVersion": "atlas-product-validator/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ssd",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "interface": "PCIE",
+        "transport": "NVME",
+        "formFactor": "M2",
+        "m2LengthMm": 2280,
+        "pcie": {
+          "generation": 5,
+          "lanes": 4
+        }
+      },
+      "capacity": {
+        "capacityGb": 2000
+      },
+      "variant": {
+        "hasHeatsink": true,
+        "condition": "NEW",
+        "standaloneDrive": true
+      },
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": null,
+        "widthMm": null,
+        "heightMm": null
+      }
+    }
+  }
+}

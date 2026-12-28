@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "atlasProductId": "ram_g_skill_f4_3600c18d_32gtzr",
+    "schemaVersion": "1.0",
+    "productType": "ram",
+    "recordRevision": 2,
+    "createdAt": "2026-12-28T16:36:41.740Z",
+    "updatedAt": "2026-12-28T16:45:06.261Z",
+    "createdBy": "proposal:hr-feed-006",
+    "updatedBy": "operator:JRVR",
+    "brand": "G.SKILL",
+    "manufacturer": "G.SKILL",
+    "productFamily": "Trident Z RGB",
+    "series": null,
+    "modelName": "Trident Z RGB F4-3600C18D-32GTZR",
+    "manufacturerPartNumber": "F4-3600C18D-32GTZR",
+    "alternatePartNumbers": [],
+    "gtin": null,
+    "upc": null,
+    "ean": null,
+    "countryOfOrigin": null,
+    "displayName": "G.SKILL Trident Z RGB DDR4 32GB (2×16GB) 3600 CL18",
+    "slug": "g-skill-trident-z-rgb-ddr4-32gb-2-16gb-3600-cl18-f4-3600c18d-32gtzr"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "manufacturerStatus": "UNKNOWN",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-28T16:45:06.261Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied.",
+    "supersedesRevision": null,
+    "archivalReason": null,
+    "launchDate": null,
+    "discontinuedDate": null,
+    "replacementAtlasProductId": null,
+    "predecessorAtlasProductId": null,
+    "warranty": null
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232920",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/206/1562823993/F4-3600C18D-32GTZR-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Trident Z RGB DDR4 32GB (2×16GB) 3600 CL18 F4-3600C18D-32GTZR"
+        }
+      ],
+      "extension.data.classification": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232920",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/206/1562823993/F4-3600C18D-32GTZR-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Trident Z RGB DDR4 32GB (2×16GB) 3600 CL18 F4-3600C18D-32GTZR"
+        }
+      ],
+      "extension.data.capacity": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232920",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/206/1562823993/F4-3600C18D-32GTZR-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Trident Z RGB DDR4 32GB (2×16GB) 3600 CL18 F4-3600C18D-32GTZR"
+        }
+      ],
+      "extension.data.performance": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232920",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/206/1562823993/F4-3600C18D-32GTZR-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Trident Z RGB DDR4 32GB (2×16GB) 3600 CL18 F4-3600C18D-32GTZR"
+        }
+      ],
+      "extension.data.electrical": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820232920",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.gskill.com/cn/specification/204/206/1562823993/F4-3600C18D-32GTZR-Specification",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "G.SKILL Trident Z RGB DDR4 32GB (2×16GB) 3600 CL18 F4-3600C18D-32GTZR"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-28T16:45:06.261Z",
+    "validatorVersion": "atlas-product-validator/1.0.0+sentinel-ram/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ram",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "memoryType": "DDR4",
+        "formFactor": "DIMM",
+        "applicationClass": "DESKTOP",
+        "moduleType": "UDIMM",
+        "buffering": "UNBUFFERED",
+        "eccType": "NONE",
+        "isKit": true,
+        "gamingPositioning": null,
+        "workstationPositioning": false,
+        "serverPositioning": false
+      },
+      "capacity": {
+        "capacityGb": 32,
+        "moduleCount": 2,
+        "capacityPerModuleGb": 16,
+        "rankConfiguration": "UNKNOWN",
+        "chipDensityGb": null,
+        "organization": null
+      },
+      "performance": {
+        "dataRateMtps": 3600,
+        "baseJedecDataRateMtps": null,
+        "speedLabel": "DDR4-3600",
+        "casLatency": 18,
+        "tRcd": 22,
+        "tRp": 22,
+        "tRas": 42,
+        "primaryTimings": "18-22-22-42",
+        "xmpSupport": "PROFILE_INCLUDED",
+        "expoSupport": "NONE",
+        "jedecProfiles": [],
+        "overclockProfiles": [],
+        "testedSpeedMtps": null,
+        "testedLatencyCl": null,
+        "bandwidthGbps": 28.8
+      },
+      "electrical": {
+        "ratedVoltage": 1.35,
+        "baseVoltage": null,
+        "pmicLocation": "UNKNOWN",
+        "powerManagementNotes": null
+      },
+      "physical": {
+        "heatSpreader": true,
+        "heatSpreaderMaterial": null,
+        "heightMm": null,
+        "lengthMm": null,
+        "widthMm": null,
+        "color": null,
+        "rgbLighting": true,
+        "lightingEcosystem": [],
+        "lowProfile": false,
+        "moduleWeightGrams": null,
+        "kitWeightGrams": null
+      },
+      "compatibility": {
+        "platformCompatibility": [],
+        "chipsetCompatibility": [],
+        "cpuGenerationCompatibility": [],
+        "qvlReferences": [],
+        "requiresBiosSupport": null,
+        "compatibilityNotes": null
+      }
+    }
+  }
+}
