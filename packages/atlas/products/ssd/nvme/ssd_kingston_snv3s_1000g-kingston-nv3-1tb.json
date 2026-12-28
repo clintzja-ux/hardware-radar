@@ -1,0 +1,167 @@
+{
+  "identity": {
+    "atlasProductId": "ssd_kingston_snv3s_1000g",
+    "schemaVersion": "1.0",
+    "productType": "ssd",
+    "recordRevision": 2,
+    "createdAt": "2026-12-24T06:06:38.429Z",
+    "updatedAt": "2026-12-28T16:29:37.170Z",
+    "createdBy": "operator:JRVR",
+    "updatedBy": "operator:JRVR",
+    "brand": "Kingston",
+    "manufacturer": "Kingston",
+    "modelName": "NV3",
+    "manufacturerPartNumber": "SNV3S/1000G",
+    "displayName": "Kingston NV3 1TB",
+    "slug": "kingston-nv3-1000gb"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-28T16:29:37.170Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied."
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-005-N82E16820242902",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "publisher": "Kingston",
+          "retrievedAt": "2026-12-24T06:06:38.429Z",
+          "verifiedBy": "HR-FEED-003/004 manufacturer evidence review",
+          "verificationStatus": "VERIFIED",
+          "notes": "Kingston specifies 22 × 80 × 2.3 mm. Atlas optional integer heightMm remains null."
+        }
+      ],
+      "extension.data.classification.interface": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-005-N82E16820242902",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "publisher": "Kingston",
+          "retrievedAt": "2026-12-24T06:06:38.429Z",
+          "verifiedBy": "HR-FEED-003/004 manufacturer evidence review",
+          "verificationStatus": "VERIFIED",
+          "notes": "Kingston specifies 22 × 80 × 2.3 mm. Atlas optional integer heightMm remains null."
+        }
+      ],
+      "extension.data.classification.transport": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-005-N82E16820242902",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "publisher": "Kingston",
+          "retrievedAt": "2026-12-24T06:06:38.429Z",
+          "verifiedBy": "HR-FEED-003/004 manufacturer evidence review",
+          "verificationStatus": "VERIFIED",
+          "notes": "Kingston specifies 22 × 80 × 2.3 mm. Atlas optional integer heightMm remains null."
+        }
+      ],
+      "extension.data.classification.formFactor": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-005-N82E16820242902",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "publisher": "Kingston",
+          "retrievedAt": "2026-12-24T06:06:38.429Z",
+          "verifiedBy": "HR-FEED-003/004 manufacturer evidence review",
+          "verificationStatus": "VERIFIED",
+          "notes": "Kingston specifies 22 × 80 × 2.3 mm. Atlas optional integer heightMm remains null."
+        }
+      ],
+      "extension.data.classification.m2LengthMm": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-005-N82E16820242902",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "publisher": "Kingston",
+          "retrievedAt": "2026-12-24T06:06:38.429Z",
+          "verifiedBy": "HR-FEED-003/004 manufacturer evidence review",
+          "verificationStatus": "VERIFIED",
+          "notes": "Kingston specifies 22 × 80 × 2.3 mm. Atlas optional integer heightMm remains null."
+        }
+      ],
+      "extension.data.capacity.capacityGb": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-005-N82E16820242902",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "publisher": "Kingston",
+          "retrievedAt": "2026-12-24T06:06:38.429Z",
+          "verifiedBy": "HR-FEED-003/004 manufacturer evidence review",
+          "verificationStatus": "VERIFIED",
+          "notes": "Kingston specifies 22 × 80 × 2.3 mm. Atlas optional integer heightMm remains null."
+        }
+      ],
+      "extension.data.variant.hasHeatsink": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-005-N82E16820242902",
+          "sourceType": "MANUFACTURER_PRODUCT_PAGE",
+          "sourceLocator": "https://www.kingston.com/en/ssd/nv3-nvme-pcie-ssd?partnum=snv3s%2F1000g",
+          "publisher": "Kingston",
+          "retrievedAt": "2026-12-24T06:06:38.429Z",
+          "verifiedBy": "HR-FEED-003/004 manufacturer evidence review",
+          "verificationStatus": "VERIFIED",
+          "notes": "Kingston specifies 22 × 80 × 2.3 mm. Atlas optional integer heightMm remains null."
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-28T16:29:37.170Z",
+    "validatorVersion": "atlas-product-validator/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ssd",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "interface": "PCIE",
+        "transport": "NVME",
+        "formFactor": "M2",
+        "m2LengthMm": 2280,
+        "pcie": {
+          "generation": 4,
+          "lanes": 4
+        }
+      },
+      "capacity": {
+        "capacityGb": 1000
+      },
+      "variant": {
+        "hasHeatsink": false,
+        "condition": "NEW",
+        "standaloneDrive": true
+      },
+      "performance": {
+        "sequentialReadMBps": null,
+        "sequentialWriteMBps": null,
+        "randomReadIops": null,
+        "randomWriteIops": null,
+        "enduranceTbw": null
+      },
+      "technology": {
+        "nvmeVersion": null,
+        "nandType": "UNKNOWN",
+        "dramCache": "UNKNOWN",
+        "controller": null,
+        "hardwareEncryption": null
+      },
+      "warranty": {
+        "years": null
+      },
+      "physical": {
+        "lengthMm": 80,
+        "widthMm": 22,
+        "heightMm": null
+      }
+    }
+  }
+}

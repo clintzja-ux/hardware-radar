@@ -1,0 +1,177 @@
+{
+  "identity": {
+    "atlasProductId": "ram_klevv_kd5agua80_60a300v",
+    "schemaVersion": "1.0",
+    "productType": "ram",
+    "recordRevision": 2,
+    "createdAt": "2026-12-28T16:36:41.740Z",
+    "updatedAt": "2026-12-28T16:45:06.389Z",
+    "createdBy": "proposal:hr-feed-006",
+    "updatedBy": "operator:JRVR",
+    "brand": "KLEVV",
+    "manufacturer": "KLEVV",
+    "productFamily": "URBANE V RGB",
+    "series": null,
+    "modelName": "URBANE V RGB KD5AGUA80-60A300V",
+    "manufacturerPartNumber": "KD5AGUA80-60A300V",
+    "alternatePartNumbers": [],
+    "gtin": null,
+    "upc": null,
+    "ean": null,
+    "countryOfOrigin": null,
+    "displayName": "KLEVV URBANE V RGB DDR5 32GB (2×16GB) 6000 CL30",
+    "slug": "klevv-urbane-v-rgb-ddr5-32gb-2-16gb-6000-cl30-kd5agua80-60a300v"
+  },
+  "governance": {
+    "publicationStatus": "READY",
+    "lifecycleStatus": "ACTIVE",
+    "manufacturerStatus": "CURRENT",
+    "engineeringValidationStatus": "PASS",
+    "humanReviewRequired": false,
+    "reviewedBy": "operator:JRVR",
+    "reviewedAt": "2026-12-28T16:45:06.389Z",
+    "changeReason": "Governed Forge operator DRAFT activation; no Mercury, destination, publication, recommendation, or release authority implied.",
+    "supersedesRevision": null,
+    "archivalReason": null,
+    "launchDate": null,
+    "discontinuedDate": null,
+    "replacementAtlasProductId": null,
+    "predecessorAtlasProductId": null,
+    "warranty": null
+  },
+  "provenance": {
+    "fieldSources": {
+      "identity.manufacturerPartNumber": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820101125",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://www.klevv.com/HyAdmin/upload/goodFile/KLEVV_Product%20Sheet_MEMORY_URBANE%20V%20RGB_v5_KR.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "KLEVV URBANE V RGB DDR5 32GB (2×16GB) 6000 CL30 KD5AGUA80-60A300V"
+        }
+      ],
+      "identity.productFamily": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820101125",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://www.klevv.com/HyAdmin/upload/goodFile/KLEVV_Product%20Sheet_MEMORY_URBANE%20V%20RGB_v5_KR.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "KLEVV URBANE V RGB DDR5 32GB (2×16GB) 6000 CL30 KD5AGUA80-60A300V"
+        }
+      ],
+      "extension.data.classification": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820101125",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://www.klevv.com/HyAdmin/upload/goodFile/KLEVV_Product%20Sheet_MEMORY_URBANE%20V%20RGB_v5_KR.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "KLEVV URBANE V RGB DDR5 32GB (2×16GB) 6000 CL30 KD5AGUA80-60A300V"
+        }
+      ],
+      "extension.data.capacity": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820101125",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://www.klevv.com/HyAdmin/upload/goodFile/KLEVV_Product%20Sheet_MEMORY_URBANE%20V%20RGB_v5_KR.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "KLEVV URBANE V RGB DDR5 32GB (2×16GB) 6000 CL30 KD5AGUA80-60A300V"
+        }
+      ],
+      "extension.data.performance": [
+        {
+          "sourceId": "SRC-MFG-HR-FEED-006-N82E16820101125",
+          "sourceType": "MANUFACTURER_DATASHEET",
+          "sourceLocator": "https://www.klevv.com/HyAdmin/upload/goodFile/KLEVV_Product%20Sheet_MEMORY_URBANE%20V%20RGB_v5_KR.pdf",
+          "retrievedAt": "2026-12-28T16:36:41.740Z",
+          "verifiedBy": "proposal:hr-feed-006",
+          "verificationStatus": "VERIFIED",
+          "notes": "KLEVV URBANE V RGB DDR5 32GB (2×16GB) 6000 CL30 KD5AGUA80-60A300V"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "errors": [],
+    "warnings": [],
+    "validatedAt": "2026-12-28T16:45:06.389Z",
+    "validatorVersion": "atlas-product-validator/1.0.0+sentinel-ram/1.0.0"
+  },
+  "extension": {
+    "extensionType": "ram",
+    "schemaVersion": "1.0",
+    "data": {
+      "classification": {
+        "memoryType": "DDR5",
+        "formFactor": "DIMM",
+        "applicationClass": "DESKTOP",
+        "moduleType": "UDIMM",
+        "buffering": "UNBUFFERED",
+        "eccType": "ON_DIE_ONLY",
+        "isKit": true,
+        "gamingPositioning": true,
+        "workstationPositioning": false,
+        "serverPositioning": false
+      },
+      "capacity": {
+        "capacityGb": 32,
+        "moduleCount": 2,
+        "capacityPerModuleGb": 16,
+        "rankConfiguration": "UNKNOWN",
+        "chipDensityGb": null,
+        "organization": null
+      },
+      "performance": {
+        "dataRateMtps": 6000,
+        "baseJedecDataRateMtps": null,
+        "speedLabel": "DDR5-6000",
+        "casLatency": 30,
+        "tRcd": 36,
+        "tRp": 36,
+        "tRas": 76,
+        "primaryTimings": "30-36-36-76",
+        "xmpSupport": "SUPPORTED",
+        "expoSupport": "SUPPORTED",
+        "jedecProfiles": [],
+        "overclockProfiles": [],
+        "testedSpeedMtps": 6000,
+        "testedLatencyCl": 30,
+        "bandwidthGbps": 48
+      },
+      "electrical": {
+        "ratedVoltage": null,
+        "baseVoltage": 1.1,
+        "pmicLocation": "ON_MODULE",
+        "powerManagementNotes": null
+      },
+      "physical": {
+        "heatSpreader": true,
+        "heatSpreaderMaterial": null,
+        "heightMm": null,
+        "lengthMm": null,
+        "widthMm": null,
+        "color": null,
+        "rgbLighting": true,
+        "lightingEcosystem": [],
+        "lowProfile": null,
+        "moduleWeightGrams": null,
+        "kitWeightGrams": null
+      },
+      "compatibility": {
+        "platformCompatibility": [],
+        "chipsetCompatibility": [],
+        "cpuGenerationCompatibility": [],
+        "qvlReferences": [],
+        "requiresBiosSupport": null,
+        "compatibilityNotes": null
+      }
+    }
+  }
+}
