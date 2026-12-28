@@ -1,36 +1,36 @@
 {
   "schemaVersion": "1.0",
   "policyVersion": "CERTIFIED-STATIC-PUBLICATION-RELEASE-CONTROL-P1-1.0",
-  "releaseId": "pubrel_f23891f4f8049ff88e5fecb6",
+  "releaseId": "pubrel_64c9c3a81cd02523630a4aca",
   "releaseState": "ON",
   "targetEnvironment": "PRODUCTION",
   "targetSurface": "PUBLIC_RAM_INTELLIGENCE_PORTFOLIO",
   "reason": "governed recurring publication candidate promotion",
-  "createdAt": "2026-12-28T03:37:17.408Z",
+  "createdAt": "2026-12-28T22:20:46.560Z",
   "reviewedBy": "operator:JRVR",
   "artifact": {
-    "artifactId": "mer_ramreleaseart_06ae3707872caca78bd5cc15",
-    "candidateId": "mer_ramreleasecand_06ae3707872caca78bd5cc15",
-    "relativePath": "artifacts/mer_ramreleasecand_06ae3707872caca78bd5cc15.json",
+    "artifactId": "mer_ramreleaseart_7311c0dfc08d58657afec6f4",
+    "candidateId": "mer_ramreleasecand_7311c0dfc08d58657afec6f4",
+    "relativePath": "artifacts/mer_ramreleasecand_7311c0dfc08d58657afec6f4.json",
     "schemaVersion": "1.1",
     "policyVersion": "RAM-PUBLIC-INTELLIGENCE-RELEASE-P1-1.1",
-    "digestSha256": "870d7563b761ae0ce40aa629f2ee117bcd6a70a5f7e54f7aa010f21ce11cf250",
-    "bindingDigest": "06ae3707872caca78bd5cc15dd3a324de72d0ec20cc293878c186ef157ce8d83",
-    "certificationId": "sent_ramreleasecert_a917a5db54b4340aff8e7120",
-    "evaluatedAt": "2026-12-28T03:32:31.735Z",
-    "expiresAt": "2026-12-28T04:20:48.000Z",
+    "digestSha256": "34edd95bbb2a223764034937c2fed3ced34726ebaa91d5418bf2ec0b408ba7fd",
+    "bindingDigest": "7311c0dfc08d58657afec6f4090ef90339e90365a6765f1d82142f6449fb743d",
+    "certificationId": "sent_ramreleasecert_b8d2bc0bfa7507a3e2d29ed0",
+    "evaluatedAt": "2026-12-28T22:15:53.734Z",
+    "expiresAt": "2026-12-29T08:15:37.000Z",
     "routesDigest": "23586a1544acc43dd31426048dfdefb0ab1261ef12f4c56e4231cd80b594537d"
   },
   "certification": {
     "state": "CERTIFIED",
     "certifiedBy": "operator:JRVR",
-    "certifiedAt": "2026-12-28T03:37:17.408Z",
+    "certifiedAt": "2026-12-28T22:20:46.560Z",
     "authorityType": "RAM_INTELLIGENCE_PORTFOLIO_CERTIFICATION",
-    "authorityReference": "sent_ramreleasecert_a917a5db54b4340aff8e7120",
-    "bindingDigest": "cd3c3426f40d2dd3e33cacc705cfd1ea0cffed5450dfe61a7ca06b88993348d2"
+    "authorityReference": "sent_ramreleasecert_b8d2bc0bfa7507a3e2d29ed0",
+    "bindingDigest": "63eb5872c5791aed47ffd4f56a8fe25768110092b0cae07f3f589850e9a1e352"
   },
   "rollback": {
-    "previousReleaseId": "pubrel_7b6cb9507e40be8e2c38dd99",
+    "previousReleaseId": "pubrel_f23891f4f8049ff88e5fecb6",
     "previousRelease": null
   }
 }
