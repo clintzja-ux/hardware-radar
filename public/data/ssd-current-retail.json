@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.0",
   "policyVersion": "PUBLIC-SSD-CURRENT-RETAIL-001-1.0",
-  "asOf": "2026-12-28T22:15:53.734Z",
+  "asOf": "2026-12-29T23:09:58.310Z",
   "state": "AVAILABLE",
   "disclosure": "Only fresh, qualified Current offers are shown. Historical observations are not Current prices.",
   "products": [
@@ -18,7 +18,87 @@
           "destinationUrl": "https://newegg.com/crucial-1tb-p310-nvme/p/N82E16820156412?Item=9SIA8TKM4N7964",
           "itemPriceUsd": 194.99,
           "currency": "USD",
-          "observedAt": "2026-12-28T16:15:39.000Z",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_kingston_skc600_2048g",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_kingston_skc600_2048g",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_76ab979b0a404b0a8dab170c",
+          "destinationUrl": "https://newegg.com/p/N82E16820242519",
+          "itemPriceUsd": 497.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_kingston_snv3s_1000g",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_kingston_snv3s_1000g",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_5df4007fbec108302fa90d97",
+          "destinationUrl": "https://newegg.com/p/N82E16820242902",
+          "itemPriceUsd": 157.49,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_kingston_snv3s_2000g",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_kingston_snv3s_2000g",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_fe44a105976c2152e80b661e",
+          "destinationUrl": "https://newegg.com/kingston-2tb-snv3s/p/N82E16820242903?Item=9SIA2W0KEH4012",
+          "itemPriceUsd": 279.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_77e1t0b_am",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_samsung_mz_77e1t0b_am",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_2ba5740901f404ad671ee8e9",
+          "destinationUrl": "https://newegg.com/p/N82E16820147793",
+          "itemPriceUsd": 349.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -38,7 +118,27 @@
           "destinationUrl": "https://newegg.com/samsung-2tb-870-evo-series-sata/p/N82E16820147794?Item=9SIA3FAJU56683",
           "itemPriceUsd": 499.99,
           "currency": "USD",
-          "observedAt": "2026-12-28T16:15:39.000Z",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_77e500b_am",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_samsung_mz_77e500b_am",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_5d57e1fac6b86b8dd1c7a68a",
+          "destinationUrl": "https://newegg.com/p/N82E16820147792",
+          "itemPriceUsd": 249.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -58,7 +158,47 @@
           "destinationUrl": "https://newegg.com/samsung-1tb-990-pro-nvme-2-0/p/N82E16820147860?Item=9SIBFJRJB96109",
           "itemPriceUsd": 269.99,
           "currency": "USD",
-          "observedAt": "2026-12-28T16:15:39.000Z",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_v9p2t0b_am",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_samsung_mz_v9p2t0b_am",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_0f5137a7c2f5ea90fc9898ef",
+          "destinationUrl": "https://newegg.com/p/N82E16820147861",
+          "itemPriceUsd": 409.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_vap1t0b_am",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_samsung_mz_vap1t0b_am",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_efbe007427e48176faf5d70c",
+          "destinationUrl": "https://newegg.com/p/N82E16820147902",
+          "itemPriceUsd": 249.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -78,7 +218,67 @@
           "destinationUrl": "https://newegg.com/samsung-1tb-9100-pro-nvme-2-0/p/N82E16820147906?Item=N82E16820147906",
           "itemPriceUsd": 349.99,
           "currency": "USD",
-          "observedAt": "2026-12-28T16:15:39.000Z",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_vap2t0b_am",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_samsung_mz_vap2t0b_am",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_fd45e0ec7d70a67efc3b0875",
+          "destinationUrl": "https://newegg.com/p/N82E16820147903",
+          "itemPriceUsd": 399.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_samsung_mz_vap2t0cw",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_samsung_mz_vap2t0cw",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_ed92e9a9f1c7475ffac63a31",
+          "destinationUrl": "https://newegg.com/p/N82E16820147907",
+          "itemPriceUsd": 709.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdsp51500gan_000e0",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_sandisk_sdsp51500gan_000e0",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_bc4e9b57f5549c044456936d",
+          "destinationUrl": "https://newegg.com/p/N82E16820173720",
+          "itemPriceUsd": 109.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
@@ -98,7 +298,67 @@
           "destinationUrl": "https://newegg.com/sandisk-1tb-nvme-1-4/p/N82E16820173706?Item=9SIBTK0M9U7440",
           "itemPriceUsd": 249.99,
           "currency": "USD",
-          "observedAt": "2026-12-28T16:15:39.000Z",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdsp82100tan_000e0",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_sandisk_sdsp82100tan_000e0",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_a180f1e4bf548c273ef1d1f2",
+          "destinationUrl": "https://newegg.com/p/N82E16820173698",
+          "itemPriceUsd": 229.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_sandisk_sdsp82200tah_000e0",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_sandisk_sdsp82200tah_000e0",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_d48bd349e7e8f91fe5259890",
+          "destinationUrl": "https://newegg.com/p/N82E16820173701",
+          "itemPriceUsd": 499.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
+          "freshness": "PUBLIC_CURRENT",
+          "comparisonEligible": true,
+          "sellerName": null
+        }
+      ]
+    },
+    {
+      "atlasProductId": "ssd_wd_blue_wds100t5b0e_00cpe0",
+      "status": "CURRENT_PRICE_AVAILABLE",
+      "eligibleOfferCount": 1,
+      "offers": [
+        {
+          "atlasProductId": "ssd_wd_blue_wds100t5b0e_00cpe0",
+          "retailerId": "RETAILER-0004",
+          "retailerName": "Newegg",
+          "destinationId": "mer_dest_cc1c683a83383d230e92db82",
+          "destinationUrl": "https://newegg.com/p/N82E16820173682",
+          "itemPriceUsd": 193.99,
+          "currency": "USD",
+          "observedAt": "2026-12-29T17:33:54.000Z",
           "freshness": "PUBLIC_CURRENT",
           "comparisonEligible": true,
           "sellerName": null
