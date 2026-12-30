@@ -1,3 +1,6 @@
+import {FileNeweggRoutineRecurringAuthorityRepository,NeweggRoutineRecurringAuthorityService} from "../operations/NeweggRoutineRecurringAuthority.js";
+import fsp from "node:fs/promises";
+import {syncBuiltinESMExports} from "node:module";
 import assert from "node:assert/strict";
 import {execFileSync} from "node:child_process";
 import crypto from "node:crypto";
@@ -188,5 +191,98 @@ try {
   await assert.rejects(prepare(artifacts),/REGISTER_MISMATCH/);
   assert.deepEqual(await state(),replayState);
   assert.deepEqual(await snapshot(),baseline);
+  // Verify the operational gate independently of source qualification.
+  {
+    const isolated=path.join(root,"archive");
+    const review=createProductionRetainedCommerceHistoryPreparationService({root:isolated,runtimeRoot:process.cwd()});
+    const base=review.outputRoot;
+    await put(path.join(base,"runs.json"),{schemaVersion:"1.0",runs:[]});
+    await put(path.join(isolated,".forge-review/publication/unattended-live-price.json"),{operations:{}});
+    const repository=new FileNeweggRoutineRecurringAuthorityRepository({statePath:path.join(base,"recurring-authority.json")});
+    const authority=new NeweggRoutineRecurringAuthorityService({repository,now:()=>"2026-10-13T13:00:00.000Z"});
+    const {mandate:{mandateId}}=await authority.create({operatorId,validFrom:"2026-10-13T00:00:00.000Z",
+      expiresAt:"2026-11-12T00:00:00.000Z",windowStart:"08:00",windowEnd:"18:00",
+      currentEnabled:true,historyEnabled:true,createdAt:"2026-10-13T00:00:00.000Z"});
+    const operationId="mer_newegglive_"+"d".repeat(24),artifactDigest="b".repeat(64);
+    const sourceObservedAt="2026-10-13T12:00:00.000Z";
+    await authority.authorizeAcquisition({mandateId,operationId});
+    await authority.completeAcquisition({mandateId,operationId,artifactDigest,sourceObservedAt});
+    const {source,localDay}= (await repository.read()).acquisitions[operationId];
+    const pending=overrides=>put(path.join(base,"live-bootstrap.json"),{operations:{[operationId]:{
+      status:"LINEAGE_PROMOTED",mandateId,operationId,source,localDay,artifactDigest,
+      artifact:{digest:artifactDigest},sourceObservedAt,...overrides
+    }}});
+    const reserve=()=>review.withHistoryAdmission(plan,()=>true);
+    await pending({});
+    await assert.rejects(reserve(),/OPERATION_CONFLICT/);
+    await authority.transition({mandateId,action:"REVOKE",operatorId,expectedRevision:1});
+    assert.equal(await reserve(),true);
+    for(const fields of [{mandateId:"unknown"},{status:"INTENT_PREPARED"},{status:"ACQUISITION_REVIEW_REQUIRED"},
+        {artifactDigest:"0".repeat(64)},{recoveryDisposition:{status:"UNKNOWN"}}]){
+      await pending(fields);
+      await assert.rejects(reserve(),/OPERATION_CONFLICT/);
+    }
+    await pending({});
+    const authorityGate=path.join(base,"recurring-authority.json.lock");
+    await mkdir(authorityGate);
+    await assert.rejects(reserve(),/OPERATION_CONFLICT/);
+    await rm(authorityGate,{recursive:true});
+    await put(path.join(isolated,".forge-review/publication/unattended-live-price.json"),{operations:{active:{status:"PUSHED"}}});
+    await assert.rejects(reserve(),/OPERATION_CONFLICT/);
+    await put(path.join(isolated,".forge-review/publication/unattended-live-price.json"),{operations:{}});
+    await put(path.join(base,"runs.json"),{schemaVersion:"1.0",runs:[{status:"RUNNING"}]});
+    await assert.rejects(reserve(),/OPERATION_CONFLICT/);
+  }
+  // Exercise an independent writer after the repository's last preimage check.
+  {
+    const records=Object.values((await read(file)).records);
+    const entries=records.map(record=>({record,idempotencyKey:record.metadata.idempotencyKey}));
+    const scratch=path.join(root,"isolated-history.json");
+    const writer=new FileHistoricalObservationRepository({statePath:scratch});
+    const other=new FileHistoricalObservationRepository({statePath:scratch});
+    const empty={version:"1.0",sequence:0,records:{},idempotency:{}};
+    await put(scratch,empty);
+    const startBytes=await readFile(scratch);
+    const batch=()=>writer.acceptBatch(entries.slice(0,3),{expectedHash:crypto.createHash("sha256").update(startBytes).digest("hex")});
+    const replace=fsp.rename;
+    let interrupted=true,visits=0;
+    try {
+      fsp.rename=async(from,to)=>{
+        if(to===scratch){
+          visits++;
+          if(interrupted)throw new Error("fixture replacement denied");
+          // The ordinary admission must see the lock even in a fresh Node process.
+          const conflict=execFileSync(process.execPath,["--input-type=module","-e",`
+            import {readFileSync} from "node:fs";
+            import {FileHistoricalObservationRepository} from "./packages/mercury/historical-admission/index.js";
+            const {record,idempotencyKey}=JSON.parse(readFileSync(0,"utf8"));
+            const competing=new FileHistoricalObservationRepository({statePath:process.argv[1]});
+            try { console.log((await competing.accept(record,idempotencyKey)).status); }
+            catch(error){ console.log(error.message); }
+          `,scratch],{input:JSON.stringify(entries[3]),encoding:"utf8"});
+          assert.equal(conflict.trim(),"HISTORICAL_OBSERVATION_WRITER_BUSY");
+          await assert.rejects(other.acceptBatch(entries.slice(3)),/WRITER_BUSY/);
+        }
+        return replace(from,to);
+      };
+      syncBuiltinESMExports();
+      await assert.rejects(batch(),/replacement denied/);
+      assert.deepEqual(await readFile(scratch),startBytes);
+      interrupted=false;
+      assert.equal((await batch()).admitted,3);
+      assert.equal(visits,2);
+    } finally {
+      fsp.rename=replace;
+      syncBuiltinESMExports();
+    }
+    assert.equal((await other.accept(entries[3].record,entries[3].idempotencyKey)).status,"ADMITTED");
+    const final=await read(scratch);
+    assert.equal(final.sequence,4);
+    for(const {record,idempotencyKey} of entries){
+      assert.deepEqual(final.records[record.observationId],record);
+      assert.equal(final.idempotency[idempotencyKey],record.observationId);
+    }
+    assert.equal((await batch()).admitted,0);
+  }
   console.log("Reviewed retained FULL execution passed");
 } finally {await rm(root,{recursive:true,force:true});}

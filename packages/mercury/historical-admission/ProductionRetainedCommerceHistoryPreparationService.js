@@ -1,3 +1,4 @@
+import {FileNeweggRoutineRecurringAuthorityRepository} from "../operations/NeweggRoutineRecurringAuthority.js";
 import {FileSingleWriterRunLock,SINGLE_WRITER_LOCK_STATUSES} from "../runtime/FileSingleWriterRunLock.js";
 import {productionNeweggRoutinePaths} from "../operations/ProductionNeweggRoutineOperatorCommand.js";
 import {FileNeweggRoutineRunRepository} from "../operations/ProductionNeweggRoutineFactory.js";
@@ -45,15 +46,36 @@ export class ProductionRetainedCommerceHistoryPreparationService{
     const routine=productionNeweggRoutinePaths(this.root);
     const publication=path.join(this.root,".forge-review/publication/unattended-live-price.json");
     const gates=[routine.runStatePath+".execution.lock",routine.bootstrapStatePath+".lock",
-      publication+".execution.lock"];
+      routine.recurringAuthorityPath+".lock",publication+".execution.lock"];
     const exclusive=async index=>{
       if(index===gates.length){
         const active=await new FileNeweggRoutineRunRepository({statePath:routine.runStatePath}).loadActive();
         const bootstrap=JSON.parse(await readFile(routine.bootstrapStatePath,"utf8")).operations;
+        const unresolved=Object.entries(bootstrap).filter(([,x])=>
+          !["ROUTINE_COMPLETED","ACQUISITION_FAILED"].includes(x.status));
+        const authority=unresolved.length ? await new FileNeweggRoutineRecurringAuthorityRepository({
+          statePath:routine.recurringAuthorityPath
+        }).read() : null;
+        // Revocation prevents recovery, but does not prove a worker finished.
+        const pending=unresolved.some(([id,x])=>{
+          const mandate=authority.mandates[x.mandateId], acquisition=authority.acquisitions[id];
+          if(!mandate || !acquisition || id!==x.operationId || acquisition.acquisitionId!==id ||
+             acquisition.mandateId!==x.mandateId || acquisition.localDay!==x.localDay ||
+             acquisition.source!==x.source) return true;
+          if(x.recoveryDisposition)
+            return x.recoveryDisposition.status!=="DECLINED" || x.recoveryDisposition.operationId!==id ||
+              x.status!=="LINEAGE_PROMOTED" || acquisition.status!=="COMPLETED";
+          if(mandate.status!=="REVOKED") return true;
+          if(x.status==="ACQUISITION_REVIEW_REQUIRED")
+            return acquisition.status!=="REVIEW_REQUIRED" || x.dispositionState!=="COMPLETED" ||
+              x.dispositionClassification!==x.status || x.automaticRetryPermitted!==false;
+          return x.status!=="LINEAGE_PROMOTED" || acquisition.status!=="COMPLETED" ||
+            !x.artifactDigest || x.artifactDigest!==acquisition.artifactDigest ||
+            x.artifact?.digest!==x.artifactDigest || x.sourceObservedAt!==acquisition.sourceObservedAt;
+        });
         const lease=await stat(routine.sftpLeasePath).catch(error=>{if(error.code!=="ENOENT")throw error; return null;});
         const operations=JSON.parse(await readFile(publication,"utf8")).operations;
-        if(active || lease || !operations || Object.values(bootstrap).some(x=>
-           !["ROUTINE_COMPLETED","ACQUISITION_FAILED"].includes(x.status)&&!x.recoveryDisposition) ||
+        if(active || lease || pending || !operations ||
            Object.values(operations).some(op=>!["LIVE_ACCEPTED","FAILED","NO_MEANINGFUL_CHANGE"].includes(op.status)))
           throw new Error("RETAINED_FULL_OPERATION_CONFLICT");
         const rights=this.rightsRegistry.require("RAKUTEN_NEWEGG_PRODUCT_CATALOG");

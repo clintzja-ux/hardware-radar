@@ -1,3 +1,4 @@
+import {FileSingleWriterRunLock,SINGLE_WRITER_LOCK_STATUSES} from "../../runtime/FileSingleWriterRunLock.js";
 import {createHash} from "node:crypto";
 import {mkdir,readFile,rename,unlink,writeFile} from "node:fs/promises";
 import {dirname,resolve} from "node:path";
@@ -8,7 +9,19 @@ const digest=bytes=>createHash("sha256").update(bytes).digest("hex");
 const VERSION="1.0";const initial=()=>({version:VERSION,sequence:0,records:{},idempotency:{}});const clone=value=>structuredClone(value);const frozen=value=>{if(value&&typeof value==="object"&&!Object.isFrozen(value)){Object.freeze(value);for(const child of Object.values(value))frozen(child);}return value;};
 export class FileHistoricalObservationRepository{
   constructor({statePath}={}){if(!statePath)throw new TypeError("statePath is required.");this.statePath=resolve(statePath);this.queue=Promise.resolve();}
-  async _lock(fn){const task=this.queue.then(fn,fn);this.queue=task.catch(()=>{});return task;}
+  async _lock(fn){
+    // The in-process queue alone cannot protect the interval between checking
+    // the preimage and renaming the temporary file against a different writer.
+    const task=this.queue.then(async()=>{
+      const gate=new FileSingleWriterRunLock({lockPath:this.statePath+".lock"});
+      const outcome=await gate.runExclusive(fn);
+      if(outcome.status!==SINGLE_WRITER_LOCK_STATUSES.COMPLETED)
+        throw new Error("HISTORICAL_OBSERVATION_WRITER_BUSY");
+      return frozen(outcome.result);
+    });
+    this.queue=task.catch(()=>{});
+    return task;
+  }
   async _read(){try{const state=JSON.parse(await readFile(this.statePath,"utf8"));if(state?.version!==VERSION||!Number.isInteger(state.sequence)||typeof state.records!=="object"||typeof state.idempotency!=="object")throw new Error("HISTORICAL_OBSERVATION_STATE_INVALID");for(const record of Object.values(state.records)){const report=validateHistoricalObservation(record);if(!report.valid)throw new Error("HISTORICAL_OBSERVATION_STATE_INVALID");}return state;}catch(error){if(error?.code==="ENOENT")return initial();throw error;}}
   async _commit(state,expectedHash){await mkdir(dirname(this.statePath),{recursive:true});const temp=`${this.statePath}.tmp-${process.pid}-${Date.now()}`;await writeFile(temp,serialize(state),"utf8");
     try {
