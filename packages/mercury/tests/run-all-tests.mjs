@@ -223,6 +223,7 @@ const testModules = [
     "./HistoricalObservationAdmission.test.mjs",
     "./RetainedCommerceHistoryPreparation.test.mjs",
     "./ProductionRetainedCommerceHistoryPreparationService.test.mjs",
+    "./RetainedCommerceHistoryReviewedFulls.test.mjs",
     "./HistoricalAdmissionOperatorGovernance.test.mjs",
     "./HistoricalObservationIntelligence.test.mjs",
     "./HistoricalRefreshAccumulation.test.mjs",
