@@ -47,7 +47,10 @@ const draft=structuredClone(products[0]); draft.identity.atlasProductId="ssd_dra
 const unknown=structuredClone(products[1]); unknown.identity.atlasProductId="ssd_unknown"; unknown.identity.slug="ssd-unknown"; unknown.governance.lifecycleStatus="UNKNOWN";
 assert.equal(createSsdCatalogProjection([...products,draft,unknown]).productCount,18);
 const asOf="2026-12-02T18:00:00Z", snapshot={offers:[{atlasProductId:products[0].identity.atlasProductId,retailerId:"RETAILER-0004",destinationId:destinations[0].destinationId,itemPriceEligible:true,comparisonEligible:true,priceUsd:79.99,currency:"USD",observedAt:asOf,sellerName:null}]};
-const current=createPublicSsdCurrentRetailProjection({products,retailers:[{id:"RETAILER-0004",name:"Newegg",status:"active"}],destinations,currentSnapshot:snapshot,asOf});
+const projectCurrent = currentSnapshot => createPublicSsdCurrentRetailProjection({
+  products, retailers: [{ id: "RETAILER-0004", name: "Newegg", status: "active" }], destinations, currentSnapshot, asOf
+});
+const current = projectCurrent(snapshot);
 assert.equal(current.products.length,1); assert.equal(current.products[0].offers[0].itemPriceUsd,79.99);
 const catalogPage=renderSsdCatalogPage({catalog,currentByProduct:new Map(current.products.map(x=>[x.atlasProductId,x]))});
 for (const resource of [
@@ -71,6 +74,50 @@ assert.doesNotMatch(emptyProductPage,/"offers"/); assert.match(emptyProductPage,
 assert.match(emptyProductPage,/<h1>Crucial MX500 2 TB<\/h1>/); assert.match(emptyProductPage,new RegExp(`MPN ${catalog.products[1].manufacturerPartNumber.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}`));
 const pricedProductPage=renderSsdProductPage({product:catalog.products[0],current:current.products[0]});
 assert.ok(pricedProductPage.indexOf("Current price") < pricedProductPage.indexOf("<h2>Storage</h2>")); assert.match(pricedProductPage,/class="price-row"/); assert.match(pricedProductPage,/class="price-button"/); assert.match(pricedProductPage,/\$79\.99/);
+
+// Unit prices use listed GB, including non-round capacities, never the display name.
+const unitCases = [
+  [500, 109.99, "$219.98/TB"],
+  [1000, 157.49, "$157.49/TB"],
+  [2000, 219.99, "$110.00/TB"],
+  [2048, 497.99, "$243.16/TB"]
+];
+const qualified = current.products[0].offers[0];
+const pricedCatalog = {
+  ...catalog,
+  productCount: unitCases.length,
+  products: unitCases.map(([capacityGb], i) => ({ ...catalog.products[i], capacityGb }))
+};
+const byProduct = new Map(pricedCatalog.products.map(({ atlasProductId }, i) =>
+  [atlasProductId, { offers: [{ ...qualified, atlasProductId, itemPriceUsd: unitCases[i][1] }] }]
+));
+const valuePage = renderSsdCatalogPage({ catalog: pricedCatalog, currentByProduct: byProduct });
+const units = html => html.match(/\$\d+\.\d{2}\/TB/g) ?? [];
+const labels = unitCases.map(([, , label]) => label);
+assert.deepEqual(units(valuePage), [...labels, ...labels]); // Discovery, then catalog cards, still ordered by absolute price.
+for (const [i, product] of pricedCatalog.products.entries()) {
+  const detail = renderSsdProductPage({ product, current: byProduct.get(product.atlasProductId) });
+  assert.deepEqual(units(detail), [labels[i]]);
+  const absolutePrice = "$" + unitCases[i][1].toFixed(2);
+  assert.ok(detail.indexOf(absolutePrice) >= 0 && detail.indexOf(absolutePrice) < detail.indexOf(labels[i]));
+}
+const detailWith = (offers, capacityGb = 500) => renderSsdProductPage({
+  product: { ...catalog.products[0], capacityGb }, current: { offers }
+});
+assert.deepEqual(units(detailWith([{ ...qualified, itemPriceUsd: 109.99 }, qualified])), ["$159.98/TB", "$219.98/TB"]);
+for (const capacityGb of [0, -1, NaN, null, "500", 0.5]) assert.doesNotMatch(detailWith([qualified], capacityGb), /\/TB/);
+for (const overrides of [{ freshness: "STALE" }, { comparisonEligible: false }, { currency: "EUR" }, { itemPriceUsd: 0 }]) {
+  assert.doesNotMatch(detailWith([{ ...qualified, ...overrides }]), /\/TB/);
+}
+for (const overrides of [{ observedAt: "2026-11-30T00:00:00Z" }, { itemPriceEligible: false }]) {
+  const projection = projectCurrent({ offers: [{ ...snapshot.offers[0], ...overrides }] });
+  assert.equal(projection.products.length, 0);
+  const unavailable = renderSsdCatalogPage({ catalog, currentByProduct: new Map(projection.products.map(x => [x.atlasProductId, x])) });
+  assert.match(unavailable, /Qualified SSD prices are temporarily unavailable/);
+  assert.doesNotMatch(unavailable, /\/TB/);
+}
+assert.doesNotMatch(emptyProductPage, /\/TB/);
+
 const historyProductPage=renderSsdProductPage({product:catalog.products[0],history:{timestampGroups:[{observedAt:asOf,observations:[{itemPriceUsd:79.99,currency:"USD",observationCount:2}]}]}});
 assert.match(historyProductPage,/Comparable observations<\/dt><dd>2/);
 const chartProductPage=renderSsdProductPage({product:catalog.products[0],history:{timestampGroups:[{observedAt:"2026-12-01T18:00:00Z",observations:[{itemPriceUsd:89.99,currency:"USD",observationCount:1}]},{observedAt:asOf,observations:[{itemPriceUsd:79.99,currency:"USD",observationCount:1}]}]}});
