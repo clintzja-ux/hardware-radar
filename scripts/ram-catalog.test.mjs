@@ -3,6 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRamCatalogProjection, RAM_CATALOG_ORDER } from "../packages/atlas/RamCatalogProjection.js";
+import { generateSitemap } from "./editorial-publishing.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const publicationWorkspaceRoot = path.resolve(process.env.HARDWARE_RADAR_PUBLICATION_WORKSPACE_ROOT || root);
@@ -171,7 +172,14 @@ assert.match(styles, /@media\(max-width:600px\)[^}]*\.catalog-breadcrumbs/s);
 assert.match(styles, /\.ram-catalog-filter-grid,.ram-catalog-grid\{grid-template-columns:1fr\}/);
 assert.match(styles, /\.ram-catalog-card__retailer\{min-height:44px/);
 assert.match(styles, /@media\(max-width:600px\)[^\n]*\.ram-catalog-card__retailer\{width:100%\}/);
-assert.match(sitemap, /<loc>https:\/\/cheapestram\.com\/ram\/<\/loc>[\s\S]*?<lastmod>2026-09-02<\/lastmod>/);
+assert.ok(html.includes('<meta name="description" content="Browse and compare RAM by brand, DDR generation, capacity, form factor and speed. Check compatibility and explore tracked prices and price history.">'));
+const staticRoutes = JSON.parse(await read("content/site-routes.json"));
+const staticSitemap = generateSitemap({ staticRoutes, articles: [] });
+for (const route of ["/ram/", "/ddr4"]) {
+    const loc = `<loc>https://cheapestram.com${route}</loc>`;
+    assert.equal(sitemap.split(loc).length - 1, 1, `Expected one public URL for ${route}`);
+    assert.ok(staticSitemap.includes(`${loc}\n    <lastmod>2026-12-29</lastmod>`), `Expected the reviewed catalog expansion date for ${route}`);
+}
 assert.equal((header.match(/<a href=/g) ?? []).length, 6, "Primary navigation must expose the established RAM links plus SSD catalog discovery.");
 assert.match(header, /ram\/">RAM Catalog/);
 assert.match(header, /ssd\/">SSD Catalog/);
