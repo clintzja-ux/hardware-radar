@@ -1,36 +1,36 @@
 {
   "schemaVersion": "1.0",
   "policyVersion": "CERTIFIED-STATIC-PUBLICATION-RELEASE-CONTROL-P1-1.0",
-  "releaseId": "pubrel_df5107055908429595e1300f",
+  "releaseId": "pubrel_89e012d17ed2cfb16cae8619",
   "releaseState": "ON",
   "targetEnvironment": "PRODUCTION",
   "targetSurface": "PUBLIC_RAM_INTELLIGENCE_PORTFOLIO",
   "reason": "governed recurring publication candidate promotion",
-  "createdAt": "2026-12-31T22:12:44.661Z",
+  "createdAt": "2027-01-01T23:32:59.547Z",
   "reviewedBy": "operator:JRVR",
   "artifact": {
-    "artifactId": "mer_ramreleaseart_b26fa5db94ac8e3710bb5bfe",
-    "candidateId": "mer_ramreleasecand_b26fa5db94ac8e3710bb5bfe",
-    "relativePath": "artifacts/mer_ramreleasecand_b26fa5db94ac8e3710bb5bfe.json",
+    "artifactId": "mer_ramreleaseart_d37eb82b8996eef3dd6cf2d8",
+    "candidateId": "mer_ramreleasecand_d37eb82b8996eef3dd6cf2d8",
+    "relativePath": "artifacts/mer_ramreleasecand_d37eb82b8996eef3dd6cf2d8.json",
     "schemaVersion": "1.1",
     "policyVersion": "RAM-PUBLIC-INTELLIGENCE-RELEASE-P1-1.1",
-    "digestSha256": "d1e761397a11d6c3567b492a8d2d3c511141e384ca9bf742ae11665b45cdbbf2",
-    "bindingDigest": "b26fa5db94ac8e3710bb5bfea7f68bb7e6a8424d1d0c44e9465219f0c05db878",
-    "certificationId": "sent_ramreleasecert_593d03eba51f0a298425962b",
-    "evaluatedAt": "2026-12-31T22:07:22.852Z",
+    "digestSha256": "78c3b9097f0c716ca2d77380886f76f79a46ea2beb6061cecbedcec59884e503",
+    "bindingDigest": "d37eb82b8996eef3dd6cf2d80abef7f9c1dd72ded2114c0880c0c2dd23db0ecd",
+    "certificationId": "sent_ramreleasecert_fa2f359175c170964bb5cfcd",
+    "evaluatedAt": "2027-01-01T23:27:24.490Z",
     "expiresAt": "2027-01-02T04:13:59.000Z",
     "routesDigest": "09567f1e3654939505bcd92cfe3f16137db5b911c60ebdb5a2f0fba7f271d909"
   },
   "certification": {
     "state": "CERTIFIED",
     "certifiedBy": "operator:JRVR",
-    "certifiedAt": "2026-12-31T22:12:44.661Z",
+    "certifiedAt": "2027-01-01T23:32:59.547Z",
     "authorityType": "RAM_INTELLIGENCE_PORTFOLIO_CERTIFICATION",
-    "authorityReference": "sent_ramreleasecert_593d03eba51f0a298425962b",
-    "bindingDigest": "b8efbff74518b11a449b891841892ca46dfd464ebf54cd012f5d7329d3d46186"
+    "authorityReference": "sent_ramreleasecert_fa2f359175c170964bb5cfcd",
+    "bindingDigest": "001efe9ca02491e5350bf8b9865f53ab74e17ddf62e97f2355f033f380994bcf"
   },
   "rollback": {
-    "previousReleaseId": "pubrel_30bf74bceb9442592991fad1",
+    "previousReleaseId": "pubrel_df5107055908429595e1300f",
     "previousRelease": null
   }
 }
