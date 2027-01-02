@@ -3,7 +3,7 @@ import path from "node:path";
 import { formatProductName } from "../public/js/modules/ramTerminal.js";
 
 import { chainLinkedIndex, medianRelative, summarizeProductHistory } from "../packages/mercury/historical-admission/RamTerminalPublicIntelligence.js";
-import { isSsdOfferFresh } from "../packages/mercury/current-display/PublicSsdCurrentRetailProjection.js";
+import { isSsdOfferFresh, ssdOfferValidThrough } from "../packages/mercury/current-display/PublicSsdCurrentRetailProjection.js";
 import { historicalIndexChart } from "./ram-terminal-publishing.mjs";
 
 const ORIGIN = "https://cheapestram.com";
@@ -214,19 +214,35 @@ const dateRange = dates => dates.length ? `${dates[0]} to ${dates.at(-1)}` : "No
 const productLink = p => `<a href="${esc(p.publicPath)}">${esc(productTitle(p))}</a>`;
 const metric = (label, total) => `<div class="terminal-market-card"><strong>${total}</strong><span>${label}</span></div>`;
 
+function indexReading(index) {
+  const latest = index.points.at(-1);
+  const base = index.points.find(point => point.segment === latest.segment);
+  const link = index.links.at(-1);
+  const change = 100 * (latest.value / base.value - 1);
+  const comparison = change === 0 ? "At" : `${Math.abs(change).toFixed(2)}% ${change < 0 ? "below" : "above"}`;
+  const previousValue = index.points.at(-2)?.value;
+  const changeLabel = latest.value === previousValue ? "Unchanged since" :
+    latest.value > previousValue ? "Up since" : "Down since";
+  const previous = latest.chainBreak
+    ? `Rebased on ${latest.date}. Only ${link.matchedProductCount} matches with ${link.from}; no comparison across the break.`
+    : `${changeLabel} ${link.from} · ${link.matchedProductCount} matched models`;
+  return `<div class="storage-reading"><strong>${latest.value.toFixed(2)}</strong>
+    <div><b>${comparison} the ${base.date} ${base.chainBreak ? "reset " : ""}base of ${base.value}</b>
+    <small>${previous}</small></div></div>`;
+}
+
 function storageIndex({ index, members, cohortDates }) {
-  const latest = index.points.at(-1), link = index.links.at(-1);
+  const latest = index.points.at(-1);
   const qualifyingDates = [...cohortDates.values()].filter(count => count >= index.minimumMatchedProducts).length;
   const values = index.points.map(point => point.value);
   const missing = cohortDates.size - qualifyingDates;
   const roster = members.map(({ product, priced, days }) =>
-    `<li>${productLink(product)} · ${days} observed dates · ${priced ? "priced" : "no current price"}</li>`).join("");
+    `<li>${productLink(product)} · ${days} observed dates · ${priced ? "priced at publication" : "unpriced at publication"}</li>`).join("");
   const rows = index.links.map(x => `<li>${x.from} → ${x.to} · ${x.matchedProductCount} matched · ${x.status === "PUBLISHED" ? x.medianPriceRelative.toFixed(4) + "×" : "suppressed; restart at 100"}</li>`).join("");
   return `<section class="terminal-indexes" id="storage-index">
     <p class="eyebrow">Matched prices · base 100</p><h2>Storage Price Index</h2>
     <p>${esc(index.label)}</p>
-    ${latest ? `<p><strong>${latest.value.toFixed(2)} on ${latest.date}</strong> · ${link.matchedProductCount} models matched since ${link.from}${latest.chainBreak ? " · rebased, no comparison" :
-      link.medianPriceRelative === 1 ? " · unchanged" : ""}</p>
+    ${latest ? `<p class="storage-scale">As of ${latest.date}</p>${indexReading(index)}
     <p class="storage-scale">Index range: ${Math.min(...values).toFixed(2)}–${Math.max(...values).toFixed(2)} · ${dateRange(index.points.map(point => point.date))}</p>
     ${historicalIndexChart([index], {
       title: "Storage Price Index",
@@ -236,23 +252,53 @@ function storageIndex({ index, members, cohortDates }) {
     `<p>Not enough matched history to publish an index. At least ${index.minimumMatchedProducts} models must match across two qualifying dates.</p>`}
     <p>${qualifyingDates} qualifying dates · ${index.publishedLinkCount} published comparisons · ${index.suppressedLinkCount} suppressed comparisons · ${missing} dates below the coverage threshold.</p>
     ${rows ? `<details><summary>Inspect dated comparisons and match counts</summary><ol tabindex="0" aria-label="Dated index comparisons">${rows}</ol></details>` : ""}
-    <details><summary>${members.length} models in this group · ${index.eligibleProductCount} with history · ${members.filter(m => m.priced).length} priced</summary>
+    <details><summary>${members.length} models in this group · ${index.eligibleProductCount} with history · ${members.filter(m => m.priced).length} priced at publication</summary>
       <ul>${roster || "<li>No exact catalog matches.</li>"}</ul></details>
   </section>`;
 }
+
+// Offers start inert. The projection owner supplies the inclusive deadline for each listing.
+// Only the two commercial lists expire; the historical rows never depend on the browser clock.
+function currentRows(rows, render, tag, empty) {
+  const entries = rows.map(row => `<template data-through="${ssdOfferValidThrough(row.offer.observedAt)}"
+    data-observed="${Date.parse(row.offer.observedAt)}">${render(row)}</template>`).join("");
+  return `<${tag} class="storage-rows" role="list">${entries}</${tag}><p class="storage-empty">${empty}</p>`;
+}
+
+const offerExpiry = `<script type="module">
+  const displayed = new Map();
+  const now = Date.now();
+  for (const slot of document.querySelectorAll(".storage-terminal template[data-through]")) {
+    const through = Number(slot.dataset.through);
+    if (!(Number(slot.dataset.observed) <= now && now <= through)) {
+      slot.remove();
+      continue;
+    }
+    const row = slot.content.firstElementChild;
+    slot.replaceWith(row);
+    displayed.set(row, through);
+    // The snapshot is fixed. Withdraw once at the first expired millisecond.
+    setTimeout(() => row.remove(), through - now + 1);
+  }
+  function discardExpired() {
+    for (const [row, through] of displayed) if (Date.now() > through) row.remove();
+  }
+  window.addEventListener("pageshow", discardExpired);
+  document.addEventListener("visibilitychange", discardExpired);
+</script>`;
 
 function valueRow({ product, offer, rate }) {
   const { interfaceLabel, formFactor } = driveFormat(product);
   const cooling = product.hasHeatsink === true ? "With heatsink" : product.hasHeatsink === false ? "No heatsink" : "Heatsink unknown";
   return `<li><div>${productLink(product)}<small>${product.capacityGb.toLocaleString("en-US")} GB · ${esc(interfaceLabel)} · ${esc(displayValue(product.transport))} · ${esc(formFactor)} · ${cooling}</small></div>
-    <div><strong>${money(offer.itemPriceUsd)}</strong> <small>${money(rate)}/TB</small></div>
+    <div class="storage-unit"><strong>${money(rate)}/TB</strong> <span>${money(offer.itemPriceUsd)} item price</span></div>
     <div><a href="${esc(offer.destinationUrl)}" rel="noopener noreferrer" target="_blank">View at ${esc(offer.retailerName)} ↗</a><small>${esc(observedAt(offer))}</small></div></li>`;
 }
 
 function movementRow({ product, previous, latest, changeFromPreviousAmount: amount, changeFromPreviousPercent: percent }) {
   const sign = amount > 0 ? "+" : "−";
   return `<li><div>${productLink(product)}<small>${esc(latest.retailerName)}</small></div>
-    <div><strong>${sign}${money(Math.abs(amount))}</strong> ${sign}${Math.abs(percent).toFixed(2)}%</div>
+    <div><strong class="terminal-signal terminal-signal--${amount > 0 ? "up" : "down"}">${sign}${money(Math.abs(amount))} ${sign}${Math.abs(percent).toFixed(2)}%</strong></div>
     <div>${money(previous.basePrice)} → ${money(latest.basePrice)}<small>${previous.observationTime.slice(0, 16).replace("T", " ")} → ${latest.observationTime.slice(0, 16).replace("T", " ")} UTC</small></div></li>`;
 }
 
@@ -266,14 +312,14 @@ export function renderSsdTerminal(input) {
   const summary = storageSummary(input);
   const { values, changes, lows, observations, modelsWithHistory, retailers, dates, index } = summary;
   const opportunities = lows.filter(x => x.status);
-  const references = lows.filter(x => !x.status);
+  const references = lows.map(row => lowRow({ ...row, status: null })).join("");
   const body = `<nav class="catalog-breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/ssd/">SSD catalog</a></li><li aria-current="page">Market Terminal</li></ol></nav>
   <main class="ram-terminal-main storage-terminal">
     <header class="ram-terminal-heading"><p class="eyebrow">Market intelligence</p><div><h1>Storage Market Terminal</h1>
       <p>Compare SSD prices, see how much storage each dollar buys and check the price history of an exact drive.</p></div>
       <a href="/ssd/">Browse SSDs by price →</a></header>
     <section class="terminal-summary"><h2>SSD market coverage</h2>
-      <div class="terminal-market-grid">${metric("Tracked SSDs", input.catalog.productCount)}${metric("With qualified prices", values.length)}${metric("Eligible price observations", observations.toLocaleString("en-US"))}${metric("Observed dates (UTC)", dates.length)}</div>
+      <div class="terminal-market-grid">${metric("Tracked SSDs", input.catalog.productCount)}${metric("Priced at publication", values.length)}${metric("Eligible price observations", observations.toLocaleString("en-US"))}${metric("Observed dates (UTC)", dates.length)}</div>
       <p>${modelsWithHistory} models with history · ${dateRange(dates)} · ${retailers.map(esc).join(", ") || "No identified retailer"}</p>
       <nav aria-label="Storage sections"><a href="#storage-index">Price index</a><a href="#value">Capacity value</a><a href="#moves">Price movements</a><a href="#lows">Observed lows</a><a href="#method">Methodology</a></nav>
     </section>
@@ -281,7 +327,8 @@ export function renderSsdTerminal(input) {
     <section class="terminal-summary" id="value"><p class="eyebrow">Lowest cost per TB first</p><h2>Capacity value</h2>
       <p>Each model appears once at its lowest qualified item price. Cost per TB uses the exact capacity: USD × 1,000 ÷ GB. Check the interface, fit and cooling before buying. Cost per TB does not measure performance or quality.</p>
       <p>Prices shown exclude applicable shipping, taxes, and fees.</p>
-      ${values.length ? `<ol class="storage-rows" role="list">${values.map(valueRow).join("")}</ol>` : "<p>No fresh, comparable SSD offers are available.</p>"}
+      <noscript>Enable JavaScript to check which offers are still fresh.</noscript>
+      ${currentRows(values, valueRow, "ol", "No fresh, comparable SSD offers are available.")}
     </section>
     <section class="terminal-summary" id="moves"><h2>Exact-model price movements</h2>
       <p>Changes between the last two distinct observations of each model at the same retailer. Unchanged prices are omitted. Intervals vary. Past prices are not offers.</p>
@@ -289,16 +336,16 @@ export function renderSsdTerminal(input) {
     </section>
     <section class="terminal-summary" id="lows"><h2>Observed historical lows</h2>
       <p>A new low beats all earlier observations. A return matches an earlier minimum after a higher price. Both require a matching current offer.</p>
-      ${opportunities.length ? `<ul class="storage-rows">${opportunities.map(lowRow).join("")}</ul>` : "<p>No new or returning lows confirmed by current offers.</p>"}
-      ${references.length ? `<details><summary>Historical minima · ${references.length} model and retailer pairs</summary><ul class="storage-rows">${references.map(lowRow).join("")}</ul></details>` : ""}
+      ${currentRows(opportunities, lowRow, "ul", "No new or returning lows confirmed by current offers.")}
+      ${references ? `<details><summary>Historical minima · ${lows.length} model and retailer pairs</summary><ul class="storage-rows">${references}</ul></details>` : ""}
     </section>
     <section class="terminal-summary" id="method"><h2>Methodology and coverage</h2>
       <p>Coverage reflects the drives we track, not the global SSD market. Counts cover only eligible standalone USD item observations with a known retailer. Multiple listings can describe one model at one time.</p>
       <p>We take the lowest comparable item price at each distinct time for each model and retailer, then the daily minimum for the index. Each model has one vote: the median of its matched retailer price ratios. We multiply the previous index by the median across matched models.</p>
       <p>The first qualifying date starts at 100. Dates need at least ${index.minimumMatchedProducts} models. Fewer than ${index.minimumMatchedProducts} matches between qualifying dates breaks the series and resets the base to 100. Points represent observation dates only. Missing days have no estimated price.</p>
-      <p>Prices can change after publication${input.asOf ? " (" + esc(observedAt({ observedAt: input.asOf })) + ")" : ""}. Offers older than 36 hours at that check are excluded. Confirm the final price at the retailer.</p>
+      <p>Prices can change after publication${input.asOf ? " (" + esc(observedAt({ observedAt: input.asOf })) + ")" : ""}. Offers expire after 36 hours from observation. Counts reflect the publication snapshot. Confirm the final price at the retailer.</p>
       <p><a href="/ssd/">SSD catalog</a> · <a href="/ram/terminal/">RAM Market Terminal</a></p>
     </section>
-  </main>`;
+  </main>${offerExpiry}`;
   return shell({ title: "SSD Price Index, Cost per TB and Price History | Hardware Radar", description: "Compare SSD item prices and cost per TB, track 1 TB PCIe 4.0 NVMe price trends and check exact-model changes and observed lows.", canonical: "/ssd/terminal/", body });
 }

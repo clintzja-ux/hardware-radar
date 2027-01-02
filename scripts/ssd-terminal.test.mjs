@@ -32,7 +32,9 @@ test("Atlas exact group and the five-model floor; one product vote despite many 
   assert.deepEqual(index.points.map(p => [p.date, p.value]), [["2027-01-01", 100], ["2027-01-03", 103]]);
   assert.equal(index.links[0].matchedProductCount, 5);
   const page = renderSsdTerminal(fixture(eligible, history));
-  assert.match(page, /103.00 on 2027-01-03/);
+  assert.match(page, /<strong>103\.00<\/strong>/);
+  assert.match(page, /3\.00% above the 2027-01-01 base of 100/);
+  assert.match(page, /Up since 2027-01-01/);
   assert.doesNotMatch(page, /<polyline|2027-01-02/);
   assert.equal((page.match(/<circle /g) ?? []).length, 2);
   history["0"][2] = group(time(3), observed(60, "other shop"));
@@ -51,6 +53,13 @@ test("unsupported transition resets the index; observations never fill missing d
   assert.equal(index.suppressedLinkCount, 1);
   assert.equal(index.links[1].matchedProductCount, 4);
   assert.equal(index.points[2].chainBreak, true);
+  const page = renderSsdTerminal(fixture(products, history));
+  assert.match(page, /50\.00% below the 2027-01-03 reset base of 100/);
+  assert.doesNotMatch(page, /below the 2027-01-01/);
+  for (const groups of Object.values(history)) if (groups.at(-1).observedAt === time(4)) groups.pop();
+  const reset = renderSsdTerminal(fixture(products, history));
+  assert.match(reset, /Rebased on 2027-01-03/);
+  assert.doesNotMatch(reset, /(?:Up|Down|Unchanged) since/);
 });
 
 test("exact-time minima, retailer isolation, fresh new and returning lows only", () => {
@@ -62,6 +71,7 @@ test("exact-time minima, retailer isolation, fresh new and returning lows only",
   assert.equal(view.changes[0].changeFromPreviousAmount, -15);
   assert.equal(view.changes[0].changeFromPreviousPercent, -15);
   assert.match(view.lows.find(x => x.status).status, /Return/);
+  assert.match(renderSsdTerminal(input), /terminal-signal--down[^>]*>−\$15\.00 −15\.00%/);
   assert.equal(storageSummary(fixture([product("a")], { a: [history.a[2]] })).changes.length, 0);
   history.a.shift();
   assert.match(storageSummary(input).lows.find(x => x.status).status, /New/);
@@ -85,7 +95,7 @@ test("capacity ranking uses exact GB and stable ties; catalog still leads with p
     { e: [offer(150)], b: [offer(249)], a: [offer(249)], c: [offer(497.99)], d: [offer(219.99)] });
   const result = storageSummary(input);
   assert.deepEqual(result.values.map(x => x.product.atlasProductId), ["d", "c", "a", "b", "e"]);
-  assert.match(renderSsdTerminal(input), /\$243\.16\/TB/);
+  assert.match(renderSsdTerminal(input), /<strong>\$243\.16\/TB<\/strong> <span>\$497\.99 item price/);
   assert.doesNotMatch(renderSsdTerminal(input), /undefined|NaN|Invalid Date/);
   assert.match(renderSsdTerminal(input), /\$110\.00\/TB/);
   input.catalog.filters = JSON.parse(readFileSync(new URL("../public/data/ssd-catalog.json", import.meta.url))).filters;
@@ -125,4 +135,21 @@ test("the public terminal is a self-canonical, accessible document even with emp
   assert.doesNotMatch(empty, /noindex|NaN|undefined|Invalid Date|<svg|\/TB</);
   for (const [, id] of empty.matchAll(/href="#([^"]+)"/g)) assert.ok(empty.includes(`id="${id}"`));
   assert.match(empty, /No fresh/);
+});
+
+test("Current rows and claims share the projection's inclusive 36-hour boundary; history survives", () => {
+  const input = fixture([product("a")], { a: [group(time(2), observed(100)), group(time(3), observed(85))] },
+    { a: [offer(85)] });
+  const through = Date.parse("2027-01-05T00:00:00.000Z");
+  for (const offset of [-1, 0, 1]) {
+    const asOf = new Date(through + offset).toISOString();
+    const page = renderSsdTerminal({ ...input, asOf });
+    const eligible = offset <= 0;
+    assert.equal((page.match(new RegExp(`data-through="${through}"`, "g")) ?? []).length, eligible ? 2 : 0);
+    assert.equal(page.includes("New observed low at"), eligible);
+    assert.equal(page.includes("View at shop"), eligible);
+    assert.match(page, /Historical minima · 1/);
+    assert.match(page, /Priced at publication/);
+    assert.match(page, /−15\.00%/);
+  }
 });

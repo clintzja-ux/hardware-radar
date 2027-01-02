@@ -2,9 +2,11 @@ const active = product => product?.identity?.productType === "ssd" && product?.g
 const validTime = value => typeof value === "string" && Number.isFinite(Date.parse(value));
 const freeze = value => { if (value && typeof value === "object" && !Object.isFrozen(value)) { Object.freeze(value); for (const child of Object.values(value)) freeze(child); } return value; };
 
+export const ssdOfferValidThrough = observedAt => Date.parse(observedAt) + 36 * 3600000;
+
 export function isSsdOfferFresh(observedAt, asOf) {
-  const ageHours = (Date.parse(asOf) - Date.parse(observedAt)) / 3600000;
-  return ageHours >= 0 && ageHours <= 36;
+  const now = Date.parse(asOf);
+  return Date.parse(observedAt) <= now && now <= ssdOfferValidThrough(observedAt);
 }
 
 export function createPublicSsdCurrentRetailProjection({ products, retailers, destinations, currentSnapshot, asOf } = {}) {

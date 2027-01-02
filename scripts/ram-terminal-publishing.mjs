@@ -12,16 +12,29 @@ export const historicalIndexChart = (indexes, { discrete = false, title = "Match
     const available = indexes.filter(index => index.state === "AVAILABLE");
     if (!available.length) return `<p class="terminal-index-empty">No desktop cohort has enough matched-product history to publish an index yet.</p>`;
     const values = available.flatMap(index => index.points.map(point => point.value));
-    const minimum = Math.min(...values), maximum = Math.max(...values), spread = Math.max(maximum - minimum, 2);
+    const maximum = Math.max(...values);
+    const minimum = discrete ? Math.min(...values, maximum - 2) : Math.min(...values);
+    const spread = Math.max(maximum - minimum, 2);
     const dates = [...new Set(available.flatMap(index => index.points.map(point => point.date)))].sort();
-    const x = date => discrete ? 42 + (Date.parse(date) - Date.parse(dates[0])) / Math.max(1, Date.parse(dates.at(-1)) - Date.parse(dates[0])) * 716 : 42 + (dates.indexOf(date) / Math.max(dates.length - 1, 1)) * 716;
+    const x = date => 42 + (dates.indexOf(date) / Math.max(dates.length - 1, 1)) * 716;
     const y = value => 20 + ((maximum - value) / spread) * 180;
+    const elapsed = date => Date.parse(date) - Date.parse(dates[0]);
     const series = available.map((index, colorIndex) => {
         const segments = [...new Set(index.points.map(point => point.segment))].map(segment => index.points.filter(point => point.segment === segment));
         if (discrete) return index.points.map(point =>
-            `<circle cx="${x(point.date).toFixed(1)}" cy="${y(point.value).toFixed(1)}" r="3.5" fill="${indexColors[colorIndex]}"><title>${point.date}: ${point.value.toFixed(2)}</title></circle>`).join("");
+            `<circle cx="${(elapsed(point.date) / Math.max(1, elapsed(dates.at(-1))) * 100).toFixed(3)}%" cy="${((y(point.value) - 20) / 180 * 100).toFixed(3)}%" r="3" fill="${indexColors[colorIndex]}"><title>${point.date}: ${point.value.toFixed(2)}</title></circle>`).join("");
         return segments.map(points => `<polyline points="${points.map(point => `${x(point.date).toFixed(1)},${y(point.value).toFixed(1)}`).join(" ")}" fill="none" stroke="${indexColors[colorIndex]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
     }).join("");
+    // Let the storage plot size itself independently of the labels on narrow screens.
+    if (discrete) return `<div class="terminal-index-chart">
+        <svg role="img" aria-labelledby="indexChartTitle indexChartDescription">
+          <title id="indexChartTitle">${title}</title><desc id="indexChartDescription">${description}</desc>
+          ${series}
+          <text x="0" y="0" dx="-8" dy="5" text-anchor="end">${maximum.toFixed(2)}</text>
+          <text x="0" y="100%" dx="-8" text-anchor="end">${minimum.toFixed(2)}</text>
+          <text x="0" y="100%" dy="23">${dates[0]}</text>
+          <text x="100%" y="100%" dy="23" text-anchor="end">${dates.at(-1)}</text>
+        </svg></div>`;
     return `<div class="terminal-index-chart"><svg viewBox="0 0 800 235" role="img" aria-labelledby="indexChartTitle indexChartDescription"><title id="indexChartTitle">${title}</title><desc id="indexChartDescription">${description}</desc><line x1="42" y1="20" x2="42" y2="200"/><line x1="42" y1="200" x2="758" y2="200"/>${series}<text x="42" y="222">${dates[0]}</text><text x="758" y="222" text-anchor="end">${dates.at(-1)}</text><text x="34" y="25" text-anchor="end">${maximum.toFixed(1)}</text><text x="34" y="203" text-anchor="end">${minimum.toFixed(1)}</text></svg></div>`;
 };
 const historicalIndexes = artifact => {
