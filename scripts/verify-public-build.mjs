@@ -9,7 +9,7 @@ import { createPublicRetailerDestinationProjection, loadRetailerDestinationSourc
 import { validatePublicCurrentRetailProjection } from "../packages/mercury/current-display/PublicCurrentRetailProjection.js";
 import { createEmptyPublicCurrentRetailProjection } from "../packages/mercury/current-display/PublicCurrentRetailProjection.js";
 import { loadStaticPublicationRelease } from "./static-publication-release-runtime.mjs";
-import { renderSsdCatalogPage, renderSsdProductPage } from "./ssd-product-publishing.mjs";
+import { renderSsdCatalogPage, renderSsdProductPage, renderSsdTerminal, ssdRoutes } from "./ssd-product-publishing.mjs";
 import { winnerToDisplayProduct } from "../public/js/modules/marketData.js";
 import { serializeCertifiedHomepage } from "../public/js/modules/renderOverall.js";
 
@@ -66,8 +66,8 @@ try {
     const releaseManifest = JSON.parse(await readFile(releaseManifestPath, "utf8"));
     const releaseArtifact = JSON.parse(await readFile(path.resolve(path.dirname(releaseManifestPath), releaseManifest.artifact.relativePath), "utf8"));
     const publicChronology = JSON.parse(releaseArtifact.fileTexts.chronology);
-    const ssdRoutes = ssdCatalog.productCount ? [{path:"/ssd/",lastmod:ssdCatalog.products.map(x=>x.lastModified).sort().at(-1)},...ssdCatalog.products.map(x=>({path:x.publicPath,lastmod:x.lastModified}))] : [];
-    const expectedSitemap = generateSitemap({ staticRoutes, articles, additionalRoutes: [...createRamProductSitemapRoutes(publicAtlasProducts, { currentRetailByProduct: new Map(publicCurrent.products.map(item => [item.atlasProductId, item])), chronologicalSeriesByProduct: new Map(publicChronology.products.map(item => [item.atlasProductId, item])) }), ...ssdRoutes] });
+    const ssdCurrent = JSON.parse(await readFile(path.join(publicOutputRoot, "data", "ssd-current-retail.json"), "utf8"));
+    const expectedSitemap = generateSitemap({ staticRoutes, articles, additionalRoutes: [...createRamProductSitemapRoutes(publicAtlasProducts, { currentRetailByProduct: new Map(publicCurrent.products.map(item => [item.atlasProductId, item])), chronologicalSeriesByProduct: new Map(publicChronology.products.map(item => [item.atlasProductId, item])) }), ...ssdRoutes(ssdCatalog, ssdCurrent.asOf)] });
     const actualSitemap = await readFile(path.join(publicOutputRoot, "sitemap.xml"), "utf8");
     if (expectedSitemap !== actualSitemap) errors.push("Editorial: sitemap.xml is stale or not deterministically generated.");
     if (/fixture-memory-notation|scripts\/fixtures\/editorial/.test(actualSitemap)) errors.push("Editorial: fixture content leaked into the production sitemap.");
@@ -135,6 +135,8 @@ try {
         const ssdCurrent = JSON.parse(await readFile(path.join(publicOutputRoot, "data", "ssd-current-retail.json"), "utf8"));
         const ssdCurrentByProduct = new Map(ssdCurrent.products.map(item => [item.atlasProductId, item]));
         const ssdHistoryByProduct = new Map((portfolioFiles?.ssdChronology ? JSON.parse(portfolioFiles.ssdChronology).products : []).map(item => [item.atlasProductId, item]));
+        const storagePage = await readFile(path.join(publicOutputRoot, "ssd/terminal/index.html"), "utf8");
+        if (storagePage !== renderSsdTerminal({ catalog: ssdCatalog, currentByProduct: ssdCurrentByProduct, historyByProduct: ssdHistoryByProduct, asOf: ssdCurrent.asOf, durableOnly: staticRelease.currentMode === "EXPIRED_DURABLE_ONLY" })) errors.push("SSD terminal: stale public intelligence.");
         const ssdIndex = await readFile(path.join(publicOutputRoot, "ssd", "index.html"), "utf8");
         if (ssdIndex !== renderSsdCatalogPage({ catalog: ssdCatalog, currentByProduct: ssdCurrentByProduct })) errors.push("SSD catalog: public index is stale or not deterministically generated.");
         for (const product of ssdCatalog.products) {

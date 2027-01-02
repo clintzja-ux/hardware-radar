@@ -2,6 +2,11 @@ const active = product => product?.identity?.productType === "ssd" && product?.g
 const validTime = value => typeof value === "string" && Number.isFinite(Date.parse(value));
 const freeze = value => { if (value && typeof value === "object" && !Object.isFrozen(value)) { Object.freeze(value); for (const child of Object.values(value)) freeze(child); } return value; };
 
+export function isSsdOfferFresh(observedAt, asOf) {
+  const ageHours = (Date.parse(asOf) - Date.parse(observedAt)) / 3600000;
+  return ageHours >= 0 && ageHours <= 36;
+}
+
 export function createPublicSsdCurrentRetailProjection({ products, retailers, destinations, currentSnapshot, asOf } = {}) {
   if (!Array.isArray(products) || !Array.isArray(retailers) || !Array.isArray(destinations) || !Array.isArray(currentSnapshot?.offers) || !validTime(asOf)) throw new TypeError("PUBLIC_SSD_CURRENT_RETAIL_INPUT_INVALID");
   const productById = new Map(products.filter(active).map(x => [x.identity.atlasProductId, x]));
@@ -11,8 +16,7 @@ export function createPublicSsdCurrentRetailProjection({ products, retailers, de
   for (const offer of currentSnapshot.offers) {
     const product = productById.get(offer.atlasProductId), retailer = retailerById.get(offer.retailerId), destination = destinationById.get(offer.destinationId);
     if (!product || !retailer || !destination || destination.atlasProductId !== offer.atlasProductId || destination.retailerId !== offer.retailerId || offer.itemPriceEligible !== true || offer.currency !== "USD" || !Number.isFinite(offer.priceUsd) || offer.priceUsd <= 0 || !validTime(offer.observedAt)) continue;
-    const ageHours = (Date.parse(asOf) - Date.parse(offer.observedAt)) / 3600000;
-    if (ageHours < 0 || ageHours > 36) continue;
+    if (!isSsdOfferFresh(offer.observedAt, asOf)) continue;
     const item = { atlasProductId: offer.atlasProductId, retailerId: retailer.id, retailerName: retailer.name, destinationId: destination.destinationId, destinationUrl: destination.destinationUrl, itemPriceUsd: offer.priceUsd, currency: "USD", observedAt: offer.observedAt, freshness: "PUBLIC_CURRENT", comparisonEligible: offer.comparisonEligible === true, sellerName: offer.sellerName ?? null };
     if (!grouped.has(offer.atlasProductId)) grouped.set(offer.atlasProductId, []);
     grouped.get(offer.atlasProductId).push(item);

@@ -8,19 +8,21 @@ const evidence = (label, value) => `<span class="terminal-evidence__item"><stron
 const coverageVisual = artifact => Object.values(artifact.lenses).map(lens => { const percent = lens.coverage.productsTracked ? Math.round(lens.coverage.productsCurrentlyPriced / lens.coverage.productsTracked * 100) : 0; const label = lens.lens === "ALL_RAM" ? "All RAM" : lens.lens === "LAPTOP_SODIMM" ? "Laptop" : lens.lens; return `<div class="terminal-coverage-row"><span>${label}</span><div class="terminal-coverage-track" aria-hidden="true"><i style="width:${percent}%"></i></div><strong>${lens.coverage.productsCurrentlyPriced}/${lens.coverage.productsTracked}</strong><small>${percent}%</small></div>`; }).join("");
 const indexColors = ["#2563eb", "#7c3aed", "#0f766e"];
 const indexChange = index => index.points.length > 1 ? Math.round((index.points.at(-1).value - index.points.find(point => point.segment === index.points.at(-1).segment).value) * 100) / 100 : 0;
-const historicalIndexChart = indexes => {
+export const historicalIndexChart = (indexes, { discrete = false, title = "Matched-product RAM price indexes", description = "Chain-linked price indexes for qualifying desktop RAM cohorts. Lines break when fewer than five products match between dates." } = {}) => {
     const available = indexes.filter(index => index.state === "AVAILABLE");
     if (!available.length) return `<p class="terminal-index-empty">No desktop cohort has enough matched-product history to publish an index yet.</p>`;
     const values = available.flatMap(index => index.points.map(point => point.value));
     const minimum = Math.min(...values), maximum = Math.max(...values), spread = Math.max(maximum - minimum, 2);
     const dates = [...new Set(available.flatMap(index => index.points.map(point => point.date)))].sort();
-    const x = date => 42 + (dates.indexOf(date) / Math.max(dates.length - 1, 1)) * 716;
+    const x = date => discrete ? 42 + (Date.parse(date) - Date.parse(dates[0])) / Math.max(1, Date.parse(dates.at(-1)) - Date.parse(dates[0])) * 716 : 42 + (dates.indexOf(date) / Math.max(dates.length - 1, 1)) * 716;
     const y = value => 20 + ((maximum - value) / spread) * 180;
     const series = available.map((index, colorIndex) => {
         const segments = [...new Set(index.points.map(point => point.segment))].map(segment => index.points.filter(point => point.segment === segment));
+        if (discrete) return index.points.map(point =>
+            `<circle cx="${x(point.date).toFixed(1)}" cy="${y(point.value).toFixed(1)}" r="3.5" fill="${indexColors[colorIndex]}"><title>${point.date}: ${point.value.toFixed(2)}</title></circle>`).join("");
         return segments.map(points => `<polyline points="${points.map(point => `${x(point.date).toFixed(1)},${y(point.value).toFixed(1)}`).join(" ")}" fill="none" stroke="${indexColors[colorIndex]}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
     }).join("");
-    return `<div class="terminal-index-chart"><svg viewBox="0 0 800 235" role="img" aria-labelledby="indexChartTitle indexChartDescription"><title id="indexChartTitle">Matched-product RAM price indexes</title><desc id="indexChartDescription">Chain-linked price indexes for qualifying desktop RAM cohorts. Lines break when fewer than five products match between dates.</desc><line x1="42" y1="20" x2="42" y2="200"/><line x1="42" y1="200" x2="758" y2="200"/>${series}<text x="42" y="222">${dates[0]}</text><text x="758" y="222" text-anchor="end">${dates.at(-1)}</text><text x="34" y="25" text-anchor="end">${maximum.toFixed(1)}</text><text x="34" y="203" text-anchor="end">${minimum.toFixed(1)}</text></svg></div>`;
+    return `<div class="terminal-index-chart"><svg viewBox="0 0 800 235" role="img" aria-labelledby="indexChartTitle indexChartDescription"><title id="indexChartTitle">${title}</title><desc id="indexChartDescription">${description}</desc><line x1="42" y1="20" x2="42" y2="200"/><line x1="42" y1="200" x2="758" y2="200"/>${series}<text x="42" y="222">${dates[0]}</text><text x="758" y="222" text-anchor="end">${dates.at(-1)}</text><text x="34" y="25" text-anchor="end">${maximum.toFixed(1)}</text><text x="34" y="203" text-anchor="end">${minimum.toFixed(1)}</text></svg></div>`;
 };
 const historicalIndexes = artifact => {
     const indexes = artifact.historicalIndexes ?? [];
