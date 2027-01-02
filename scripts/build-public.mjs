@@ -146,7 +146,7 @@ const terminalByProduct = new Map(terminal.lenses.ALL_RAM.productRows.map(item =
 const chronologicalSeriesByProduct = new Map(chronological.products.map(item => [item.atlasProductId, item]));
 const productPages = await generateRamProductPages({ catalog: ramCatalog, products, destinations: publicDestinations, currentRetailByProduct, terminalByProduct, chronologicalSeriesByProduct, disclosure: currentRetail.disclosure, outputDir: publicOutputRoot });
 const ssdCurrentByProduct = new Map(ssdCurrent.products.map(item => [item.atlasProductId, item]));
-const ssdPages = await generateSsdPublicArtifacts({ catalog: ssdCatalog, currentByProduct: ssdCurrentByProduct, historyByProduct: new Map((certifiedSsdChronology?.products ?? []).map(item=>[item.atlasProductId,item])), destinations: publicDestinations, outputDir: publicOutputRoot });
+const ssdPages = await generateSsdPublicArtifacts({ catalog: ssdCatalog, asOf: ssdCurrent.asOf, durableOnly: staticRelease.currentMode === "EXPIRED_DURABLE_ONLY", currentByProduct: ssdCurrentByProduct, historyByProduct: new Map((certifiedSsdChronology?.products ?? []).map(item=>[item.atlasProductId,item])), destinations: publicDestinations, outputDir: publicOutputRoot });
 const canonicalHomepage = await readFile(path.join(runtimeRoot, "public", "index.html"), "utf8");
 const homepageWinner = winnerToDisplayProduct(currentRetail, "overall", "overall", "Cheapest RAM Today");
 await writeFile(path.join(publicOutputRoot, "index.html"), serializeCertifiedHomepage(canonicalHomepage, homepageWinner), "utf8");

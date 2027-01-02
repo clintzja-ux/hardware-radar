@@ -16,7 +16,7 @@ const round = value => Math.round(value * 100) / 100;
 const round4 = value => Math.round(value * 10000) / 10000;
 const lensIncludes = (product, lens) => lens === "ALL_RAM" || (lens === "LAPTOP_SODIMM" ? product.formFactor === "SO_DIMM" : product.memoryType === lens && product.formFactor === "DIMM");
 const median = values => { const ordered = [...values].sort((a, b) => a - b), middle = Math.floor(ordered.length / 2); return ordered.length % 2 ? ordered[middle] : round((ordered[middle - 1] + ordered[middle]) / 2); };
-const medianRelative = values => { const ordered = [...values].sort((a, b) => a - b), middle = Math.floor(ordered.length / 2); return ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2; };
+export const medianRelative = values => { const ordered = [...values].sort((a, b) => a - b), middle = Math.floor(ordered.length / 2); return ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2; };
 const isoSpanDays = (first, last) => first && last ? round((Date.parse(last) - Date.parse(first)) / 86400000) : null;
 const publicHistorySource = record => typeof record?.provenance?.source === "string" && (record.provenance.source.startsWith("DATAFORSEO_") || record.provenance.source.endsWith("_MANUAL_PUBLISHER_OBSERVATION") || record.provenance.acquisition?.type === "RETAINED_COMMERCE_FEED");
 const indexObservationEligible = row => row.comparability.standaloneEligible === true && row.currency === "USD" && Number.isFinite(row.basePrice) && row.basePrice > 0;
@@ -35,15 +35,21 @@ function productHistory(intelligence) {
         if (!selected || row.basePrice < selected.basePrice || (row.basePrice === selected.basePrice && row.observationId.localeCompare(selected.observationId) < 0)) lowestByTime.set(row.observationTime, row);
     }
     const byTime = [...lowestByTime.values()].sort((a, b) => Date.parse(a.observationTime) - Date.parse(b.observationTime) || a.observationId.localeCompare(b.observationId));
+    return summarizeProductHistory(byTime, comparable, intelligence.observationCount);
+}
+
+const compatibleRows = (previous, latest) => previous.currency === latest.currency && previous.condition === latest.condition && previous.comparability.classification === latest.comparability.classification;
+
+export function summarizeProductHistory(byTime, comparable, observationCount, compatible = compatibleRows) {
     const first = byTime[0] ?? null, latest = byTime.at(-1) ?? null, previous = byTime.at(-2) ?? null;
     const values = comparable.map(row => row.basePrice), minimum = values.length ? Math.min(...values) : null, maximum = values.length ? Math.max(...values) : null;
-    const compatibleMovement = previous && latest && previous.currency === latest.currency && previous.condition === latest.condition && previous.comparability.classification === latest.comparability.classification;
+    const compatibleMovement = previous && latest && compatible(previous, latest);
     let movement = "INSUFFICIENT_HISTORY", amount = null, percent = null;
     if (compatibleMovement) { amount = round(latest.basePrice - previous.basePrice); percent = previous.basePrice > 0 ? round(amount / previous.basePrice * 100) : null; movement = amount > 0 ? "UP" : amount < 0 ? "DOWN" : "FLAT"; }
     const supported = byTime.length >= 2;
     return {
-        status: intelligence.observationCount === 0 ? "NO_HISTORY" : comparable.length === 0 ? "HISTORY_NOT_COMPARABLE" : supported ? "COMPARABLE_HISTORY" : "INSUFFICIENT_HISTORY",
-        admittedObservationCount: intelligence.observationCount,
+        status: observationCount === 0 ? "NO_HISTORY" : comparable.length === 0 ? "HISTORY_NOT_COMPARABLE" : supported ? "COMPARABLE_HISTORY" : "INSUFFICIENT_HISTORY",
+        admittedObservationCount: observationCount,
         comparableObservationCount: comparable.length,
         distinctComparableTimestampCount: byTime.length,
         ...(first ? { firstComparableObservation: { observedAt: first.observationTime, itemPriceUsd: first.basePrice } } : {}),
@@ -93,6 +99,10 @@ function dailyProductPrices(rows) {
 function historicalIndexProjection(cohort, products) {
     const members = products.filter(row => productMatchesCohort(row.product, cohort));
     const pricesByProduct = new Map(members.map(row => [row.product.atlasProductId, dailyProductPrices(row.indexObservations)]));
+    return chainLinkedIndex(cohort, pricesByProduct);
+}
+
+export function chainLinkedIndex(cohort, pricesByProduct, relativeFor = (previous, current) => current / previous) {
     const dateCoverage = new Map();
     for (const prices of pricesByProduct.values()) for (const date of prices.keys()) dateCoverage.set(date, (dateCoverage.get(date) ?? 0) + 1);
     const dates = [...dateCoverage].filter(([, count]) => count >= RAM_TERMINAL_INDEX_MINIMUM_MATCHED_PRODUCTS).map(([date]) => date).sort();
@@ -104,7 +114,9 @@ function historicalIndexProjection(cohort, products) {
         const relatives = [];
         for (const prices of pricesByProduct.values()) {
             const previous = prices.get(previousDate), current = prices.get(date);
-            if (previous !== undefined && current !== undefined) relatives.push(current / previous);
+            if (previous === undefined || current === undefined) continue;
+            const ratio = relativeFor(previous, current);
+            if (ratio !== null) relatives.push(ratio);
         }
         if (relatives.length < RAM_TERMINAL_INDEX_MINIMUM_MATCHED_PRODUCTS) {
             segment += 1; value = 100;
@@ -123,7 +135,7 @@ function historicalIndexProjection(cohort, products) {
         label: cohort.label,
         state: publishedLinks.length ? "AVAILABLE" : "SUPPRESSED_INSUFFICIENT_MATCHED_HISTORY",
         minimumMatchedProducts: RAM_TERMINAL_INDEX_MINIMUM_MATCHED_PRODUCTS,
-        eligibleProductCount: members.length,
+        eligibleProductCount: pricesByProduct.size,
         publishedLinkCount: publishedLinks.length,
         suppressedLinkCount: links.length - publishedLinks.length,
         methodology: "CHAIN_LINKED_MEDIAN_MATCHED_PRODUCT_RELATIVES",
